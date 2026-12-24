@@ -1,8 +1,9 @@
 {
   "submission_id": "992721",
   "phase": 3,
-  "artifact_file": "config.json",
-  "artifact_path": "submissions/phase_03/runs/992721/artifacts/config.json",
+  "artifact_file": null,
+  "artifact_path": null,
   "portal_score": 0.4337,
-  "metric": "Macro F1"
+  "metric": "Macro F1",
+  "note": "No prediction file for this run is in the repository. artifacts/ holds a zip of the vote's run folder (most likely submission 990317)."
 }

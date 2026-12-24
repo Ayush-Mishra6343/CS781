@@ -4,18 +4,10 @@
   "phase_name": "Phase 6: Legal Judgment Summarization",
   "timestamp": "2026-11-03 11:45",
   "portal_score": 0.8362,
-  "evaluation_metric": "Composite BERTScore / ROUGE-L F1",
+  "evaluation_metric": "BERTScore F1",
   "status": "Superseded",
-  "approach": "TIES-Merged Champion Model with MBR Consensus (sample size 16)",
-  "producing_notebook": "notebooks/phase_06_judgment_summarization/historical_experiments/PHASE6_CHAMPIONSHIP_ANALYSIS.ipynb",
-  "hyperparameters": {
-    "merge_method": "TIES",
-    "models_merged": [
-      "Deep16-KD",
-      "LoRA-Wide",
-      "LoRMA-V4"
-    ],
-    "density": 0.2,
-    "mbr_candidates": 16
-  }
+  "approach": "submission_V2_Encoder_KD_MBR.zip (dated 2 November 08:07): the widened V1 model with rank-64 LoRA on all linear layers, distilled from the V2 model, then a consensus (MBR) pick among candidate summaries. The author's notes of 3 November give this ID and score to that file; its local validation BERTScore F1 was 0.8363. Earlier records called this a TIES-merged model.",
+  "producing_notebook": null,
+  "hyperparameters": null,
+  "identification": "from the author's notes"
 }

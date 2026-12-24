@@ -1,6 +1,15 @@
 {
-  "backbone": "roberta-base",
-  "folds": 5,
-  "lr": 3e-05,
-  "ensemble_method": "soft_voting"
+  "model": "Five Phase 1 V1 models with one BIO tag per token, each fully fine-tuned for 3 epochs on four of five folds of the 70 labelled judgments; their scores are combined for the test set",
+  "code": "notebooks/phase_02_legal_ner/historical_experiments/Legal_NER_Phase2_V1_5Fold_OOF_Ensemble.ipynb",
+  "settings": {
+    "folds": 5,
+    "epochs_per_fold": 3,
+    "learning_rate": 3e-05,
+    "batch_size": 8,
+    "window_tokens": 1024,
+    "window_overlap": 512,
+    "seed": 42,
+    "loss": "cross-entropy without class weights",
+    "source": "the run's own cv_run_config.json, kept on the author's drive"
+  }
 }

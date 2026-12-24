@@ -1,35 +1,18 @@
-# Submission 975538 (Phase 2: Legal Named Entity Recognition (L-NER))
+# Submission 975538 (Phase 2: Legal Named Entity Recognition)
 
-- **Submission ID:** `975538`
-- **Phase:** 2
-- **Submission Date:** 2026-10-10 21:05
-- **Portal Score:** **0.3131**
-- **Evaluation Metric:** Strict Micro F1
+- **Submission ID:** `975538` (as recorded; awaiting the Codabench screenshot)
+- **Recorded date:** 2026-10-10 21:05
+- **Portal score:** **0.3131** (strict macro-F1 on the hidden test set)
 - **Status:** Superseded
 
-## 1. Technical Approach & Architecture
-RoBERTa-Legal with Linear-Chain Conditional Random Field (CRF) layer
+## Model
+Not identified. Earlier records called this RoBERTa-Legal with a CRF layer; no notebook in the repository has a CRF layer.
 
-## 2. Hyperparameters
-```json
-{
-  "backbone": "roberta-base",
-  "crf": true,
-  "lr_backbone": 2e-05,
-  "lr_crf": 0.001,
-  "batch_size": 16
-}
-```
+## Code
+Not identified: nothing in the repository links a notebook to this score.
 
-## 3. Results & Evaluation
-- **Official Score:** `0.3131`
-- **Evaluation Harness:** Codabench Standard Execution Environment
+## Notes
+- Superseded by 974876.
+- Not recorded.
 
-## 4. Why Retained / Why Superseded
-CRF enforced valid BIO transition constraints (eliminating I- after O-), producing cleaner entity structures.
-
-## 5. Failure Analysis / Critical Findings
-Viterbi decoding overhead slowed down batch inference during portal submission generation.
-
-## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_02_ner/historical_experiments/Legal_NER_Phase2_V1_0p323_Rescue.ipynb`](notebooks/phase_02_ner/historical_experiments/Legal_NER_Phase2_V1_0p323_Rescue.ipynb)
+Earlier records described the Phase 2 runs as RoBERTa-Legal, InLegalBERT and BERT-base models with a 14-class head, scored by strict micro-F1. No notebook in the repository uses any of those models, the course requires every model to start from one of the four Phase 1 models, and Phase 2 is scored by strict macro-F1 over 12 labels.

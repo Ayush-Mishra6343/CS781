@@ -1,13 +1,13 @@
 # Phase 5: Legal Statute Identification (LSI)
 
-- **Primary Architecture:** Multi-Label Hierarchical SwiGLU-LoRMA with Step-Zero Identity Verification
-- **Evaluation Metric:** Macro-F1 (100 IPC sections)
-- **Official Winning Score:** **0.3700**
-- **Baseline Score:** 0.2244 (Delta: **+0.1456**)
+- **Task:** predict which of 100 statutes a judgment applies (multi-label)
+- **Metric:** macro-F1 over the 100 statutes
+- **Best recorded score:** **0.3700**, an ensemble whose members and code were not kept (as recorded; awaiting the Codabench screenshot)
+- **Rerunnable model:** V1 HLG-SwiGLU-LoRMA, dev macro-F1 0.2212 in the original run (Codabench 0.2244, most likely the same run)
 
-## Detailed Documentation & Code Pointers
+## Where things are
 
-- Primary Runnable Kaggle Notebook: [`notebooks/phase_05_*/00_BEST_OFFICIAL_IMPLEMENTATION.ipynb`](../../notebooks/)
-- Submissions Archive & All Historical Runs: [`submissions/phase_05/`](../../submissions/phase_05/)
-- Modular Source Code: [`src/phase_05/`](../../src/phase_05/)
-- CLI Scripts: [`scripts/phase_05/`](../../scripts/phase_05/)
+- Train, predict and score: [`scripts/phase_05/`](../../scripts/phase_05/)
+- Model and data code: [`src/phase_05/`](../../src/phase_05/) (`models.py`, `windows.py`)
+- All submissions: [`submissions/phase_05/`](../../submissions/phase_05/)
+- Notebooks (saved without outputs): [`notebooks/phase_05_statute_identification/`](../../notebooks/phase_05_statute_identification/)

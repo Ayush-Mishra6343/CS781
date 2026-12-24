@@ -1,6 +1,6 @@
 # Kaggle Execution and Portability Walkthrough
 
-This guide provides step-by-step instructions for reproducing any of the seven capstone phases on Kaggle's free GPU infrastructure.
+This guide provides step-by-step instructions for running the phase notebooks on Kaggle's free GPU infrastructure. The main Phase 5, 6 and 7 notebooks can't redo their predictions as saved ([notebook audit](04_NOTEBOOK_EXECUTION_AUDIT.md)); the scripts in [`scripts/`](../../scripts/README.md) cover every phase.
 
 ---
 
@@ -40,6 +40,6 @@ This guide provides step-by-step instructions for reproducing any of the seven c
 Execute cells sequentially from top to bottom:
 - **Section 1 & 2:** Verifies GPU availability, installs any missing packages, and locks random seeds (`42`).
 - **Section 3 & 4:** Loads and validates data splits, tokenizes text.
-- **Section 5 to 7:** Builds the exact winning model architecture, configures optimizer, runs training.
+- **Section 5 to 7:** Builds the model architecture, configures optimizer, runs training.
 - **Section 8 & 9:** Computes official validation metrics and per-class diagnostics.
 - **Section 10 to 12:** Generates test predictions, packages the official Codabench submission ZIP, and outputs SHA-256 provenance hashes.

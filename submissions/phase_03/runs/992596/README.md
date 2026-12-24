@@ -1,37 +1,18 @@
-# Submission 992596 (Phase 3: Rhetorical Role (RR) Classification & PEFT Suite)
+# Submission 992596 (Phase 3: Rhetorical Role Prediction)
 
-- **Submission ID:** `992596`
-- **Phase:** 3
-- **Submission Date:** 2026-10-16 14:10
-- **Portal Score:** **0.4058**
-- **Evaluation Metric:** Macro F1
+- **Submission ID:** `992596` (as recorded; awaiting the Codabench screenshot)
+- **Recorded date:** 2026-10-16 14:10
+- **Portal score:** **0.4058** (macro-F1 over the 13 roles on the hidden test set)
 - **Status:** Superseded
 
-## 1. Technical Approach & Architecture
-Weighted ensemble of LoRA and LoRMA without BitFit
+## Model
+Not identified. Earlier records called this a weighted LoRA + LoRMA ensemble; no Phase 3 notebook builds one.
 
-## 2. Hyperparameters
-```json
-{
-  "backbone": "legal-roberta-base",
-  "lora_r": 8,
-  "lorma_r": 8,
-  "weights": [
-    0.55,
-    0.45
-  ]
-}
-```
+## Code
+Not identified: nothing in the repository links a notebook to this score.
 
-## 3. Results & Evaluation
-- **Official Score:** `0.4058`
-- **Evaluation Harness:** Codabench Standard Execution Environment
+## Notes
+- Submitted after the vote (by submission ID), so most likely from one of the later notebooks: LoRA, LoRMA+ and BitFit adapters on V1 (`Phase3_RR_V1_PEFT_LoRA_LoRMA_BitFit.ipynb`); the same plus distillation on V2 (`Phase3_RR_V2_PEFT_LoRA_LoRMA_BitFit_KD.ipynb`; dev macro-F1 0.3661 LoRA, 0.3696 LoRMA+, 0.2790 BitFit, 0.3255 LoRMA+ with distillation, from its run folder on the author's drive); LoRA, rsLoRA, LoRMA+ and a distilled student on V3 (`Phase3_RR_V3_LoRA_LoRMA_KD_Kaggle.ipynb`); or a tagger on the hybrid model (`phase_3_v4.ipynb`).
+- Not recorded.
 
-## 4. Why Retained / Why Superseded
-High-performing two-model ensemble (0.4058). Addition of BitFit in 992721 added orthogonal bias shifts that lifted Macro-F1 to 0.4337.
-
-## 5. Failure Analysis / Critical Findings
-Lacked the fine-grained decision boundary adjustments provided by bias-only tuning.
-
-## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_03_rhetorical_roles/CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb`](notebooks/phase_03_rhetorical_roles/CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb)
+Earlier records described the Phase 3 runs as Legal-RoBERTa, InLegalBERT and Longformer models, LoRA/LoRMA/BitFit ensembles with asymmetric or BCE losses, and a 7-role task. No Phase 3 notebook uses any of those models, losses or ensembles; every one starts from the author's own Phase 1 models (V1, V2, V3 or the hybrid), as the course requires, and the task has 13 roles.

@@ -1,8 +1,3 @@
-# Notebook Execution Provenance for Run 1021254
+# Code for submission 1021254
 
-- **Target Notebook:** `notebooks/phase_06_summarization/historical_experiments/PHASE6_CHAMPIONSHIP_ANALYSIS.ipynb`
-- **Execution Timestamp:** 2026-11-02 19:10
-- **Target Output Metric:** 0.8356 (Composite BERTScore / ROUGE-L F1)
-
-### Execution Details
-This run was trained and validated in `notebooks/phase_06_summarization/historical_experiments/PHASE6_CHAMPIONSHIP_ANALYSIS.ipynb`. Section 10 of the primary phase notebook reproduces the exact submission generation logic.
+`notebooks/phase_06_judgment_summarization/CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb` packages `submission_V1_Deep16_KD_MBR2.zip`, one of the two files that may be this upload; the other file's code is not in the repository.

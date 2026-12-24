@@ -6,12 +6,9 @@
   "portal_score": 0.4144,
   "evaluation_metric": "Macro F1",
   "status": "Superseded",
-  "approach": "Longformer-Legal with asymmetric loss and context window 2048",
-  "producing_notebook": "notebooks/phase_03_rhetorical_role_classification/historical_experiments/Phase3_RR_V1_Balanced_Context_v3_Codabench.ipynb",
+  "approach": "Not identified. Earlier records called this Longformer-Legal with an asymmetric loss; no Phase 3 notebook uses Longformer or an asymmetric loss",
+  "producing_notebook": "not identified",
   "hyperparameters": {
-    "backbone": "allenai/longformer-base-4096",
-    "max_len": 2048,
-    "lr": 3e-05,
-    "batch_size": 4
+    "see": "submissions/phase_03/runs/991789/config.json"
   }
 }

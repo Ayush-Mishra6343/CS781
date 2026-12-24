@@ -27,12 +27,12 @@ os.makedirs(BASE_OUTPUT_DIR, exist_ok=True)
 | Phase | External Dataset Required | External Tokenizer / Config | Required Checkpoints | Output Path Standardized |
 |:---:|:---|:---|:---|:---|
 | **P1** | Indian Legal Judgments Pretraining Corpus (~105M tokens raw text) | Byte-Level BPE 25k Vocabulary (`bpe_25k.json`) | None (Trained from scratch) | `/kaggle/working/cs781_phase1_hybrid/` |
-| **P2** | L-NER Annotated Legal Corpus (Character spans) | RoBERTa Tokenizer + Custom Span Map | RoBERTa-Legal Pretrained Base | `/kaggle/working/cs781_phase2_lner/` |
-| **P3** | Multi-Task Legal/IMDb Benchmark Partition | Hugging Face Hub / Restored A-3 Tokenizer | Restored A-3 Q5 Checkpoint | `/kaggle/working/cs781_phase3_peft/` |
+| **P2** | Phase 2 L-NER files from the course's Hugging Face dataset (`Phase_2_LNER/`) | Phase 1 BPE tokenizer (`bpe_en_25k.json`) with character offsets | Phase 1 V1 model (`v1_model.pt`) | `/kaggle/working/cs781_phase2_lner/` |
+| **P3** | CL and IT rhetorical-role judgments (the course's `Phase_3_RR` files) | Phase 1 BPE vocabulary (`bpe_en_25k.json`) | Phase 1 V1 model (`v1_model.pt`) | `/kaggle/working/phase3_rr_v1_*/` (notebooks); `checkpoints/phase_03/` (scripts) |
 | **P4** | CJPE Judgment Texts & Binary Labels (2,471 train / 618 val) | HuggingFace Hub Tokenizer | SwiGLU-LoRMA Base Checkpoint | `/kaggle/working/cs781_phase4_cjpe/` |
 | **P5** | Legal Statute Identification Corpus (5,120 cases, 100 classes) | Pretrained Tokenizer | Identity-Initialized LoRMA Weights | `/kaggle/working/cs781_phase5_lsi/` |
 | **P6** | Indian Supreme Court Judgment Summarization Corpus | Pretrained Encoder-Decoder Tokenizer | Teacher Summary Model / Distil-16 Student | `/kaggle/working/cs781_phase6_summarization/` |
-| **P7** | Prior Case Retrieval Corpus (Case queries + Document candidates) | BM25 Inverted Index + Dense Embeddings | Cross-Encoder PCR Checkpoint | `/kaggle/working/cs781_phase7_pcr/` |
+| **P7** | Prior Case Retrieval Corpus (Case queries + Document candidates) | BM25 Inverted Index + Dense Embeddings | E1/E4 dual-encoder retriever checkpoints | `/kaggle/working/cs781_phase7_pcr/` |
 
 ---
 

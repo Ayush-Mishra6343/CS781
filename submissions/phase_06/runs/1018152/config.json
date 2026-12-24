@@ -1,6 +1,8 @@
 {
-  "backbone": "microsoft/deberta-v3-base",
-  "max_input_len": 1024,
-  "max_summary_len": 256,
-  "lr": 3e-05
+  "submission_id": "1018152",
+  "phase": 6,
+  "model": "6-layer student distilled from V3 (likely)",
+  "file": "submission_E4_V3_KD.zip",
+  "identification": "likely",
+  "hyperparameters": "not recorded in the repository"
 }

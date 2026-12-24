@@ -5,15 +5,14 @@ This document describes how to obtain and configure dataset splits for each phas
 ---
 
 ## Accessing Datasets
-All raw legal judgments derive from Indian judicial databases. For academic compliance and competition rules, raw training corpora are accessed via HuggingFace Hub or Kaggle Dataset attachments:
+The course data is on Hugging Face as [`Exploration-Lab/CS-781-Capstone`](https://huggingface.co/datasets/Exploration-Lab/CS-781-Capstone). Access is gated: open the dataset page, accept the terms, then run `huggingface-cli login`. Each phase has its own folder (`Phase_1_Pretraining/` to `Phase_7_PCR/`):
 
-```bash
-# Example: Ingesting dataset using HuggingFace
-from datasets import load_dataset
-dataset = load_dataset("ayush-mishra/cs781-legal-corpus", split="train")
+```python
+from huggingface_hub import hf_hub_download
+path = hf_hub_download("Exploration-Lab/CS-781-Capstone", "Phase_7_PCR/Dev/dev.json", repo_type="dataset")
 ```
 
-For offline execution, place downloaded JSON splits under your local data directory and set:
+For offline runs, pass your files or folder to each script (see [`scripts/README.md`](../scripts/README.md)). Only the Phase 1 and Phase 7 `train.py` read `CS781_DATA_DIR`:
 ```bash
 export CS781_DATA_DIR="/path/to/data"
 ```

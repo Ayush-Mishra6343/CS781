@@ -6,12 +6,9 @@
   "portal_score": 0.2244,
   "evaluation_metric": "Macro F1",
   "status": "Superseded",
-  "approach": "BM25 Lexical Statute Retrieval Baseline",
-  "producing_notebook": "notebooks/phase_05_statute_identification/historical_experiments/V4_KAGGLE_HYBRID_LSI.ipynb",
+  "approach": "V1 HLG-SwiGLU-LoRMA baseline: the frozen Phase 1 V1 model with SwiGLU-LoRMA adapters, up to 4 windows of 512 tokens, a cross-window Transformer and one query per statute",
+  "producing_notebook": "notebooks/phase_05_statute_identification/historical_experiments/CS781_Phase5_LSI_V1_SwiGLU_LoRMA.ipynb",
   "hyperparameters": {
-    "retriever": "Okapi BM25",
-    "k1": 1.5,
-    "b": 0.75,
-    "statute_definitions_indexed": 100
+    "see": "configs/phase_05/config.json (reproducible_model)"
   }
 }

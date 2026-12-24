@@ -1,8 +1,3 @@
-# Notebook Execution Provenance for Run 1029981
+# Code for submission 1029981
 
-- **Target Notebook:** `notebooks/phase_06_summarization/CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb`
-- **Execution Timestamp:** 2026-11-03 16:29
-- **Target Output Metric:** 0.8363 (Composite BERTScore / ROUGE-L F1)
-
-### Execution Details
-This run was trained and validated in `notebooks/phase_06_summarization/CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb`. Section 10 of the primary phase notebook reproduces the exact submission generation logic.
+No notebook made the archived file. `scripts/phase_06/infer.py` rebuilds it from the models; see `submissions/phase_06/README.md`.

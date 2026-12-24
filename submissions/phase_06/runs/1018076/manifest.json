@@ -4,13 +4,10 @@
   "phase_name": "Phase 6: Legal Judgment Summarization",
   "timestamp": "2026-11-01 12:40",
   "portal_score": 0.8316,
-  "evaluation_metric": "Composite BERTScore / ROUGE-L F1",
+  "evaluation_metric": "BERTScore F1",
   "status": "Superseded",
-  "approach": "RoBERTa-base sequence-to-sequence summarizer with beam search",
-  "producing_notebook": "notebooks/phase_06_judgment_summarization/CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb",
-  "hyperparameters": {
-    "backbone": "roberta-base",
-    "beam_size": 4,
-    "length_penalty": 0.8
-  }
+  "approach": "Likely submission_E2_V1_LoRA.zip or its byte-identical copy submission_V1_Wide.zip: the Phase 1 V1 model with LoRA adapters (rank 16), greedy decoding, summaries of about 221 words. Local validation BERTScore F1 0.8323.",
+  "producing_notebook": null,
+  "hyperparameters": null,
+  "identification": "likely"
 }

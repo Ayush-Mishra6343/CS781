@@ -1,8 +1,9 @@
 # Phase 1: In-House Legal Language Model Pre-Training
 
-**Task Description:** Pre-training autoregressive Legal LLM from scratch with custom BPE 16k vocabulary, GQA, and local/global sliding window attention.
+**Task Description:** Pre-training autoregressive Legal LLM from scratch with a custom 25k-token byte-level BPE vocabulary, GQA, and local/global sliding window attention.
 
-- **Official Benchmark Score:** `Token Prediction Accuracy: 0.8308 (Perplexity: 21.589)`
+- **Official Benchmark Score:** `0.8308` (BERTScore F1; awaiting Codabench screenshot). Held-out perplexity of the hybrid model: 21.23.
+- **Saved outputs:** the cells' saved outputs come from the full-attention (V1) run (perplexity 21.59), not the hybrid run.
 - **Primary Notebook:** [`00_BEST_OFFICIAL_IMPLEMENTATION.ipynb`](00_BEST_OFFICIAL_IMPLEMENTATION.ipynb) (Identical to [`CS781_Phase1_HybridLegalLM_Pretraining.ipynb`](CS781_Phase1_HybridLegalLM_Pretraining.ipynb))
 - **Historical Experiments:** [`historical_experiments/`](historical_experiments/) (7 notebooks preserved)
 
@@ -30,7 +31,7 @@ This notebook is fully self-contained and ready to execute on Kaggle or any Jupy
 | **2** | Reproducibility & Seed Configuration | Deterministic seed lock (`torch.manual_seed(42)`, cuDNN deterministic) |
 | **3** | Dataset Loading & Verification | Automated file discovery, schema validation, split verification |
 | **4** | Tokenization & Preprocessing | Domain BPE / HuggingFace subword alignment, tensor encoding |
-| **5** | Model Architecture & Parameter Count | Instantiate winning model, count trainable vs frozen parameters |
+| **5** | Model Architecture & Parameter Count | Instantiate the model, count trainable vs frozen parameters |
 | **6** | Optimization Dynamics | AdamW optimizer, linear/cosine schedule, gradient clipping |
 | **7** | Training & Validation Checkpoints | Loss trajectory logging, best validation checkpoint preservation |
 | **8** | Formal Validation & Metric Evaluation | Compute exact official competition metric on validation split |

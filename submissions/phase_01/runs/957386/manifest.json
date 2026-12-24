@@ -4,7 +4,7 @@
   "phase_name": "Phase 1: Legal Language Model Pre-Training",
   "timestamp": "2026-10-03 16:47",
   "portal_score": 0.8255,
-  "evaluation_metric": "Token Prediction Accuracy",
+  "evaluation_metric": "BERTScore F1",
   "status": "Superseded",
   "approach": "Standard Decoder LM with full Multi-Head Attention (12 heads, full dense context)",
   "producing_notebook": "notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_Pretraining_V1_Decoder.ipynb",

@@ -2,7 +2,8 @@
   "submission_id": "990317",
   "phase": 3,
   "artifact_file": "prediction.json",
-  "artifact_path": "submissions/phase_03/runs/990317/artifacts/prediction.json",
+  "artifact_path": "submissions/phase_03/best_official/prediction.json",
   "portal_score": 0.4292,
-  "metric": "Macro F1"
+  "metric": "Macro F1",
+  "note": "Most likely this submission's file; see README.md."
 }

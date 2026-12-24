@@ -6,12 +6,9 @@
   "portal_score": 0.2293,
   "evaluation_metric": "Macro F1",
   "status": "Superseded",
-  "approach": "DeBERTa-v3 multi-label baseline with max-sequence truncation",
-  "producing_notebook": "notebooks/phase_05_statute_identification/historical_experiments/V4_KAGGLE_HYBRID_LSI.ipynb",
+  "approach": "V2 partial fine-tuning: the encoder of the Phase 1 V2 encoder-decoder model",
+  "producing_notebook": "notebooks/phase_05_statute_identification/historical_experiments/V2_KAGGLE_PARTIAL_FT.ipynb",
   "hyperparameters": {
-    "backbone": "deberta-v3-base",
-    "max_len": 512,
-    "lr": 2e-05,
-    "batch_size": 16
+    "see": "notebooks/phase_05_statute_identification/historical_experiments/V2_KAGGLE_PARTIAL_FT.ipynb"
   }
 }

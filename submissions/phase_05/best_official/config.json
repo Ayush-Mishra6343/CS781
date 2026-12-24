@@ -4,21 +4,41 @@
   "filename": "phase_5_ensemble.zip",
   "date": "2026-10-28 20:53",
   "score": 0.37,
-  "metric": "Macro F1 (Official Codabench Test)",
+  "metric": "Macro F1 (official Codabench test score, awaiting the screenshot)",
   "selected": true,
-  "dev_score": 0.2452,
-  "ensemble_components": [
-    {
-      "model": "HLG-SwiGLU-LoRMA Dense Model",
-      "weight": 0.5
+  "submission_note": "An ensemble file made on 28 October. Its member predictions and the script that combined them were not kept, so it cannot be rebuilt and its members are not known. An earlier version of this file listed BM25+TF-IDF and InLegalBERT members with weights and a dev score of 0.2452; no notebook or saved output supports those, and the course requires every model to start from one of the four Phase 1 models.",
+  "reproducible_model": {
+    "name": "V1 HLG-SwiGLU-LoRMA",
+    "scripts": [
+      "scripts/phase_05/train.py",
+      "scripts/phase_05/infer.py",
+      "scripts/phase_05/evaluate.py"
+    ],
+    "dev_macro_f1": 0.2212,
+    "dev_micro_f1": 0.3766,
+    "dev_subset_accuracy": 0.0024,
+    "dev_threshold": 0.08,
+    "dev_note": "Original run, epoch 4 of 4 (epochs 1-4: 0.1301, 0.1822, 0.2086, 0.2212). The trained weights were not kept; the dev probabilities were, and scripts/phase_05/evaluate.py scores them at exactly 0.221151, as the course evaluator does.",
+    "architecture": {
+      "backbone": "Phase 1 full-attention model (V1: 12 layers, 768 dimensions), frozen",
+      "adapter": "SwiGLU-LoRMA on the query and value projections of all 12 layers (rank 16, alpha 32, dropout 0.05)",
+      "windows": "up to 4 windows of 512 tokens per case: the first, the last and evenly spaced ones between",
+      "window_pooler": "masked mean and attention pooling, fused to 768",
+      "document_model": "2-layer Transformer across the windows",
+      "head": "one learned query per statute attends over the windows; a shared classifier scores each statute",
+      "parameters": 109416962,
+      "trainable_parameters": 14654210
     },
-    {
-      "model": "BM25+TF-IDF Sparse Statute Reranker",
-      "weight": 0.3
-    },
-    {
-      "model": "InLegalBERT SWA Best-Seed Checkpoint",
-      "weight": 0.2
+    "training": {
+      "optimizer": "AdamW, lr 2e-4, weight decay 0.01",
+      "schedule": "cosine decay to 1e-5 over all updates",
+      "loss": "binary cross-entropy per statute",
+      "batch": "8 cases per step, 4 steps per update (32 cases)",
+      "precision": "fp16 mixed precision, gradient clipping 1.0",
+      "epochs": 4,
+      "seed": 42,
+      "threshold": "one threshold for all statutes, searched on dev from 0.05 to 0.90",
+      "hardware": "RTX 4060 laptop GPU: about 59 minutes per epoch, 5.1 GB peak GPU memory"
     }
-  ]
+  }
 }

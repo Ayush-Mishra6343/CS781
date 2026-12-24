@@ -1,6 +1,5 @@
 {
-  "backbone": "deberta-v3-base",
-  "max_len": 512,
-  "lr": 2e-05,
-  "batch_size": 16
+  "model": "V2 partial fine-tuning: the encoder of the Phase 1 V2 encoder-decoder model",
+  "code": "notebooks/phase_05_statute_identification/historical_experiments/V2_KAGGLE_PARTIAL_FT.ipynb",
+  "note": "Hyperparameters: see the notebook. The values listed here before did not come from any notebook and were removed."
 }

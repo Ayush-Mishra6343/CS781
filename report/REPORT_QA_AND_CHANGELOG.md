@@ -58,12 +58,12 @@ All values reported in the main report and appendix were rigorously audited agai
    - Local validation strict span Macro-F1: $0.5140$ (relaxed span F1 $0.7226$ at calibrated $0.42$ threshold).
    - Official Codabench test submission score: $0.3223$ (exact official evaluation).
 3. **Phase 3 (Legal Rhetorical Roles):**
-   - Multi-class classification across 13 Indian Supreme Court rhetorical roles: dev Macro-F1 $0.4337$ (PEFT LoRA + BitFit).
+   - Multi-class classification across 13 rhetorical roles in corporate-law and IT-law judgments: 0.4337 is the highest recorded test macro-F1 (model not identified); the archived submission is a vote of three V1 taggers (most likely 0.4292).
    - Unrelated CS781 Assignment 4 IMDb sentiment exploration preserved in historical records but cleanly separated from legal capstone metrics.
 4. **Phase 4 (Court Judgment Prediction & Dataset Counts):**
    - Resolved dataset judgment counts: strictly **994 balanced development judgments** (497 Class 0, 497 Class 1 as verified in `development_metrics.json`) and **1,517 blind test judgments**, eliminating the historical 1,988 duplicate count across main report and appendix.
-   - Local validation: $0.5838$ (baseline) and $0.6779$ (standalone SwiGLU Stage 4 LoRA).
-   - Official Codabench test submission score: $0.6886$ (7-component super-ensemble).
+   - Local validation (dev): $0.5838$ (baseline), $0.6956$ (standalone SwiGLU-LoRMA model at its best epoch; $0.6779$ at epoch 6) and $0.7008$ (rank blend of four models, weights and threshold chosen on dev).
+   - Official Codabench test submission score: $0.6886$ (the rank blend of four models).
 5. **Phase 5 (Statute Identification & Document Counts):**
    - Abstract updated: clearly identifies $0.3700$ as the official winning test Macro-F1 and $0.3097$ as the earlier single-model baseline.
    - Dataset counts clarified with primary evidence: **42,750 training documents**, **10,698 raw development documents** (yielding **10,181 evaluated judgments** in `dev_eval_detailed.json` after filtering 517 documents lacking target statute annotations), and **13,019 blind test documents** (matching the 13,019 predictions in `prediction.json`).
@@ -72,8 +72,8 @@ All values reported in the main report and appendix were rigorously audited agai
    - Single-model baseline official submission (`RUN-00`, V1 calibrated checkpoint): $0.3097$.
    - Selected winning Dense-Sparse Super Apex Ensemble (Codabench ID 1016342): $0.3700$.
 6. **Phase 6 (Judgment Summarization):**
-   - Candidate pool size: $K=16$ diverse MBR candidates (scaled up from $K=8$ pilot trials).
-   - Evaluation metric: RoBERTa-Large Layer 17 BERTScore consensus (dev BERTScore $0.8335$ vs. official test Codabench score $0.8363$).
+   - Archived pipeline: V2 with LoRA adapters writes an evidence block, then the Phase 1 V1 model writes the headnote greedily; clean-up; six hand edits. No MBR selection.
+   - Evaluation metric: BERTScore F1 (roberta-large, layer 17, no rescaling in the local checks): BERTScore F1 0.8223 on the first 100 of the 701 validation judgments; highest recorded test score 0.8363. The 0.8335 quoted before as dev BERTScore belongs to an earlier model.
 7. **Phase 7 (Prior Case Retrieval & Oracle Values):**
    - Verified strict mathematical consistency of Oracle values across the entire document:
      * Max achievable true positives: $\sum_{q=1}^{118} \min(N_{\text{gold}}^{(q)}, 7) = 556$.
@@ -98,3 +98,13 @@ All values reported in the main report and appendix were rigorously audited agai
 - **Student Personal Contribution Statement & References:** Exactly **2 pages** (Pages 12--13).
 - **Master Technical Appendix:** Exactly **45 pages** (Pages 14--58), containing complete phase-by-phase implementation chapters, authentic loss curves, ablation tables, decision narratives, and engineering decision registers.
 - **Total Combined Document:** Exactly **58 pages**.
+
+---
+
+## 6. Corrections After Submission (December 2026)
+
+This changelog describes the report as submitted and is kept apart from small corrections. Re-checking against the saved checkpoints and data showed these values above are wrong:
+
+- **Phase 1:** loss 3.0722 and perplexity 21.589 belong to the full-attention (V1) model. The hybrid model's are 3.0554 and 21.23 (`scripts/phase_01/evaluate.py`). The metric is BERTScore F1 (course document, section 7.8), not "Token Prediction Accuracy", and the archived `prediction.zip` for submission 959798 is byte-identical to the prefix-LM (V3) predictions.
+
+Corrected values are in the repository [README](../README.md).

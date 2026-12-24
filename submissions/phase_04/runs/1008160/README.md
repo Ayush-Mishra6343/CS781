@@ -33,4 +33,4 @@ Solid standalone baseline (0.5693). Adding the second stage LoRMA-Plus tuning an
 Single model without multi-view rank aggregation had higher variance on contentious appeal cases.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_04_judgment_prediction/historical_experiments/swiglu_local_global_experiment_phase_4.ipynb`](notebooks/phase_04_judgment_prediction/historical_experiments/swiglu_local_global_experiment_phase_4.ipynb)
+Generated from: [`notebooks/phase_04_judgment_prediction/historical_experiments/swiglu_local_global_experiment_phase_4.ipynb`](../../../../notebooks/phase_04_judgment_prediction/historical_experiments/swiglu_local_global_experiment_phase_4.ipynb)

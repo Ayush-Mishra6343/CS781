@@ -8,16 +8,12 @@
 - **Status:** Superseded
 
 ## 1. Technical Approach & Architecture
-Chunked Legal-RoBERTa baseline with mean-pooling over 8 chunks
+As recorded: a chunked baseline with mean pooling over the chunks. Earlier records named a Legal-RoBERTa backbone, which no notebook or saved output supports; the notebook this record points to fine-tunes the in-house V2 model on 512-token chunks (stride 384) with mean and attention pooling.
 
 ## 2. Hyperparameters
 ```json
 {
-  "backbone": "legal-roberta-base",
-  "chunks": 8,
-  "chunk_len": 512,
-  "aggregation": "mean_pool",
-  "lr": 3e-05
+  "note": "The values listed here before (a legal-roberta-base backbone, 8 chunks of 512 tokens, mean pooling, learning rate 3e-5) did not come from any notebook and were removed."
 }
 ```
 
@@ -32,4 +28,4 @@ Initial hierarchical prototype. Simple mean-pooling diluted crucial ratio decide
 Mean-pooling across chunks failed to weight decisive legal holding sentences over narrative background.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb`](notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb)
+Generated from: [`notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb`](../../../../notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb)

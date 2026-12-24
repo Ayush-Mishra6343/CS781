@@ -4,17 +4,11 @@
   "phase_name": "Phase 2: Legal Named Entity Recognition (L-NER)",
   "timestamp": "2026-10-10 20:18",
   "portal_score": 0.3223,
-  "evaluation_metric": "Strict Micro F1",
-  "status": "Selected (Winning)",
-  "approach": "RoBERTa-Legal Token Classifier + Calibrated Strict Character Boundary Alignment",
+  "evaluation_metric": "Strict Macro F1",
+  "status": "Selected",
+  "approach": "Phase 1 V1 model, fully fine-tuned, with a head that tags every character: each character gets its token's hidden state, its own embedding and its position in the token, then two 1-D convolutions and a classifier over 25 BIO tags. Six epochs with class-weighted focal loss, then one score bias per label tuned on 7 validation judgments",
   "producing_notebook": "notebooks/phase_02_legal_ner/CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb",
   "hyperparameters": {
-    "backbone": "roberta-base",
-    "lr": 3e-05,
-    "batch_size": 16,
-    "epochs": 6,
-    "threshold": 0.42,
-    "boundary_calibrated": true,
-    "label_count": 14
+    "see": "submissions/phase_02/runs/974876/config.json"
   }
 }

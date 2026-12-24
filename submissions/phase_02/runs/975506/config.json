@@ -1,6 +1,5 @@
 {
-  "backbone": "bert-base-uncased",
-  "lr": 5e-05,
-  "batch_size": 32,
-  "epochs": 3
+  "model": "Encoder of the Phase 1 V2 encoder-decoder model with rank-8 LoRMA adapters and the character-level tagging head",
+  "code": "notebooks/phase_02_legal_ner/historical_experiments/Legal_NER_Phase2_V2_LORMA_CharacterBoundary.ipynb",
+  "note": "Settings: see the notebook. The values listed here before did not come from any notebook and were removed."
 }

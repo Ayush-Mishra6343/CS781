@@ -6,15 +6,9 @@
   "portal_score": 0.4058,
   "evaluation_metric": "Macro F1",
   "status": "Superseded",
-  "approach": "Weighted ensemble of LoRA and LoRMA without BitFit",
-  "producing_notebook": "notebooks/phase_03_rhetorical_role_classification/CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb",
+  "approach": "Not identified. Earlier records called this a weighted LoRA + LoRMA ensemble; no Phase 3 notebook builds one",
+  "producing_notebook": "not identified",
   "hyperparameters": {
-    "backbone": "legal-roberta-base",
-    "lora_r": 8,
-    "lorma_r": 8,
-    "weights": [
-      0.55,
-      0.45
-    ]
+    "see": "submissions/phase_03/runs/992596/config.json"
   }
 }

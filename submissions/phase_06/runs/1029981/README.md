@@ -1,37 +1,25 @@
-# Submission 1029981 (Phase 6: Legal Judgment Summarization)
+# Submission 1029981 (Phase 6: Judgment Summarization)
 
 - **Submission ID:** `1029981`
-- **Phase:** 6
-- **Submission Date:** 2026-11-03 16:29
-- **Portal Score:** **0.8363**
-- **Evaluation Metric:** Composite BERTScore / ROUGE-L F1
-- **Status:** Selected (Winning)
+- **Recorded date:** 2026-11-03 16:29 (as recorded; awaiting the Codabench screenshot)
+- **Recorded score:** **0.8363** (BERTScore F1 on the 100 test judgments)
+- **Status:** Selected
 
-## 1. Technical Approach & Architecture
-Deep-16 Knowledge Distillation Student (16 layers, 512 hidden) + Minimum Bayes Risk (MBR) Consensus Decoding
+## What it was
 
-## 2. Hyperparameters
-```json
-{
-  "student_layers": 16,
-  "hidden_dim": 512,
-  "teacher": "Legal-RoBERTa-Large",
-  "distill_temp": 2.0,
-  "alpha_distill": 0.5,
-  "mbr_candidates": 16,
-  "mbr_metric": "bertscore_f1"
-}
-```
+Recorded as the selected Phase 6 submission, with `submission_phase_6_FINAL.zip`, the file archived in `best_official/` and in `artifacts/` here.
 
-## 3. Results & Evaluation
-- **Official Score:** `0.8363`
-- **Evaluation Harness:** Codabench Standard Execution Environment
+## Evidence
 
-## 4. Why Retained / Why Superseded
-Official winning model for Phase 6. Compressed a massive legal summarizer into a 16-layer student via distillation, then used MBR decoding across 16 stochastic candidate summaries to pick the maximum expected utility summary, reaching 0.8363.
+`scripts/phase_06/infer.py` rebuilds the archived file byte for byte from the models. But that file was written on 3 November between 17:13 and 17:15 local time, after this upload's recorded time (16:29), and it scores BERTScore F1 0.8223 on the first 100 of the 701 validation judgments (ROUGE-L 0.1753). For the three files whose portal scores the author's notes record, portal and validation scores agree within 0.0011. So 0.8363 probably belongs to a different upload; one candidate is `submission_V2_Encoder_KD_Precision.zip` (local validation 0.8368, made at 11:02 that day and still awaiting its score in the notes at 12:19). The Codabench screenshots will settle it.
 
-## 5. Failure Analysis / Critical Findings
-Standard greedy decoding produced repetitive legal boilerplate; MBR consensus decoding eliminated halluncinations and repetitive phrasing.
+## Files
 
-## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_06_summarization/CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb`](notebooks/phase_06_summarization/CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb)
+- `artifacts/prediction.json`: the archived file (also in `best_official/`)
+- `artifacts/submission.zip`, `artifacts/submission_phase_6_FINAL.zip`: Git LFS pointers to its 26,122-byte zip
+- `artifacts/config.json`: the archived pipeline's settings
+- `artifacts/val_metrics_ties_champion.json`: validation scores of a TIES-merged checkpoint that did not make the archived file (BERTScore F1 0.8207)
+
+## Correction
+
+Earlier records described Phase 6 as a 16-layer student distilled from Legal-RoBERTa-Large with MBR (consensus) decoding, scored by a composite of ROUGE-L and BERTScore, and the earlier uploads as InLegalBERT, RoBERTa-base, Legal-RoBERTa, Longformer (LED) and DeBERTa-v3 summarizers. The author's original Phase 6 code uses no outside language model except roberta-large inside BERTScore: every experiment starts from the author's own Phase 1 models (V1 to V4). The metric is BERTScore F1.

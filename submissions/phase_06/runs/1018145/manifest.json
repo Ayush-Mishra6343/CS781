@@ -4,14 +4,10 @@
   "phase_name": "Phase 6: Legal Judgment Summarization",
   "timestamp": "2026-11-01 18:30",
   "portal_score": 0.8067,
-  "evaluation_metric": "Composite BERTScore / ROUGE-L F1",
+  "evaluation_metric": "BERTScore F1",
   "status": "Superseded",
-  "approach": "Longformer-Encoder-Decoder (LED) baseline (4096 input tokens)",
-  "producing_notebook": "notebooks/phase_06_judgment_summarization/CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb",
-  "hyperparameters": {
-    "backbone": "allenai/led-base-16384",
-    "max_input_len": 4096,
-    "max_summary_len": 512,
-    "lr": 5e-05
-  }
+  "approach": "Likely submission_E3_V2_Adapters.zip: the Phase 1 V2 encoder-decoder with bottleneck adapters (64 wide), summaries of about 141 words. Local validation BERTScore F1 0.8062.",
+  "producing_notebook": null,
+  "hyperparameters": null,
+  "identification": "likely"
 }

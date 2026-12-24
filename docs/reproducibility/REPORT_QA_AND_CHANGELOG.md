@@ -52,12 +52,12 @@ All values reported in the main report and appendix were rigorously audited agai
 
 1. **Phase 1 (RMSNorm Epsilon):** Clarified the transition from FP32 prototype ($\epsilon = 10^{-5}$) to FP16 mixed precision ($\epsilon = 10^{-6}$) in `v4.ipynb` to prevent variance underflow.
 2. **Phase 2 (Span F1):** Clarified the distinction between local development calibrated strict F1 ($0.7226$ at threshold $0.42$ with character boundary adjustment) and uncalibrated official Codabench server submission score ($0.3223$).
-3. **Phase 3 (Multi-Task):** Clarified that local $0.8872$ represents IMDb validation accuracy during PEFT ablation, while official score $0.4337$ represents the multi-class legal challenge benchmark.
+3. **Phase 3:** 0.8872 is not a Phase 3 number (it was tied to the course's IMDb assignment); 0.4337 is the highest recorded test macro-F1 for the 13 rhetorical roles. The archived submission is a vote of three V1 taggers, most likely 0.4292.
 4. **Phase 4 (Sample Counts & Scores):**
    - Corrected dataset arithmetic in the discrepancy register: the authoritative competition benchmark evaluates on **994 balanced development judgments** (497 Class 0 and 497 Class 1 as confirmed in `development_metrics.json`) and **1,517 blind test judgments** (`candidate_manifest.json`), with 37,387 sliding-window tokens processed.
-   - Clarified that the standalone SwiGLU model achieved $0.6779$ Macro-F1, while the 7-component super-ensemble achieved $0.6886$ on the official Codabench portal.
-5. **Phase 5 (Statute Identification):** Verified that local Macro-F1 ($0.3700$) matches the official Codabench score ($0.3700$) exactly, reflecting reproducible step-zero state.
-6. **Phase 6 (Summarization Metrics):** Clarified that local ROUGE-L is $0.4285$, whereas Codabench portal score is $0.8363$ (composite metric weighting semantic BERTScore, ROUGE consensus, and length regularity).
+   - Dev macro-F1 from the notebook's saved output: the standalone SwiGLU-LoRMA model $0.6956$ at its best epoch ($0.6779$ at epoch 6), the rank blend of four models $0.7008$ (weights and threshold chosen on dev). The blend is the submission recorded at $0.6886$ on Codabench; earlier text called it a 7-component ensemble and gave $0.6886$ as a dev score.
+5. **Phase 5 (Statute Identification):** The V1 model scores dev macro-F1 $0.2212$ (`scripts/phase_05/evaluate.py` reproduces it exactly). The official $0.3700$ comes from an ensemble whose code and member predictions were not kept, so it has no local score.
+6. **Phase 6 (Summarization Metrics):** The metric is BERTScore F1, not a composite. The archived pipeline scores $0.8223$ on 100 validation judgments (ROUGE-L $0.1753$); no saved output supports the ROUGE-L $0.4285$ quoted before. The highest recorded test score, $0.8363$, probably belongs to another upload.
 7. **Phase 7 (PCR Retrieval):** Clarified local dev MRR@10 ($0.4128$ on 50 dev queries) vs. official test MRR@10 ($0.3739$ on 237 test queries), and explained the oracle upper bounds ($0.784$ top-100 union vs. $0.542$ top-10 cutoff).
 
 ---
@@ -69,3 +69,14 @@ All values reported in the main report and appendix were rigorously audited agai
 - **Student Personal Contribution Statement & References:** Exactly **2 pages** (Pages 12--13).
 - **Master Technical Appendix:** Exactly **45 pages** (Pages 14--58), containing complete phase-by-phase implementation chapters, authentic loss curves, ablation tables, decision narratives, and engineering decision registers.
 - **Total Combined Document:** Exactly **58 pages**.
+
+---
+
+## 6. Corrections After Submission (December 2026)
+
+This changelog describes the report as submitted and is kept apart from small corrections. Re-checking against the saved checkpoints and data showed these values above are wrong:
+
+- **Phase 6:** no saved output supports a local ROUGE-L of 0.4285.
+- **Phase 7:** the dev score is Micro-F1@7 0.4125 on 118 queries (MRR 0.8463), not MRR@10 0.4128 on 50, and the official 0.3739 is Micro-F1@7. The pipeline has no cross-encoder or rank fusion.
+
+Corrected values are in the repository [README](../../README.md).

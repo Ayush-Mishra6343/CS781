@@ -4,7 +4,7 @@
 - **Phase:** 1
 - **Submission Date:** 2026-10-03 04:36
 - **Portal Score:** **0.8212**
-- **Evaluation Metric:** Token Prediction Accuracy
+- **Evaluation Metric:** BERTScore F1
 - **Status:** Superseded
 
 ## 1. Technical Approach & Architecture
@@ -35,4 +35,4 @@ Validated custom 16k legal vocabulary against HuggingFace base tokenizers. Good 
 512-token maximum sequence length proved insufficient for multi-paragraph Indian Supreme Court judgments.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_01_pretraining/historical_experiments/CS781_Phase1_A1_BPE_Tokenizer.ipynb`](notebooks/phase_01_pretraining/historical_experiments/CS781_Phase1_A1_BPE_Tokenizer.ipynb)
+Generated from: [`notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_A1_BPE_Tokenizer.ipynb`](../../../../notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_A1_BPE_Tokenizer.ipynb)

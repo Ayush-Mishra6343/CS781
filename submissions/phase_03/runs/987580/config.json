@@ -1,6 +1,25 @@
 {
-  "backbone": "legal-roberta-base",
-  "lr": 2e-05,
-  "batch_size": 16,
-  "epochs": 4
+  "model": "Tagger chosen by five-fold cross-validation over three heads on the same frozen V1 vectors (out-of-fold macro-F1: last-token BiLSTM 0.3696, pooled BiLSTM 0.2891, pooled BiLSTM with a CRF 0.2229), then retrained on train+dev for 11 epochs, the median best epoch of the folds",
+  "code": "notebooks/phase_03_rhetorical_role_classification/historical_experiments/Phase3_RR_V1_Sequence_CV_v4_fixed.ipynb",
+  "scripts": "scripts/phase_03/train.py --recipe refit",
+  "settings": {
+    "folds": 5,
+    "candidates_out_of_fold_macro_f1": {
+      "last_token_bilstm": 0.3696,
+      "pooled_bilstm": 0.2891,
+      "pooled_bilstm_crf": 0.2229
+    },
+    "fold_best_epochs": [
+      11,
+      14,
+      8,
+      7,
+      16
+    ],
+    "final_epochs": 11,
+    "learning_rate": 0.0008,
+    "weight_decay": 0.001,
+    "final_training_data": "train + dev",
+    "source": "the run's cross_validation_metrics.json, kept on the author's drive"
+  }
 }

@@ -1,9 +1,64 @@
 {
-  "student_layers": 16,
-  "hidden_dim": 512,
-  "teacher": "Legal-RoBERTa-Large",
-  "distill_temp": 2.0,
-  "alpha_distill": 0.5,
-  "mbr_candidates": 16,
-  "mbr_metric": "bertscore_f1"
+  "phase": 6,
+  "task": "write a headnote for each of 100 Supreme Court judgments",
+  "metric": "BERTScore F1 on the hidden test headnotes",
+  "recorded_submission": {
+    "submission_id": 1029981,
+    "date": "2026-11-03 16:29",
+    "score": 0.8363,
+    "filename": "submission_phase_6_FINAL.zip",
+    "note": "as recorded; the archived file was written at 17:13-17:15 that day and scores lower on validation, so it is probably not the 0.8363 upload (awaiting the Codabench screenshot)"
+  },
+  "archived_pipeline": {
+    "stage_1_evidence": {
+      "model": "Phase 1 V2 encoder-decoder, frozen (95,556,864 parameters)",
+      "adapters": {
+        "type": "LoRA on all 74 linear layers, plus trainable final norms",
+        "rank": 32,
+        "alpha": 64.0,
+        "dropout": 0.05,
+        "trained_values": 4967424
+      },
+      "adapter_training": {
+        "judgments": 6327,
+        "epochs": 1,
+        "judgments_per_update": 16,
+        "updates": 395,
+        "optimizer": "AdamW, weight decay 0.01",
+        "learning_rate": "3e-4 after 30 warm-up updates, cosine down to 1e-5",
+        "gradient_clip": 1.0,
+        "precision": "fp16",
+        "source_tokens": 512,
+        "target_tokens": 300
+      },
+      "input": "judgment packed to 512 tokens: whole sentences from the start (two thirds) and the end (one third)",
+      "decoding": {
+        "strategy": "greedy",
+        "max_new_tokens": 220,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 3
+      },
+      "output": "nine-part evidence block built from the draft by fixed rules"
+    },
+    "stage_2_headnote": {
+      "model": "Phase 1 V1 model as trained in Phase 1 (94,762,752 parameters); the Phase 6 fine-tune saved an empty adapter file",
+      "prompt": "task line + judgment packed to 500 tokens + evidence (at most 180 tokens), at most 720 tokens",
+      "decoding": {
+        "strategy": "greedy",
+        "max_new_tokens": 260,
+        "repetition_penalty": 1.12,
+        "no_repeat_ngram_size": 3,
+        "trim_to_last_sentence_if_keeping": 0.82
+      }
+    },
+    "stage_3_cleanup": "drop dangling numbering and 'HELD:' endings, close or cut open brackets, end with a full stop",
+    "manual_edits": "six headnotes edited by hand after generation (src/phase_06/cleaning.py, MANUAL_EDITS)"
+  },
+  "validation": {
+    "judgments": 100,
+    "bertscore_f1": 0.8223,
+    "rougeL": 0.1753,
+    "note": "first 100 of the 701 validation judgments, rebuilt with scripts/phase_06/infer.py --split val; BERTScore with roberta-large layer 17, no rescaling"
+  },
+  "rebuild": "scripts/phase_06/infer.py --apply_manual_edits reproduces best_official/prediction.json byte for byte"
 }

@@ -1,8 +1,4 @@
-# Notebook Execution Provenance for Run 974378
+# Code for run 974378
 
-- **Target Notebook:** `notebooks/phase_02_ner/historical_experiments/Legal_NER_Phase2_V1_0p323_Rescue.ipynb`
-- **Execution Timestamp:** 2026-10-10 14:02
-- **Target Output Metric:** 0.1874 (Strict Micro F1)
-
-### Execution Details
-This run was trained and validated in `notebooks/phase_02_ner/historical_experiments/Legal_NER_Phase2_V1_0p323_Rescue.ipynb`. Section 10 of the primary phase notebook reproduces the exact submission generation logic.
+- **Notebook:** Not identified: nothing in the repository links a notebook to this score. One candidate is the token-level branch of the main notebook (`00_BEST_OFFICIAL_IMPLEMENTATION.ipynb`, one BIO tag per token, 3 epochs), whose run folder survives on the author's drive with validation strict macro-F1 0.1623.
+- **Recorded date and score:** 2026-10-10 14:02, 0.1874 strict macro-F1 (as recorded; awaiting the Codabench screenshot)

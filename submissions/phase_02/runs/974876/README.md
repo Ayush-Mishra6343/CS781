@@ -1,37 +1,24 @@
-# Submission 974876 (Phase 2: Legal Named Entity Recognition (L-NER))
+# Submission 974876 (Phase 2: Legal Named Entity Recognition)
 
-- **Submission ID:** `974876`
-- **Phase:** 2
-- **Submission Date:** 2026-10-10 20:18
-- **Portal Score:** **0.3223**
-- **Evaluation Metric:** Strict Micro F1
-- **Status:** Selected (Winning)
+- **Submission ID:** `974876` (as recorded; awaiting the Codabench screenshot)
+- **Recorded date:** 2026-10-10 20:18
+- **Portal score:** **0.3223** (strict macro-F1 on the hidden test set)
+- **Status:** Selected
 
-## 1. Technical Approach & Architecture
-RoBERTa-Legal Token Classifier + Calibrated Strict Character Boundary Alignment
+## Model
+Phase 1 V1 model, fully fine-tuned, with a head that tags every character: each character gets its token's hidden state, its own embedding and its position in the token, then two 1-D convolutions and a classifier over 25 BIO tags. Six epochs with class-weighted focal loss, then one score bias per label tuned on 7 validation judgments.
 
-## 2. Hyperparameters
-```json
-{
-  "backbone": "roberta-base",
-  "lr": 3e-05,
-  "batch_size": 16,
-  "epochs": 6,
-  "threshold": 0.42,
-  "boundary_calibrated": true,
-  "label_count": 14
-}
-```
+## Code
+[`CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb`](../../../../notebooks/phase_02_legal_ner/CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb) (the character-level cells at the end)
 
-## 3. Results & Evaluation
-- **Official Score:** `0.3223`
-- **Evaluation Harness:** Codabench Standard Execution Environment
+## Notes
+- Highest Phase 2 score. scripts/phase_02/train.py retrains this model with the same settings; the trained weights were not kept.
+- 399 of its 3,853 predicted spans (10%) are a single character, which almost never matches a gold entity; later notebooks add a minimum span length.
 
-## 4. Why Retained / Why Superseded
-Official winning model for Phase 2. Solved severe subtoken-to-character offset misalignment in legal statute spans (petitioner, respondent, judge).
+## What is archived
+`artifacts/prediction.json` (the same file as `submissions/phase_02/best_official/prediction.json`): 35 test judgments, 3,853 spans. It is the submitted file: compressed as the notebook does it, it has exactly the recorded size of the submitted zip (28,771 bytes). `submissions/phase_02/README.md` explains how it is matched to the character-level branch of the notebook.
 
-## 5. Failure Analysis / Critical Findings
-Raw subword span detokenization without boundary offset matching lost up to 40% of micro-F1 due to punctuation whitespace shifts.
+## Rerunning it
+`scripts/phase_02/train.py` retrains this model with the notebook's settings (see `configs/phase_02/config.json`).
 
-## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_02_ner/CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb`](notebooks/phase_02_ner/CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb)
+Earlier records described the Phase 2 runs as RoBERTa-Legal, InLegalBERT and BERT-base models with a 14-class head, scored by strict micro-F1. No notebook in the repository uses any of those models, the course requires every model to start from one of the four Phase 1 models, and Phase 2 is scored by strict macro-F1 over 12 labels.

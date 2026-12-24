@@ -43,14 +43,16 @@ The primary experiment notebooks in `notebooks/` were designed to run on Kaggle 
 
 ## 4. Standalone CLI Entrypoints
 
-The scripts under `scripts/` provide entrypoints to initialize models, inspect architectures, and run evaluation:
+The scripts under `scripts/` cover all seven phases; [`scripts/README.md`](scripts/README.md) lists them. Data and checkpoints are not in the repository; see [Run it](README.md#run-it) in the README.
 ```bash
-# Model initialization and pretraining loop
-python scripts/phase_01/train.py --config configs/phase_01/config.json
+# Phase 7: rank the dev candidates, then score the ranking (Micro-F1@7)
+python scripts/phase_07/infer.py --queries dev.json --candidates dev_candidates.json --method citations --output_file pred.json
+python scripts/phase_07/evaluate.py --prediction_file pred.json --qrels_file dev.json
 
-# Prior case retrieval candidate indexing
-python scripts/phase_07/train.py --data_dir data/phase_07
+# Phase 1: held-out perplexity of a trained checkpoint, then one continuation
+python scripts/phase_01/evaluate.py --checkpoint hybrid_model.pt --val_tokens val_tokens.bin
+python scripts/phase_01/infer.py --checkpoint hybrid_model.pt --prompt "The appellant was convicted under Section 302 of the Indian Penal Code and"
 
-# Prior case retrieval evaluation (requires local ground-truth qrels file)
-python scripts/phase_07/evaluate.py --prediction_file submissions/phase_07/best_official/prediction.json
+# Phase 1: a short training run from tokenized data
+python scripts/phase_01/train.py --config configs/phase_01/config.json --data_dir path/to/folder_with_train_tokens --steps 100
 ```

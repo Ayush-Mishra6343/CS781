@@ -1,6 +1,4 @@
 {
-  "backbone": "law-ai/InLegalBERT",
-  "lr": 2e-05,
-  "batch_size": 16,
-  "epochs": 5
+  "model": "Not identified",
+  "note": "The values listed here before (a RoBERTa or InLegalBERT backbone, learning rate, batch size, threshold) did not come from any notebook and were removed."
 }

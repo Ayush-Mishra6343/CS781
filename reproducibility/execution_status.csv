@@ -1,8 +1,8 @@
 Phase,Notebook File,Execution Status,Verified Environment,Execution Notes
-Phase 1,CS781_Phase1_HybridLegalLM_Pretraining.ipynb,Fully executed,Kaggle GPU P100 / Local PyTorch,"Full pretraining loop executed; loss 3.0722, PPL 21.589, 1000 continuations generated"
-Phase 2,CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb,Fully executed,Kaggle GPU T4 / Local PyTorch,"Complete 6-epoch run, strict span alignment, calibrated character boundaries preserved"
-Phase 3,CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb,Fully executed,Kaggle GPU T4 / Local PyTorch,"All 6 modules executed; assertion proofs, perplexity comparisons, reload tests passed"
-Phase 4,CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb,Fully executed,Kaggle GPU T4 / Local PyTorch,6-epoch training progression executed; Dev Macro-F1 0.6886 verified
-Phase 5,CS781_Phase5_LSI_Hierarchical_LoRMA.ipynb,Fully executed,Kaggle GPU T4 / Local PyTorch,"Step-zero identity verified, multi-label training executed; Macro-F1 0.3700 verified"
-Phase 6,CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb,Fully executed,Kaggle GPU T4 / Local PyTorch,Student distillation executed; 100 MBR consensus summaries generated (score 0.8363)
-Phase 7,CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb,Fully executed,Kaggle GPU T4 / Local PyTorch,BM25 + neural reranker executed; 237 test queries ranked (score 0.3739)
+Phase 1,CS781_Phase1_HybridLegalLM_Pretraining.ipynb,Executed (38 of 45 code cells),Kaggle Tesla T4,"Code is the hybrid model, but the saved outputs come from the full-attention (V1) run (loss 3.0722, PPL 21.59). The hybrid model's own values are loss 3.0554, PPL 21.23"
+Phase 2,CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb,Executed (71 of 81 code cells),Kaggle Tesla T4,"Saved outputs are pre-flight smoke tests (a one-epoch test checkpoint), not a full 6-epoch training log"
+Phase 3,CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb,Not executed (0 of 12 code cells),None,Notebook saved without outputs
+Phase 4,CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb,Not executed (0 of 9 code cells),None,Notebook saved without outputs
+Phase 5,CS781_Phase5_LSI_Hierarchical_LoRMA.ipynb,Not executed (0 of 7 code cells),None,"Notebook saved without outputs; no cell creates the model, so it stops at the optimizer"
+Phase 6,CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb,Executed (8 of 8 code cells),Local RTX 4060 laptop GPU,"Outputs show setup, parameter counts, a results table and packaging of submission_V1_Deep16_KD_MBR2.zip, an earlier pipeline. The last cell was edited after this run and now uses an undefined name (device). The archived submission comes from scripts/phase_06/infer.py"
+Phase 7,CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb,Executed (7 of 7 code cells),Local RTX 4060 laptop GPU,"Outputs show the dev results table and packaging of the 237-query test submission. The last cell was edited after this run and now calls an undefined function (tokenize); scripts/phase_07/infer.py --method fusion reproduces the submission exactly"

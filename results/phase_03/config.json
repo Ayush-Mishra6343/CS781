@@ -1,31 +1,74 @@
 {
   "phase": 3,
-  "submission_id": 992721,
-  "filename": "v1_ensemble.zip",
-  "date": "2026-10-16 15:39",
-  "score": 0.4337,
-  "metric": "Macro F1 (Official Codabench Test)",
-  "selected": true,
-  "dev_score": 0.4107,
-  "ensemble_components": [
-    {
-      "model": "Legal-RoBERTa + LoRA (r=16, alpha=32)",
-      "weight": 0.45
+  "archived_submission": {
+    "file": "submission.zip (prediction.json inside)",
+    "likely_submission_id": 990317,
+    "score": 0.4292,
+    "metric": "Macro F1 over the 13 roles (official Codabench test score, awaiting the screenshot)",
+    "note": "The archived prediction.json equals the vote of the three taggers' saved test predictions, and compresses to the recorded size of submission.zip (1,557 bytes). v1_ensemble.zip (8,174 bytes) is a zip of the vote's run folder, not a submission. An earlier version of this file described a LoRA + LoRMA + BitFit ensemble on Legal-RoBERTa and InLegalBERT with a dev score of 0.4107; no notebook builds it, and 0.4107 is the dev score of one V1 tagger."
+  },
+  "best_recorded_score": {
+    "submission_id": 992721,
+    "score": 0.4337,
+    "model": "not identified",
+    "file": "not in the repository"
+  },
+  "model": {
+    "name": "Vote of three V1 context taggers",
+    "scripts": [
+      "scripts/phase_03/train.py",
+      "scripts/phase_03/infer.py",
+      "scripts/phase_03/evaluate.py"
+    ],
+    "roles": [
+      "Fact",
+      "Issue",
+      "ArgumentPetitioner",
+      "ArgumentRespondent",
+      "Statute",
+      "Dissent",
+      "PrecedentReliedUpon",
+      "PrecedentNotReliedUpon",
+      "PrecedentOverruled",
+      "RulingByLowerCourt",
+      "RatioOfTheDecision",
+      "RulingByPresentCourt",
+      "None"
+    ],
+    "sentence_vectors": "frozen Phase 1 V1 model (94,762,752 parameters); each sentence tokenised alone, at most 512 tokens, no start or end token; V1's final normalised state at the last token; bfloat16",
+    "tagger": "2-layer bidirectional LSTM (768 -> 256 each way, dropout 0.25) and a linear layer to 13 roles; 3,684,877 parameters",
+    "members": [
+      {
+        "name": "context",
+        "recipe": "train.py --recipe context",
+        "notebook": "notebooks/phase_03_rhetorical_role_classification/historical_experiments/Phase3_RR_V1_Balanced_Context_v3_Codabench.ipynb",
+        "dev_mean_macro_f1": 0.3671,
+        "leaderboard": 0.4311
+      },
+      {
+        "name": "continued",
+        "recipe": "train.py --recipe continue --init_checkpoint <context tagger>",
+        "notebook": "notebooks/phase_03_rhetorical_role_classification/historical_experiments/Phase3_RR_V1_Safe_Retrain_v5.ipynb",
+        "dev_mean_macro_f1": 0.4107,
+        "leaderboard": 0.4278
+      },
+      {
+        "name": "cross-validated refit",
+        "recipe": "train.py --recipe refit",
+        "notebook": "notebooks/phase_03_rhetorical_role_classification/historical_experiments/Phase3_RR_V1_Sequence_CV_v4_fixed.ipynb",
+        "out_of_fold_mean_macro_f1": 0.3696,
+        "leaderboard": 0.3941
+      }
+    ],
+    "vote": "most votes wins; when all three differ, the context tagger's role",
+    "training": {
+      "batches": "one CL and one IT judgment per update; each judgment's loss averaged over its own sentences",
+      "loss": "cross-entropy with role weights: (mean role share / role share) ** 0.5, capped at 3, shares averaged over CL and IT",
+      "optimizer": "AdamW, weight decay 0.001, gradient clipping 1.0",
+      "selection": "mean of the CL and IT macro-F1 over all 13 roles on the dev split"
     },
-    {
-      "model": "InLegalBERT + LoRMA (Low-Rank Moving Average)",
-      "weight": 0.35
-    },
-    {
-      "model": "InLegalBERT + BitFit (Bias-Only Tuning)",
-      "weight": 0.2
-    }
-  ],
-  "training": {
-    "loss": "Asymmetric Focal Loss (gamma_neg=4, gamma_pos=1)",
-    "optimizer": "AdamW",
-    "lr": 0.0002,
-    "batch_size": 32,
-    "epochs": 5
-  }
+    "rebuild_check": "scripts/phase_03/infer.py with the three saved checkpoints gives 2,192 of the 2,197 archived test roles (its sentence vectors are half precision on a different GPU); the vote of the three saved prediction files gives all 2,197",
+    "not_kept": "The three checkpoints (about 15 MB each) are on the author's drive, not in the repository."
+  },
+  "data": "CL and IT judgments: 40 training, 5 dev and 5 test per domain (10,593 + 6,252 training sentences)"
 }

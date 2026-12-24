@@ -1,7 +1,7 @@
 {
-  "first_stage": "BM25 (k1=1.5, b=0.75, top_k=50)",
-  "second_stage": "Cross-Encoder (Legal-RoBERTa)",
-  "rrf_k": 60,
-  "score_normalization": "min_max",
+  "bm25": "k1=1.8, b=0.75; first and last 2,000 words plus word pairs; top 150 candidates",
+  "citation_bonus": "+400 per case citation shared with the candidate's first 25 sentences",
+  "neural_rank_bonus": "100 * 0.5 * (1/(20+r1) + 1/(20+r2)); +80 if either rank <= 10; +40 more if <= 5",
+  "neural_retrievers": "E1 (Phase 1 full-attention LM + LoRMA) and E4 (Phase 1 hybrid LM + prefix tuning), each a 4 x 256-token chunk dual encoder",
   "cut_off": 7
 }

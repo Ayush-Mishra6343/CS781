@@ -4,15 +4,11 @@
   "phase_name": "Phase 2: Legal Named Entity Recognition (L-NER)",
   "timestamp": "2026-10-10 22:10",
   "portal_score": 0.2931,
-  "evaluation_metric": "Strict Micro F1",
+  "evaluation_metric": "Strict Macro F1",
   "status": "Superseded",
-  "approach": "LoRMA parameter-efficient adapter on RoBERTa-Legal",
-  "producing_notebook": "notebooks/phase_02_legal_ner/historical_experiments/Legal_NER_Phase2_V1_0p323_Rescue.ipynb",
+  "approach": "Recovery-control rerun of the character-level model (Phase 1 V1, fully fine-tuned; character head with multi-scale convolutions) with the original split and settings",
+  "producing_notebook": "notebooks/phase_02_legal_ner/historical_experiments/Legal_NER_Phase2_V1_Recovery_Control_Single_Submission.ipynb",
   "hyperparameters": {
-    "backbone": "roberta-base",
-    "peft_type": "LoRMA",
-    "rank": 8,
-    "lr": 0.0001,
-    "trainable_params_pct": 1.2
+    "see": "submissions/phase_02/runs/975680/config.json"
   }
 }
