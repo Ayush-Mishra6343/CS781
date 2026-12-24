@@ -185,7 +185,7 @@ class TransformerBlock(nn.Module):
 
 
 class V1LegalLM(nn.Module):
-    """Phase 1 Pretrained Legal Language Model (113.96M parameters)."""
+    """Phase 1 Pretrained Legal Language Model (V1, 94.8M parameters)."""
 
     def __init__(
         self,
@@ -300,7 +300,8 @@ class CrossWindowTransformer(nn.Module):
             batch_first=True,
             norm_first=True,
         )
-        self.transformer = nn.TransformerEncoder(encoder_layer, num_layers=num_layers)
+        # enable_nested_tensor=False only silences a warning: the fast path it names is off anyway with norm_first.
+        self.transformer = nn.TransformerEncoder(encoder_layer, num_layers=num_layers, enable_nested_tensor=False)
         self.norm = nn.LayerNorm(hidden_dim)
 
     def forward(self, window_embeds: torch.Tensor, window_mask: torch.Tensor) -> torch.Tensor:

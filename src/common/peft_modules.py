@@ -3,6 +3,8 @@ Parameter-Efficient Fine-Tuning (PEFT) library:
 - LoRA: Low-Rank Adaptation
 - LoRMA: Low-Rank Moving Average Adapter
 - BitFit: Bias-Term Only Tuning
+
+Not used by the phase scripts; each phase defines its own adapters (e.g. src/phase_06/lora.py).
 """
 import torch
 import torch.nn as nn

@@ -1,6 +1,9 @@
 """
 Phase 5: Legal Statute Identification (LSI)
 Architecture: Hierarchical Local-Global SwiGLU Network + Sparse Lexical Fusion.
+
+Note: a small sketch, not the trained model. The model the Phase 5 scripts
+train and run is HLGSwiGLULoRMALSI in models.py.
 """
 import torch
 import torch.nn as nn

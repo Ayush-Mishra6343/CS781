@@ -2,6 +2,8 @@
 Phase 1: In-House Legal Language Model Architecture.
 Decoder-only Transformer with Rotary Position Embeddings (RoPE),
 Pre-Layer Normalization, and Multi-Head Self-Attention.
+
+Not used by the phase scripts; the Phase 1 model is src/phase_01/model.py.
 """
 import torch
 import torch.nn as nn

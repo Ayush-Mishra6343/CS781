@@ -6,6 +6,8 @@ Implements:
 3. Resumable atomic checkpointing (last_checkpoint.pt and best_checkpoint.pt).
 4. Validation Macro-F1, Micro-F1, Subset Accuracy, and threshold tracking per epoch.
 5. GPU memory monitoring and execution logging.
+
+Not used: scripts/phase_05/train.py has its own training loop. Kept for reference.
 """
 
 import csv

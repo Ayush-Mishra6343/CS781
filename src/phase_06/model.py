@@ -1,5 +1,9 @@
 """Phase 6 Neural Architecture & Model Definition.
 
+Not used by the submitted Phase 6 pipeline. The submitted headnotes were written by
+the Phase 1 V1 model as trained (see scripts/phase_06/infer.py); this 16-layer
+student is an earlier experiment, kept for reference.
+
 Stage: Net2Net Structural Depth Growth (12 -> 16 Layers).
 Expands the V1WideLegalLM architecture from 12 layers to 16 layers (~158M parameters).
 Functions:

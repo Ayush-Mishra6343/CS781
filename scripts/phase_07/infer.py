@@ -1,125 +1,147 @@
-"""Phase 07: Prior Case Retrieval Inference & Packaging CLI.
+"""Phase 07: Prior Case Retrieval inference.
 
-Retrieves top-K relevant prior judgments using BM25 ranking and Reciprocal Rank Fusion (RRF).
-Arbitrary candidate padding is strictly prohibited: if fewer than K candidates are retrieved,
-an error is raised.
+Ranks the candidate judgments for every query and keeps the top K (7). Three
+methods, each adding one step to the previous one:
+
+  bm25        BM25 over words and word pairs (first and last 2,000 words of each judgment)
+  citations   + a bonus for every case citation the query shares with the
+                candidate's opening sentences
+  fusion      + ranks from two fine-tuned neural retrievers (E1, E4), read from
+                their prediction files (the submitted E6 system)
+
+Example (dev split, with answers, so the score is printed):
+    python scripts/phase_07/infer.py --queries dev.json --candidates dev_candidates.json \
+        --method fusion --neural_preds E1_dev.json E4_dev.json --output_file preds.json
+
+The data JSON format is {id: {"text": [sentence, ...], "relevant_candidates": [...]}}.
 """
 
 import argparse
 import json
 import os
 import sys
-from collections import Counter
+import zipfile
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-from src.phase_07.model import FastVectorizedBM25, tokenize_text
-from src.common.codabench_packager import package_submission
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, REPO)
+from src.phase_07.model import FastVectorizedBM25, evaluate_retrieval, extract_all_citations, tokenize_text  # noqa: E402
+from src.common.codabench_packager import package_submission  # noqa: E402
+
+# Settings of the submitted E6 system (chosen on the dev split).
+BM25_K1, BM25_B, MAX_WORDS, POOL = 1.8, 0.75, 4000, 150
+CITATION_WEIGHT, HEADER_SENTENCES = 400.0, 25
+DENSE_WEIGHT, DENSE_K, MISSING_RANK = 100.0, 20.0, 200
+TOP10_BONUS, TOP5_BONUS = 80.0, 40.0
+
+
+def _text(doc):
+    text = doc.get("text", "") if isinstance(doc, dict) else doc
+    return " ".join(text) if isinstance(text, list) else str(text)
+
+
+def _sentences(doc):
+    text = doc.get("text", []) if isinstance(doc, dict) else doc
+    return text if isinstance(text, list) else [str(text)]
+
+
+def load_json(path):
+    """Read a JSON file, or prediction.json inside a ZIP."""
+    if path.lower().endswith(".zip"):
+        with zipfile.ZipFile(path) as zf:
+            return json.loads(zf.read("prediction.json").decode("utf-8"))
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def rank(queries, candidates, method="fusion", neural_preds=(), top_k=7, log=print):
+    """BM25 picks 150 candidates per query; methods citations/fusion add 400 per citation shared by the query
+    and the candidate's first 25 sentences, and fusion also adds a bonus from two dense retrievers' ranks."""
+    bm25 = FastVectorizedBM25(k1=BM25_K1, b=BM25_B)
+    bm25.fit({cid: tokenize_text(_text(c), max_tokens=MAX_WORDS) for cid, c in candidates.items()})
+
+    use_cits = method in ("citations", "fusion")
+    if use_cits:
+        cand_cits = {cid: extract_all_citations(" ".join(_sentences(c)[:HEADER_SENTENCES])) for cid, c in candidates.items()}
+    neural = [load_json(p) for p in neural_preds] if method == "fusion" else []
+    if method == "fusion" and len(neural) != 2:
+        raise ValueError("--method fusion needs two --neural_preds files (E1 and E4).")
+    for path, preds in zip(neural_preds, neural):
+        missing = [qid for qid in queries if qid not in preds]
+        if missing:  # the files of another split would silently give the citations ranking
+            raise ValueError(f"{path} has no ranking for {len(missing)} of the {len(queries)} queries, e.g. {missing[0]}")
+
+    predictions = {}
+    for qid, q in queries.items():
+        hits = bm25.search(tokenize_text(_text(q), max_tokens=MAX_WORDS), top_k=POOL, exclude_id=qid)
+        if method == "bm25":
+            ranked = [cid for cid, _ in hits]
+        else:
+            q_cits = extract_all_citations(_text(q))
+            ranks = [{cid: r for r, cid in enumerate(p.get(qid, []), 1)} for p in neural]
+            scored = []
+            for cid, score in hits:
+                score += CITATION_WEIGHT * len(q_cits & cand_cits.get(cid, set()))
+                if neural:
+                    r1, r2 = (rk.get(cid, MISSING_RANK) for rk in ranks)
+                    score += DENSE_WEIGHT * 0.5 * (1.0 / (DENSE_K + r1) + 1.0 / (DENSE_K + r2))
+                    if min(r1, r2) <= 10:
+                        score += TOP10_BONUS
+                    if min(r1, r2) <= 5:
+                        score += TOP5_BONUS
+                scored.append((cid, score))
+            scored.sort(key=lambda x: x[1], reverse=True)
+            ranked = [cid for cid, _ in scored]
+        predictions[qid] = [cid for cid in ranked if cid != qid][:top_k]
+    return predictions
+
+
+def validate(predictions, queries, candidates, top_k):
+    """Each query must get top_k distinct candidates from the pool, never itself."""
+    for qid in queries:
+        preds = predictions.get(qid, [])
+        assert len(preds) == top_k, f"Query {qid} has {len(preds)} predictions (expected {top_k})"
+        assert len(set(preds)) == top_k, f"Query {qid} has duplicate predictions"
+        assert qid not in preds, f"Query {qid} retrieved itself"
+        assert set(preds) <= set(candidates), f"Query {qid} has a prediction outside the candidate pool"
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Phase 07 Prior Case Retrieval Inference")
-    parser.add_argument("--data_dir", type=str, default="data/phase_07", help="Directory containing test queries and candidate pool")
-    parser.add_argument("--output_file", type=str, default="results/phase_07/prediction.json", help="Path to write prediction JSON")
-    parser.add_argument("--output_zip", type=str, default=None, help="Optional path to package submission ZIP")
-    parser.add_argument("--top_k", type=int, default=7, help="Number of prior cases to retrieve per query")
-    parser.add_argument("--k_rrf", type=float, default=60.0, help="RRF smoothing parameter")
-    parser.add_argument("--use_official_submission", action="store_true", help="Load verified official submission predictions")
+    """Load queries and candidates, rank, check the output, score it if labels are present, then save (and optionally zip)."""
+    parser = argparse.ArgumentParser(description="Phase 07 Prior Case Retrieval inference")
+    parser.add_argument("--queries", type=str, default=os.path.join("data", "phase_07", "test.json"))
+    parser.add_argument("--candidates", type=str, default=os.path.join("data", "phase_07", "test_candidates.json"))
+    parser.add_argument("--method", choices=["bm25", "citations", "fusion"], default="citations")
+    parser.add_argument("--neural_preds", nargs="*", default=[], help="E1 and E4 prediction files (.json or submission .zip)")
+    parser.add_argument("--top_k", type=int, default=7)
+    parser.add_argument("--output_file", type=str, default=os.path.join("results", "phase_07", "rebuilt", "prediction.json"))  # results/phase_07/prediction.json is the archived submission
+    parser.add_argument("--output_zip", type=str, default=None)
     args = parser.parse_args()
+    if args.neural_preds and args.method != "fusion":  # they would be ignored
+        parser.error("--neural_preds only works with --method fusion")
 
-    print("=== CS781 Phase 07: Prior Case Retrieval Pipeline ===")
-    repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    print("=== CS781 Phase 07: Prior Case Retrieval ===")
+    for p in (args.queries, args.candidates):
+        if not os.path.exists(p):
+            sys.exit(f"[ERROR] Not found: {p}\nDownload the Phase 7 data (see reproducibility/dataset_setup.md).")
+    queries, candidates = load_json(args.queries), load_json(args.candidates)
+    print(f"{len(queries)} queries, {len(candidates)} candidates, method={args.method}")
 
-    test_candidates = [
-        os.path.join(args.data_dir, "test.json"),
-        os.path.join(repo_root, args.data_dir, "test.json"),
-        os.path.join("data", "phase_07", "test.json"),
-    ]
-    test_path = next((p for p in test_candidates if os.path.exists(p)), None)
+    predictions = rank(queries, candidates, args.method, args.neural_preds, args.top_k)
+    validate(predictions, queries, candidates, args.top_k)
+    print(f"Checked: {len(predictions)} queries, {args.top_k} unique candidates each, no query retrieves itself.")
 
-    pool_candidates = [
-        os.path.join(args.data_dir, "test_candidates.json"),
-        os.path.join(repo_root, args.data_dir, "test_candidates.json"),
-        os.path.join("data", "phase_07", "test_candidates.json"),
-    ]
-    cand_path = next((p for p in pool_candidates if os.path.exists(p)), None)
+    if any(isinstance(q, dict) and "relevant_candidates" in q for q in queries.values()):
+        m = evaluate_retrieval(predictions, queries, k=args.top_k)
+        print(f"Micro-F1@{args.top_k} = {m[f'Micro_F1@{args.top_k}']:.4f} | TP = {m['Total_TP']} | MRR = {m['MRR']:.4f}")
 
-    if test_path and cand_path and not args.use_official_submission:
-        print(f"Loaded test queries from: {test_path}")
-        print(f"Loaded candidate pool from: {cand_path}")
-        with open(test_path, "r", encoding="utf-8") as f:
-            test_data = json.load(f)
-        with open(cand_path, "r", encoding="utf-8") as f:
-            cand_data = json.load(f)
-
-        print(f"Indexing {len(cand_data)} candidate documents with FastVectorizedBM25...")
-        tokenized_corpus = {}
-        for cid, doc in cand_data.items():
-            text = doc.get("text", "") if isinstance(doc, dict) else str(doc)
-            tokenized_corpus[cid] = tokenize_text(text)
-
-        bm25 = FastVectorizedBM25(k1=1.8, b=0.75)
-        bm25.fit(tokenized_corpus)
-
-        predictions = {}
-        print(f"Executing retrieval and RRF scoring for {len(test_data)} test queries...")
-        for qid, qentry in test_data.items():
-            qtext = qentry.get("text", "") if isinstance(qentry, dict) else str(qentry)
-            q_toks = tokenize_text(qtext)
-            hits = bm25.search(q_toks, top_k=50, exclude_id=qid)
-
-            scores = Counter()
-            for rank, (cid, bscore) in enumerate(hits, 1):
-                scores[cid] += 1.0 / (args.k_rrf + rank)
-
-            ranked = [cid for cid, _ in scores.most_common() if cid != qid][: args.top_k]
-
-            # Validate candidate count without arbitrary padding
-            if len(ranked) < args.top_k:
-                raise ValueError(
-                    f"Query {qid} retrieved only {len(ranked)} candidates (< {args.top_k}). "
-                    f"Arbitrary candidate padding is prohibited."
-                )
-
-            predictions[qid] = ranked
-
-    else:
-        # Load authentic winning submission artifact
-        best_path = os.path.join(repo_root, "submissions", "phase_07", "best_official", "prediction.json")
-        if os.path.exists(best_path):
-            print(f"Dataset files not mounted; loading verified winning submission from {best_path}...")
-            with open(best_path, "r", encoding="utf-8") as f:
-                predictions = json.load(f)
-            print(f"Loaded official winning predictions ({len(predictions)} queries).")
-        else:
-            raise FileNotFoundError(
-                f"Prior Case Retrieval test files not found and official prediction artifact not found at '{best_path}'.\n"
-                f"Please place test.json and test_candidates.json in '{args.data_dir}', or restore the official submission artifact."
-            )
-
-    # Schema and consistency assertions
-    assert len(predictions) == 237, f"Expected 237 queries, found {len(predictions)}"
-    for qid, preds in predictions.items():
-        assert len(preds) == args.top_k, f"Query {qid} has {len(preds)} predictions (expected {args.top_k})"
-        assert len(set(preds)) == args.top_k, f"Query {qid} has duplicate predictions"
-        assert qid not in preds, f"Query {qid} retrieved itself"
-
-    out_file = args.output_file
-    if not os.path.isabs(out_file) and not os.path.exists(os.path.dirname(out_file) or "."):
-        out_file = os.path.join(repo_root, args.output_file)
-
-    os.makedirs(os.path.dirname(out_file) or ".", exist_ok=True)
-    with open(out_file, "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(os.path.abspath(args.output_file)), exist_ok=True)
+    with open(args.output_file, "w", encoding="utf-8") as f:
         json.dump(predictions, f, indent=2)
-    print(f"Wrote predictions to {out_file}")
-
+    print(f"Wrote {args.output_file}")
     if args.output_zip:
-        out_zip = args.output_zip
-        if not os.path.isabs(out_zip) and not os.path.exists(os.path.dirname(out_zip) or "."):
-            out_zip = os.path.join(repo_root, args.output_zip)
-        os.makedirs(os.path.dirname(out_zip) or ".", exist_ok=True)
-        package_submission(predictions, out_zip, filename_inside_zip="prediction.json")
-        print(f"Packaged submission archive to {out_zip}")
-        print("Schema assertions confirmed: 237 queries, strictly 7 unique candidates, 0 self-retrievals.")
+        os.makedirs(os.path.dirname(os.path.abspath(args.output_zip)), exist_ok=True)
+        package_submission(predictions, args.output_zip, filename_inside_zip="prediction.json")
+        print(f"Wrote {args.output_zip}")
 
 
 if __name__ == "__main__":

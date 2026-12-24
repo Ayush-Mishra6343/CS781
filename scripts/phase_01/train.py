@@ -9,6 +9,7 @@ import json
 import os
 import sys
 import time
+from dataclasses import asdict
 import numpy as np
 import torch
 import torch.nn as nn
@@ -43,6 +44,8 @@ class LegalTokenDataset(Dataset):
 
 
 def main():
+    """Build the model from the config, pretrain it on next-token prediction for --steps steps and save a
+    checkpoint. Without the token file it only builds the model and counts its parameters."""
     parser = argparse.ArgumentParser(description="Phase 01: Pretrain HybridLegalLM")
     parser.add_argument("--config", type=str, default="configs/phase_01/config.json", help="Path to configuration JSON")
     parser.add_argument("--data_dir", type=str, default=os.environ.get("CS781_DATA_DIR", "./data"), help="Path to tokenized legal data")
@@ -50,7 +53,7 @@ def main():
     parser.add_argument("--steps", type=int, default=100, help="Number of pretraining steps")
     parser.add_argument("--batch_size", type=int, default=4, help="Per-device batch size")
     parser.add_argument("--lr", type=float, default=3e-4, help="Learning rate")
-    parser.add_argument("--max_seq_len", type=int, default=1024, help="Maximum sequence length")
+    parser.add_argument("--max_seq_len", type=int, default=None, help="Training block size (default: the config's max_seq_len)")
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
 
@@ -58,25 +61,16 @@ def main():
     print(f"Device: {args.device} | Config: {args.config}")
     os.makedirs(args.output_dir, exist_ok=True)
 
-    cfg = ModelConfig(max_seq_len=args.max_seq_len)
+    cfg = ModelConfig()
     if os.path.exists(args.config):
-        try:
-            with open(args.config, "r", encoding="utf-8") as cf:
-                data = json.load(cf)
-                cfg.vocab_size = data.get("vocab_size", cfg.vocab_size)
-                cfg.n_embd = data.get("hidden_dim", cfg.n_embd)
-                cfg.n_layer = data.get("n_layer", cfg.n_layer)
-        except Exception as e:
-            print(f"Notice: Could not parse {args.config}: {e}")
+        with open(args.config, "r", encoding="utf-8") as cf:
+            cfg = ModelConfig.from_dict(json.load(cf))
+    else:
+        print(f"Notice: {args.config} not found; using the default 94.8M-parameter configuration.")
+    block_size = args.max_seq_len or cfg.max_seq_len
+    print(f"Vocabulary: {cfg.vocab_size:,} | Layers: {cfg.n_layer} | Global-attention layers: {cfg.global_layers}")
 
-    model = HybridLegalLM(
-        vocab_size=cfg.vocab_size,
-        n_embd=cfg.n_embd,
-        n_layer=cfg.n_layer,
-        n_head=cfg.n_head,
-        n_kv_head=cfg.n_kv_head,
-        max_seq_len=cfg.max_seq_len,
-    ).to(args.device)
+    model = HybridLegalLM.from_config(cfg).to(args.device)
 
     total_params = sum(p.numel() for p in model.parameters())
     trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
@@ -91,12 +85,14 @@ def main():
 
     if token_file:
         print(f"Found tokenized dataset at: {token_file}")
-        dataset = LegalTokenDataset(token_file, block_size=args.max_seq_len, stride=args.max_seq_len)
+        dataset = LegalTokenDataset(token_file, block_size=block_size, stride=block_size)
         if len(dataset) == 0:
-            print("[NOTICE] Dataset contains insufficient tokens for sequence length. Exiting.")
-            return
+            raise SystemExit(f"{token_file} is shorter than one block of {block_size} tokens: nothing to train on.")
 
         loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=True, drop_last=True)
+        if len(loader) == 0:
+            raise SystemExit(f"The {len(dataset)} blocks don't fill one batch of {args.batch_size}: "
+                             "lower --batch_size or add data.")
         optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95), weight_decay=0.1)
         model.train()
 
@@ -110,7 +106,7 @@ def main():
             labels = batch["labels"].to(args.device)
 
             optimizer.zero_grad(set_to_none=True)
-            logits, loss = model(input_ids, targets=labels)
+            _, _, loss = model(input_ids, targets=labels)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
@@ -120,15 +116,16 @@ def main():
 
             if step % 20 == 0 or step == args.steps:
                 elapsed = time.time() - start_time
-                avg_loss = running_loss / max(1, step)
+                avg_loss = running_loss / step
                 print(f"  Step {step}/{args.steps} | Loss: {avg_loss:.4f} | Elapsed: {elapsed:.1f}s")
 
             if step >= args.steps:
                 break
 
         ckpt_path = os.path.join(args.output_dir, "hybrid_legal_lm_step.pt")
-        torch.save({"step": step, "model_state_dict": model.state_dict()}, ckpt_path)
-        print(f"Pretraining steps complete. Saved checkpoint to: {ckpt_path}")
+        torch.save({"step": step, "model_state_dict": model.state_dict(), "config": asdict(cfg)}, ckpt_path)
+        print(f"Pretraining finished after {step} of {args.steps} steps"
+              f"{'' if step >= args.steps else ' (the data was used once)'}. Saved checkpoint to: {ckpt_path}")
     else:
         print(f"\n[NOTE] Tokenized training data ('train_tokens.bin') not found in '{args.data_dir}'.")
         print("To run pretraining, place tokenized memmap binary in the data directory.")

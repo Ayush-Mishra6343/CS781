@@ -8,14 +8,18 @@
   "selected": true,
   "dev_score": 0.4125,
   "pipeline": {
-    "stage_1_candidate_generation": "Vectorized BM25 (Top 50 candidates)",
-    "stage_2_dense_retrieval": "InLegalBERT Bi-Encoder Cosine Similarity",
-    "stage_3_reranking": "LambdaMART GBDT + Cross-Encoder with Hard Negative Mining",
+    "stage_1_candidate_generation": "BM25 (k1=1.8, b=0.75) over the first and last 2,000 words plus word pairs; top 150",
+    "stage_2_citation_bonus": "+400 per case citation shared between the query and the candidate's first 25 sentences",
+    "stage_3_neural_rank_bonus": "E1 and E4 fine-tuned dual-encoder retrievers: 100 * 0.5 * (1/(20+r1) + 1/(20+r2)), +80 if either rank <= 10, +40 more if <= 5",
     "features": [
       "BM25 score",
-      "Cosine similarity",
-      "Citation graph co-occurrence",
-      "Party name match"
-    ]
+      "Shared case citations",
+      "Neural retriever ranks"
+    ],
+    "dev_scores_118_queries": {
+      "bm25": 0.3613,
+      "bm25_plus_citations": 0.4036,
+      "full": 0.4125
+    }
   }
 }

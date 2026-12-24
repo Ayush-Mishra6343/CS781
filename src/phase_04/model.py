@@ -1,6 +1,9 @@
 """
 Model architecture definition for Phase 4 CJPE - V4 Hybrid Decoder with LoRA.
 Preserves the exact Phase 1 pretrained architecture and LoRA adapter configuration.
+
+This is the V4 + LoRA model, the smallest member (weight 0.01) of the submitted
+blend. The submitted model itself is in hlg_model.py.
 """
 
 import math

@@ -2,9 +2,10 @@
   "phase": 1,
   "submission_id": 959798,
   "filename": "prediction.zip",
+  "filename_note": "This archived prediction.zip is byte-identical to the prefix-LM (V3) predictions, not the hybrid model's",
   "date": "2026-10-04 13:24",
   "score": 0.8308,
-  "metric": "Token Prediction Accuracy",
+  "metric": "BERTScore F1",
   "selected": true,
   "notebook_source": "v4.ipynb (Best of Phase 1)",
   "model_class": "HybridLegalLM",
@@ -47,8 +48,8 @@
     "warmup_steps": 500,
     "planned_steps": 3052,
     "mixed_precision": "AMP",
-    "best_validation_loss": 3.072204,
-    "best_validation_perplexity": 21.5894,
+    "best_validation_loss": 3.055407,
+    "best_validation_perplexity": 21.2298,
     "best_checkpoint_step": 3052
   },
   "generation": {

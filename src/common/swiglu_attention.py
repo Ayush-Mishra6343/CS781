@@ -1,6 +1,8 @@
 """
 Phase 4 & 5: SwiGLU Gated Feed-Forward + Local-Global Window Attention.
 Provides high expressive capacity for long-context Indian court cases.
+
+Not used by the phase scripts; Phases 4 and 5 define their layers in src/phase_04/hlg_model.py and src/phase_05/adapters.py.
 """
 import torch
 import torch.nn as nn

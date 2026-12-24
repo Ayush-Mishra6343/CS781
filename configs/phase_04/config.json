@@ -6,18 +6,42 @@
   "score": 0.6886,
   "metric": "Macro F1 (Official Codabench Test)",
   "selected": true,
-  "dev_score": 0.5838,
+  "dev_score": 0.7008,
+  "dev_note": "Rank blend on the 994 dev cases, with weights and threshold chosen on dev, so optimistic. The HLG model alone: 0.6956 at threshold 0.305 (epoch 5).",
   "architecture": {
-    "encoder": "SwiGLU Local-Global Context Attention Network",
-    "peft_adapter": "LoRMA+ Stage 2 (Low-Rank Moving Average)",
-    "activation": "SwiGLU (Swish Gated Linear Unit)",
-    "context_mechanism": "Hierarchical Window Pooling (512 local -> 4096 global)"
+    "backbone": "Phase 1 full-attention language model (V1: 12 layers, 768 dimensions), frozen",
+    "adapter": "SwiGLU-LoRMA on the query, key, value and output projections of all 12 layers (rank 16, alpha 32, dropout 0.05)",
+    "window_pooler": "masked mean and attention pooling, concatenated and projected to 768",
+    "document_model": "2-layer Transformer (8 heads, feed-forward 2048) over a verdict token and the window vectors",
+    "input": "up to 8 windows of 512 tokens per judgment, spread from start to end (stride 384)"
   },
   "training": {
-    "optimizer": "AdamW",
-    "lr": 0.00015,
+    "optimizer": "AdamW, weight decay 0.01",
+    "lr": 0.00025,
+    "lr_note": "The original script set 1.5e-4 for the adapters, but its name filter matched no parameter, so every trainable weight used 2.5e-4",
+    "schedule": "linear warmup over 10% of updates, then cosine decay",
     "batch_size": 16,
-    "loss": "BCEWithLogitsLoss with Label Smoothing",
-    "epochs": 8
+    "batch_note": "4 cases per step x 4 accumulation steps",
+    "loss": "cross-entropy with label smoothing 0.05",
+    "epochs": 6,
+    "best_epoch": 5,
+    "precision": "bf16 autocast",
+    "seed": 781
+  },
+  "ensemble": {
+    "method": "weighted average of each model's ranks, scaled to 0-1",
+    "weights": {
+      "hlg": 0.85,
+      "v2_improved": 0.11,
+      "v1_adapter": 0.03,
+      "v4_lora": 0.01
+    },
+    "member_dev_macro_f1": {
+      "hlg": 0.6956,
+      "v2_improved": 0.6086,
+      "v1_adapter": 0.6177,
+      "v4_lora": 0.5974
+    },
+    "threshold": 0.56
   }
 }
