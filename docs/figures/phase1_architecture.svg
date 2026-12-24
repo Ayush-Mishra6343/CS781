@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="318" viewBox="0 0 1000 318" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">Phase 1 hybrid-attention language model</title>
+<desc id="d">Text is split into 25,000 BPE tokens, embedded in 768 dimensions and passed through 12 transformer layers, of which layers 1, 5, 9 and 12 attend to every earlier token and the other 8 only to the last 256 tokens; the output layer gives next-token probabilities.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#b9bfc6"/></marker></defs>
+<text x="24" y="34" font-size="19" font-weight="600" fill="#191919" text-anchor="start">Phase 1 · the hybrid-attention language model (V4)</text>
+<text x="24" y="58" font-size="13" fill="#666666" text-anchor="start">8 of its 12 layers look back only 256 tokens, yet held-out perplexity is 21.23: slightly better than full attention (21.59).</text>
+<rect x="24" y="84" width="78" height="84" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<text x="63.0" y="131.0" font-size="14" font-weight="600" fill="#191919" text-anchor="middle">Text</text>
+<rect x="126" y="84" width="140" height="84" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<text x="196.0" y="113.0" font-size="14" font-weight="600" fill="#191919" text-anchor="middle">Tokenizer</text>
+<text x="196.0" y="131.0" font-size="12" fill="#666666" text-anchor="middle">25,000 byte-level</text>
+<text x="196.0" y="149.0" font-size="12" fill="#666666" text-anchor="middle">BPE tokens</text>
+<rect x="290" y="84" width="124" height="84" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<text x="352.0" y="122.0" font-size="14" font-weight="600" fill="#191919" text-anchor="middle">Embeddings</text>
+<text x="352.0" y="140.0" font-size="12" fill="#666666" text-anchor="middle">768 dimensions</text>
+<path d="M102,126.0 L124,126.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M266,126.0 L288,126.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M414,126.0 L436,126.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="438" y="84" width="400" height="84" rx="10" fill="#f6f8fa" stroke="#1757ac" stroke-width="1.5"/>
+<text x="638.0" y="106" font-size="12" font-weight="600" fill="#1757ac" text-anchor="middle">12 transformer layers</text>
+<rect x="454.0" y="118" width="27" height="38" rx="5" fill="#1b64be"/>
+<text x="467.5" y="142" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">G</text>
+<rect x="485.0" y="118" width="27" height="38" rx="5" fill="#6aabf1"/>
+<text x="498.5" y="142" font-size="13" font-weight="600" fill="#0b2447" text-anchor="middle">L</text>
+<rect x="516.0" y="118" width="27" height="38" rx="5" fill="#6aabf1"/>
+<text x="529.5" y="142" font-size="13" font-weight="600" fill="#0b2447" text-anchor="middle">L</text>
+<rect x="547.0" y="118" width="27" height="38" rx="5" fill="#6aabf1"/>
+<text x="560.5" y="142" font-size="13" font-weight="600" fill="#0b2447" text-anchor="middle">L</text>
+<rect x="578.0" y="118" width="27" height="38" rx="5" fill="#1b64be"/>
+<text x="591.5" y="142" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">G</text>
+<rect x="609.0" y="118" width="27" height="38" rx="5" fill="#6aabf1"/>
+<text x="622.5" y="142" font-size="13" font-weight="600" fill="#0b2447" text-anchor="middle">L</text>
+<rect x="640.0" y="118" width="27" height="38" rx="5" fill="#6aabf1"/>
+<text x="653.5" y="142" font-size="13" font-weight="600" fill="#0b2447" text-anchor="middle">L</text>
+<rect x="671.0" y="118" width="27" height="38" rx="5" fill="#6aabf1"/>
+<text x="684.5" y="142" font-size="13" font-weight="600" fill="#0b2447" text-anchor="middle">L</text>
+<rect x="702.0" y="118" width="27" height="38" rx="5" fill="#1b64be"/>
+<text x="715.5" y="142" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">G</text>
+<rect x="733.0" y="118" width="27" height="38" rx="5" fill="#6aabf1"/>
+<text x="746.5" y="142" font-size="13" font-weight="600" fill="#0b2447" text-anchor="middle">L</text>
+<rect x="764.0" y="118" width="27" height="38" rx="5" fill="#6aabf1"/>
+<text x="777.5" y="142" font-size="13" font-weight="600" fill="#0b2447" text-anchor="middle">L</text>
+<rect x="795.0" y="118" width="27" height="38" rx="5" fill="#1b64be"/>
+<text x="808.5" y="142" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">G</text>
+<path d="M838,126.0 L860,126.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="862" y="84" width="114" height="84" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<text x="919" y="118" font-size="14" font-weight="600" fill="#191919" text-anchor="middle">Next-token</text>
+<text x="919" y="136" font-size="14" font-weight="600" fill="#191919" text-anchor="middle">probabilities</text>
+<text x="919" y="154" font-size="11.5" fill="#666666" text-anchor="middle">tied to embeddings</text>
+<rect x="24" y="196" width="468" height="84" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<rect x="42" y="210" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="49" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="56" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="63" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="70" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="77" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="84" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="91" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="42" y="217" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="49" y="217" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="56" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="63" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="70" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="77" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="84" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="91" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="42" y="224" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="49" y="224" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="56" y="224" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="63" y="224" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="70" y="224" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="77" y="224" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="84" y="224" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="91" y="224" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="42" y="231" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="49" y="231" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="56" y="231" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="63" y="231" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="70" y="231" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="77" y="231" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="84" y="231" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="91" y="231" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="42" y="238" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="49" y="238" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="56" y="238" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="63" y="238" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="70" y="238" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="77" y="238" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="84" y="238" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="91" y="238" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="42" y="245" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="49" y="245" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="56" y="245" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="63" y="245" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="70" y="245" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="77" y="245" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="84" y="245" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="91" y="245" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="42" y="252" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="49" y="252" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="56" y="252" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="63" y="252" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="70" y="252" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="77" y="252" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="84" y="252" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="91" y="252" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="42" y="259" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="49" y="259" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="56" y="259" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="63" y="259" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="70" y="259" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="77" y="259" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="84" y="259" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="91" y="259" width="6" height="6" rx="1" fill="#1b64be"/>
+<text x="116" y="226" font-size="14" font-weight="600" fill="#191919" text-anchor="start">Global layer, 4 of 12 (layers 1, 5, 9, 12)</text>
+<text x="116" y="247" font-size="13" fill="#666666" text-anchor="start">Each token attends to every earlier token.</text>
+<text x="116" y="266" font-size="11.5" fill="#666666" text-anchor="start">Grid: rows are tokens, filled cells what each one can see.</text>
+<rect x="508" y="196" width="468" height="84" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<rect x="526" y="210" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="533" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="540" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="547" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="554" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="561" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="568" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="575" y="210" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="526" y="217" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="533" y="217" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="540" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="547" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="554" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="561" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="568" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="575" y="217" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="526" y="224" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="533" y="224" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="540" y="224" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="547" y="224" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="554" y="224" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="561" y="224" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="568" y="224" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="575" y="224" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="526" y="231" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="533" y="231" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="540" y="231" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="547" y="231" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="554" y="231" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="561" y="231" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="568" y="231" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="575" y="231" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="526" y="238" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="533" y="238" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="540" y="238" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="547" y="238" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="554" y="238" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="561" y="238" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="568" y="238" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="575" y="238" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="526" y="245" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="533" y="245" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="540" y="245" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="547" y="245" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="554" y="245" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="561" y="245" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="568" y="245" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="575" y="245" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="526" y="252" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="533" y="252" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="540" y="252" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="547" y="252" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="554" y="252" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="561" y="252" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="568" y="252" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="575" y="252" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="526" y="259" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="533" y="259" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="540" y="259" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="547" y="259" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="554" y="259" width="6" height="6" rx="1" fill="#d8dee4"/>
+<rect x="561" y="259" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="568" y="259" width="6" height="6" rx="1" fill="#1b64be"/>
+<rect x="575" y="259" width="6" height="6" rx="1" fill="#1b64be"/>
+<text x="600" y="226" font-size="14" font-weight="600" fill="#191919" text-anchor="start">Local layer, 8 of 12</text>
+<text x="600" y="247" font-size="13" fill="#666666" text-anchor="start">Each token attends only to the last 256 tokens.</text>
+<text x="600" y="266" font-size="11.5" fill="#666666" text-anchor="start">Grid: rows are tokens, filled cells what each one can see.</text>
+<text x="24" y="306" font-size="12.5" fill="#666666" text-anchor="start">Every layer: rotary position embeddings · grouped-query attention (12 query heads share 4 key/value heads, so the generation cache is 3× smaller) · RMSNorm</text>
+</svg>
