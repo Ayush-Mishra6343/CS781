@@ -28,4 +28,4 @@ Initial hierarchical prototype. Simple mean-pooling diluted crucial ratio decide
 Mean-pooling across chunks failed to weight decisive legal holding sentences over narrative background.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb`](../../../../notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb)
+Named in the original record, not confirmed: [`notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb`](../../../../notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb)

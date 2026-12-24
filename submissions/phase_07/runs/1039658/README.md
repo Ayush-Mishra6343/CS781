@@ -28,4 +28,4 @@ Trained to discriminate confusing legal documents retrieved by BM25. Over-penali
 Hard negative mining selected false negatives (relevant cases with differing surface phrasing), depressing test score.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb`](../../../../notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb)
+Named in the original record, not confirmed: [`notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb`](../../../../notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb)

@@ -35,4 +35,4 @@ Validated custom 16k legal vocabulary against HuggingFace base tokenizers. Good 
 512-token maximum sequence length proved insufficient for multi-paragraph Indian Supreme Court judgments.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_A1_BPE_Tokenizer.ipynb`](../../../../notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_A1_BPE_Tokenizer.ipynb)
+Named in the original record, not confirmed: [`notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_A1_BPE_Tokenizer.ipynb`](../../../../notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_A1_BPE_Tokenizer.ipynb)

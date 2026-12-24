@@ -7,7 +7,7 @@ The course's Phase_3_RR folder holds (flat, or in Train/ and Test/ folders):
       {document id: [sentence, ...]}, no labels
   label_vocab.json
       {role: index} for the 13 official roles
-CL is corporate law and IT is information-technology law.
+CL is competition law and IT is income tax.
 """
 
 import json

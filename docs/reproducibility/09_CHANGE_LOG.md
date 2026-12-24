@@ -4,6 +4,8 @@
 **Student:** Ayush Mishra (Roll Number: 250253)  
 **Audit Standard:** Part 1 & Part 15 Specification (Comprehensive Change Traceability)
 
+The code-cell counts below are from November 2026; the [notebook audit](04_NOTEBOOK_EXECUTION_AUDIT.md) has the current ones.
+
 ---
 
 ## 1. Executive Summary of Changes

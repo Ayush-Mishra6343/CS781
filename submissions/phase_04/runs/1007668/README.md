@@ -26,10 +26,10 @@ Hierarchical Transformer with Focal Loss (gamma=2.0)
 - **Evaluation Harness:** Codabench Standard Execution Environment
 
 ## 4. Why Retained / Why Superseded
-Focal loss helped with the extreme judgment class distribution (Affirmed vs Reversed), but tended to over-predict reversals.
+As recorded: focal loss tended to over-predict reversals. No Phase 4 notebook or script uses it.
 
 ## 5. Failure Analysis / Critical Findings
 Hard negative downweighting caused false positive predictions on subtle dismissal rulings.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb`](../../../../notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb)
+Named in the original record, not confirmed: [`notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb`](../../../../notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb)

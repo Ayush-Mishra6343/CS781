@@ -35,7 +35,7 @@ Each phase of the course was one task on the same kind of document, scored on a 
   <img src="docs/figures/phase7_pipeline.svg" width="100%" alt="Phase 7 pipeline. Step 1: BM25 over words and word pairs from the first and last 2,000 words keeps the top 150 candidates, 0.3613 Micro-F1@7 on dev. Step 2: plus 400 for each case citation the query shares with the candidate's first 25 sentences, 0.4036 (+0.0423). Step 3: a bonus when either of two neural retrievers ranks the candidate in its top 10, and more in its top 5, 0.4125 (+0.0089). Result: the top 7 cases; 0.3739 on the hidden test set; best possible with 7 picks on dev 0.6181.">
 </picture>
 
-**Summarization (Phase 6)** uses two of the Phase 1 models. V2, with LoRA adapters, reads the judgment and writes a draft, which is filed under nine headings such as the outcome, holdings and citations. V1 then continues a prompt holding the start and end of the judgment plus that block, and what it writes after `FINAL HEADNOTE:` is the summary ([`scripts/phase_06/infer.py`](scripts/phase_06/infer.py)).
+**Summarization (Phase 6)** uses two of the Phase 1 models. V2, with LoRA adapters, reads the judgment and writes a draft. Simple text rules file it under headings such as the outcome, holdings and citations; three of the nine headings (legal issues, procedural history and limitations) hold the same sentence for every judgment. V1 then continues a prompt holding the start and end of the judgment plus that block, and what it writes after `FINAL HEADNOTE:` is the summary ([`scripts/phase_06/infer.py`](scripts/phase_06/infer.py)).
 
 ## Worked example
 
@@ -101,7 +101,7 @@ pip install -r requirements.txt
 python -m unittest discover tests/        # 107 tests, about a minute
 ```
 
-**Data and weights.** The course data is on Hugging Face as [`Exploration-Lab/CS-781-Capstone`](https://huggingface.co/datasets/Exploration-Lab/CS-781-Capstone) (accept the dataset terms first). The trained weights are not in the repo (GitHub's file size limit); [`checkpoints/CHECKPOINT_MANIFEST.csv`](checkpoints/CHECKPOINT_MANIFEST.csv) lists them with their SHA-256 hashes.
+**Data and weights.** The course data is on Hugging Face as [`Exploration-Lab/CS-781-Capstone`](https://huggingface.co/datasets/Exploration-Lab/CS-781-Capstone) (accept the dataset terms first). The trained weights are not in the repo (GitHub's file size limit) and are not published; [`checkpoints/CHECKPOINT_MANIFEST.csv`](checkpoints/CHECKPOINT_MANIFEST.csv) lists them with their SHA-256 hashes.
 
 **Every phase** has `train.py`, `infer.py` and `evaluate.py` in `scripts/phase_0X/`. [`scripts/README.md`](scripts/README.md) says what each one does and how it was checked against the original run. The headline numbers:
 
@@ -132,7 +132,7 @@ The notebooks in `notebooks/` are the original experiments. Each phase's `00_BES
 - **Phase 2's scripts have only run on synthetic data** here; its course data was not on the machine used to check them.
 - **Six of the 100 archived Phase 6 headnotes were edited by hand** to repair citations. The edits are listed in [`src/phase_06/cleaning.py`](src/phase_06/cleaning.py), and `--apply_manual_edits` applies them.
 - **Some dev scores are optimistic.** The Phase 7 fusion weights (400, 80, 40), the neural retrievers' best epoch and the Phase 4 blend weights were chosen on the same dev set they are scored on. The hidden test scores are the fair numbers.
-- **The citation matcher misses one common format.** It does not read "(1990) 3 SCC 100", which appears 31 times in 6 of the 118 dev queries. It is kept as submitted so the results reproduce.
+- **The citation matcher misses several common formats.** It does not read "(1990) 3 SCC 100", "[1965] 1 SCR 770", "[1953] SCR 1069" or the dotted "A.I.R. 1961 S.C. 751", among others: about 120 references in 30 of the 118 dev queries. It is kept as submitted so the results reproduce.
 
 ## What I did
 

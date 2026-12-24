@@ -30,7 +30,8 @@ portal; the recorded dates don't always fit the files' own times, so the screens
    and from the end (one third). The Phase 1 V2 encoder-decoder, with LoRA adapters trained for this task, writes a
    draft summary greedily (up to 220 tokens). Fixed rules file the draft under nine headings: disposition, legal
    issues, principal holdings, ratio decidendi, court reasoning, statutes and citations, essential facts, procedural
-   history and limitations.
+   history and limitations. The legal issues, procedural history and limitations are the same sentence for every
+   judgment.
 2. **Headnote (V1).** The Phase 1 V1 model reads a prompt of at most 720 tokens: a task line, the judgment packed to
    500 tokens and the evidence (at most 180 tokens). It writes up to 260 tokens greedily, with a repetition penalty
    (1.12) and no repeated 3-word sequence, and the text is cut back to its last full sentence if that keeps 82% of it.

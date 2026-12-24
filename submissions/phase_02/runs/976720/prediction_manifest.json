@@ -1,8 +1,9 @@
 {
   "submission_id": "976720",
   "phase": 2,
-  "artifact_file": "prediction.json",
-  "artifact_path": "submissions/phase_02/runs/976720/artifacts/prediction.json",
+  "artifact_file": null,
+  "artifact_path": null,
   "portal_score": 0.3092,
-  "metric": "Strict Macro F1"
+  "metric": "Strict Macro F1",
+  "note": "No prediction file for this run is in the repository."
 }

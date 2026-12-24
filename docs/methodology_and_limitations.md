@@ -11,7 +11,7 @@
 ### Phase 1: Domain-Specific Language Modeling
 - **Motivation:** Generic language models lack domain-specific syntactic understanding of Indian statutory structures, citation patterns, and archaic legal phraseology.
 - **Engineering Decision:** Pretrained a 94.76M parameter model from scratch on 100M tokens of Indian Supreme Court decisions using Grouped-Query Attention (GQA factor 3) and hybrid local-global sliding window attention.
-- **Finding:** GQA delivered a $2.8\times$ speedup during autoregressive KV-cache decoding (not re-measured here). On 5M held-out tokens the hybrid model reaches validation perplexity 21.23; the same model with full attention in every layer reaches 21.59.
+- **Finding:** On 5M held-out tokens the hybrid model reaches validation perplexity 21.23; the same model with full attention in every layer reaches 21.59.
 
 ### Phase 2: Calibrated Strict-Span Named Entity Recognition
 - **Motivation:** Phase 2 is scored on exact character spans, and an entity edge often falls inside a BPE token ("1956)," can be one token), so one tag per token can't mark it exactly.
@@ -26,7 +26,7 @@
 ### Phase 4: Court Judgment Prediction and Explanation
 - **Motivation:** Indian judgments average 4,500+ tokens, exceeding standard 512-token transformer context limits.
 - **Engineering Decision:** Developed a Hierarchical Local-Global SwiGLU-LoRMA architecture where the embeddings of up to eight 512-token windows are processed by a global document transformer.
-- **Finding:** Outperformed 3-region heuristics. Dev macro-F1 0.6956 for the model alone (best epoch) and 0.7008 for the rank blend of four models (weights chosen on dev); the blend's recorded Codabench test score is 0.6886.
+- **Finding:** Dev macro-F1 0.6956 for the model alone (best epoch) and 0.7008 for the rank blend of four models (weights chosen on dev); the blend's recorded Codabench test score is 0.6886.
 
 ### Phase 5: Multi-Label Legal Statute Identification
 - **Motivation:** A judgment usually applies several statutes at once (3.70 of 100 on average in training).
@@ -40,7 +40,7 @@
 
 ### Phase 7: Prior Case Retrieval Multi-Stage Reranking
 - **Motivation:** Lexical keyword search (BM25) fails on semantic synonymy, while dense neural retrieval misses exact statutory article numbers.
-- **Engineering Decision:** BM25 retrieval of the top 150 candidates, a +400 bonus for each case citation the query shares with a candidate, and a rank bonus from two dual-encoder retrievers fine-tuned from the Phase 1 language models. There is no cross-encoder or rank-fusion stage.
+- **Engineering Decision:** BM25 retrieval of the top 150 candidates, a +400 bonus for each case citation the query shares with a candidate, and a rank bonus from two dual-encoder retrievers fine-tuned from the Phase 1 language models. There is no cross-encoder; the rank bonus includes a small reciprocal-rank term.
 - **Finding:** On the 118 dev queries, Micro-F1@7 rises from 0.3613 (BM25) to 0.4036 with citations and 0.4125 with the neural bonus (MRR 0.8463); the weights were tuned on dev. Official test score: 0.3739 Micro-F1@7.
 
 ---
@@ -48,5 +48,5 @@
 ## 2. Technical Limitations & Future Work
 
 1. **GPU Memory Ceiling:** The Phase 4 model reads at most 8 windows of 512 tokens ($8 \times 512 = 4,096$ tokens) per judgment, which keeps training within an 8 GB laptop GPU (5.6 GB peak at 4 cases per step). Longer judgments are sampled, not read in full.
-2. **Class Imbalance in Statutes:** Rare penal provisions (< 20 occurrences in training corpus) suffer from lower recall compared to ubiquitous sections (e.g., IPC Section 302 or Section 34).
+2. **Class Imbalance in Statutes:** The rarest of the 100 statutes has 272 training cases, against 11,730 for the most common.
 3. **External Dependencies:** Offline reproduction requires pre-downloaded token caches and checkpoints.

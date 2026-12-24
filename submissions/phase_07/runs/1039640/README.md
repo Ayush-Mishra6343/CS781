@@ -32,4 +32,4 @@ Highest recorded Phase 7 score (0.3739, awaiting screenshot). `scripts/phase_07/
 The neural retrievers alone score 0.2223 and 0.1957 on dev, and add only 0.009 on top of BM25 with citations. The bonus weights were tuned on the dev set, so the dev scores are optimistic.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_07_prior_case_retrieval/CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb`](../../../../notebooks/phase_07_prior_case_retrieval/CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb)
+`scripts/phase_07/infer.py --method fusion` rebuilds the archived predictions exactly (237 of 237). The notebook named in the original record is an earlier BM25 version: [`notebooks/phase_07_prior_case_retrieval/CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb`](../../../../notebooks/phase_07_prior_case_retrieval/CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb)

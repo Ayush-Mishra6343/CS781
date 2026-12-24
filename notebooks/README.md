@@ -10,7 +10,7 @@ This directory contains the primary research notebooks corresponding to each pha
 |:---|:---|:---|
 | `phase_01_legal_language_model/` | `CS781_Phase1_HybridLegalLM_Pretraining.ipynb` | HybridLocalGlobal Transformer (94.76M params, GQA 12/4, Local 256/Global sliding window, BPE 25k) |
 | `phase_02_legal_ner/` | `CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb` | Phase 1 V1 model fine-tuned to tag every character (the 0.3223 submission); ported to `scripts/phase_02/` |
-| `phase_03_rhetorical_role_classification/` | `CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb` | PEFT Benchmarks: LoRA, LoRMA, BitFit, NF4 Quantization, Knowledge Distillation |
+| `phase_03_rhetorical_role_classification/` | `CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb` | Phase 1 V1 model with LoRA, LoRMA+ and BitFit adapters, saved without outputs; not the code behind the archived submission |
 | `phase_04_judgment_prediction/` | `CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb` | V4 hybrid model + LoRA, the smallest member of the submitted blend. The submitted model (0.6886) was trained by a script, now `scripts/phase_04/train.py` |
 | `phase_05_statute_identification/` | `CS781_Phase5_LSI_Hierarchical_LoRMA.ipynb` | V4 hybrid + SwiGLU-LoRMA statute model, saved without outputs and without a cell that creates the model; not shown to have made a submission (best recorded score 0.3700, an ensemble) |
 | `phase_06_judgment_summarization/` | `CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb` | Earlier pipeline: 16-layer V1 student with a consensus (MBR) pick (0.8356 in the author's notes); the archived submission comes from `scripts/phase_06/infer.py` |

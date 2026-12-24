@@ -6,6 +6,8 @@
 
 ---
 
+The test counts below are from November 2026; the suite now has 107 tests (`python -m unittest discover tests/`).
+
 ## 1. Test Levels Executed
 
 ### Level 1: Static Code and Schema Verification
@@ -30,7 +32,7 @@
   - Phase 4: Not executed (no saved outputs).
   - Phase 5: Not executed (no saved outputs).
   - Phase 6: Executed on a local RTX 4060 (100-item test submission packaged).
-  - Phase 7: Executed on a local RTX 4060 (237 test queries ranked); `scripts/phase_07/infer.py --method fusion` reproduces the submission exactly.
+  - Phase 7: Executed on a local RTX 4060 (test submission packaged); `scripts/phase_07/infer.py --method fusion` reproduces the submission exactly.
   - **Result:** 4 of 7 primary notebooks have saved outputs; Phases 3, 4 and 5 do not.
 
 ---

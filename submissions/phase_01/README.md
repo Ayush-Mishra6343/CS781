@@ -50,5 +50,5 @@ Hyperparameter optimization focused on balancing vocabulary coverage, context wi
 
 ## 5. Failure Analysis & What Didn't Work
 
-Initial dense attention runs (957386) consumed excessive GPU memory at 1024 sequence length, forcing small micro-batch sizes that destabilized AdamW momentum. Naive 512-token truncation (956150) clipped crucial statutory definitions found in judgment headnotes. The hybrid local-global attention pattern resolved this by allocating local 256-token windows for local syntactic legal flow while preserving global tokens at critical boundary layers.
+The descriptions of the earlier runs are as recorded and can't be checked (see the note at the top). What can be checked is the choice between the two decoder-only models: with 8 of 12 layers limited to the last 256 tokens, held-out perplexity is 21.23, against 21.59 with full attention in every layer. The window is a mask, so it saves no memory or computation.
 

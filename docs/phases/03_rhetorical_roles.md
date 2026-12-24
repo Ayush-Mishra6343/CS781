@@ -1,6 +1,6 @@
 # Phase 3: Rhetorical Role Prediction (RR)
 
-- **Task:** give each sentence of a judgment one of 13 roles (Fact, Issue, the two argument roles, Statute, precedents, the ruling and reasoning, None), in corporate-law (CL) and IT-law judgments
+- **Task:** give each sentence of a judgment one of 13 roles (Fact, Issue, the two argument roles, Statute, precedents, the ruling and reasoning, None), in competition-law (CL) and income-tax (IT) judgments
 - **Metric:** macro-F1 over the 13 roles
 - **Highest recorded score:** **0.4337** (as recorded; awaiting the Codabench screenshot); the model is not identified
 - **Archived submission:** a majority vote of three taggers built on the frozen Phase 1 V1 model, most likely 0.4292

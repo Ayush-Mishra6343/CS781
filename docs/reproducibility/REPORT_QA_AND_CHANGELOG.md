@@ -74,9 +74,12 @@ All values reported in the main report and appendix were rigorously audited agai
 
 ## 6. Corrections After Submission (December 2026)
 
-This changelog describes the report as submitted and is kept apart from small corrections. Re-checking against the saved checkpoints and data showed these values above are wrong:
+This changelog describes the report as submitted and is kept apart from small corrections. Re-checking against the saved checkpoints and data showed that some values above are wrong, among them:
 
+- **Phase 1:** every RMSNorm in the repository uses epsilon 1e-6; none uses 1e-5.
+- **Phase 2:** no notebook or file contains the local score 0.7226; the submitted model's validation scores were not saved.
+- **Phase 4:** 37,387 is the number of rows in `train.json`, not of tokens.
 - **Phase 6:** no saved output supports a local ROUGE-L of 0.4285.
-- **Phase 7:** the dev score is Micro-F1@7 0.4125 on 118 queries (MRR 0.8463), not MRR@10 0.4128 on 50, and the official 0.3739 is Micro-F1@7. The pipeline has no cross-encoder or rank fusion.
+- **Phase 7:** the dev score is Micro-F1@7 0.4125 on 118 queries (MRR 0.8463), not MRR@10 0.4128 on 50, and the official 0.3739 is Micro-F1@7. The pipeline has no cross-encoder. The top-10 ceiling is 0.6131, not 0.542.
 
 Corrected values are in the repository [README](../../README.md).

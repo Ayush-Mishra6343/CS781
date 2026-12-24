@@ -35,4 +35,4 @@ Strong dense attention baseline (0.8255), but slower inference and slightly wors
 Quadratic attention memory limited effective batch size to 16, resulting in slower training convergence.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_Pretraining_V1_Decoder.ipynb`](../../../../notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_Pretraining_V1_Decoder.ipynb)
+Named in the original record, not confirmed: [`notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_Pretraining_V1_Decoder.ipynb`](../../../../notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_Pretraining_V1_Decoder.ipynb)

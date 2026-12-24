@@ -28,4 +28,4 @@ Captured semantic topic similarity between case facts (0.1955), substantially ou
 Bi-encoders evaluate query and document representations independently without cross-attention token interaction, missing subtle statutory distinctions.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb`](../../../../notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb)
+Named in the original record, not confirmed: [`notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb`](../../../../notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb)

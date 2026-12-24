@@ -37,7 +37,7 @@ The primary experiment notebooks in `notebooks/` were designed to run on Kaggle 
 1. Open Kaggle and create a new notebook.
 2. In the right sidebar, select a **GPU P100** or **GPU T4 x2** accelerator.
 3. Import the relevant notebook from `notebooks/`.
-4. Run cells sequentially to reproduce feature extraction, model evaluation, and submission packaging.
+4. Run the cells in order. The main Phase 5, 6 and 7 notebooks can't redo their predictions as saved; use `scripts/` for those.
 
 ---
 

@@ -63,7 +63,7 @@ Each candidate notebook was subjected to six automated and manual verification l
 ### Phase 6: `CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb`
 - **Structure:** 9 cells (8 code, 1 markdown). Valid Jupyter v4 schema.
 - **Python Syntax:** **0 errors**. All 8 code cells compile cleanly under Python 3.11.
-- **Execution State:** 8 executed code cells with saved outputs, run on a local RTX 4060 laptop GPU: setup, parameter counts, a results table and packaging of the 100-item test submission. The table's numbers are typed into the code, not computed there. Cells 3, 7 and 8 were edited after this run, so part of their saved output is not what the current code prints. No training-loss log is saved.
+- **Execution State:** 8 executed code cells with saved outputs, run on a local RTX 4060 laptop GPU: setup, parameter counts, a results table and packaging of the 100-item test submission. The table's numbers are typed into the code, not computed there. The saved outputs of cells 2, 3, 4, 6, 7 and 8 are not what the current code prints. No training-loss log is saved.
 - **Variable Flow:** setup, model growth to 16 layers and LoRA, a results table, then packaging of `submission_V1_Deep16_KD_MBR2.zip`. When the last cell finds a checkpoint and the test file, it stops at `device`, which no cell defines; without them it repackages the archived prediction file.
 - **Model Check:** 16-layer V1 student with LoRA and a consensus (MBR) pick. It does not make the archived submission, which comes from `scripts/phase_06/infer.py`.
 - **Status:** **Syntax checked; its last cell can't write headnotes as saved (undefined `device`)**.
@@ -82,10 +82,10 @@ Each candidate notebook was subjected to six automated and manual verification l
 
 | Phase | Notebook File | Code Cells | Syntax Errors | Undefined Names | Execution Count Status | Overall Readiness |
 |:---:|:---|:---:|:---:|:---:|:---:|:---:|
-| **P1** | `CS781_Phase1_HybridLegalLM_Pretraining.ipynb` | 45 | 0 | None | Intact (Kaggle T4; outputs from the V1 run) | **Verified Runnable** |
-| **P2** | `CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb` | 81 | 0 | None | Smoke-test outputs only | **Verified Runnable** |
+| **P1** | `CS781_Phase1_HybridLegalLM_Pretraining.ipynb` | 45 | 0 | None | Intact (Kaggle T4; outputs from the V1 run) | **Static checks passed; not run end to end as saved** |
+| **P2** | `CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb` | 81 | 0 | None | Smoke-test outputs only | **Static checks passed; not run end to end as saved** |
 | **P3** | `CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb` | 12 | 0 | None | No saved outputs | **Not verified** |
 | **P4** | `CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb` | 9 | 0 | None | No saved outputs | **Not verified** |
 | **P5** | `CS781_Phase5_LSI_Hierarchical_LoRMA.ipynb` | 7 | 0 | `model`, `criterion`, `test_ids` | No saved outputs | **Does not run as saved** |
-| **P6** | `CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb` | 8 | 0 | `device` | Local RTX 4060 run; three cells edited since | **Last cell does not run as saved** |
+| **P6** | `CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb` | 8 | 0 | `device` | Local RTX 4060 run; six cells no longer match their saved output | **Last cell does not run as saved** |
 | **P7** | `CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb` | 7 | 0 | `tokenize` | Local RTX 4060 run; last cell edited since | **Does not run as saved** |

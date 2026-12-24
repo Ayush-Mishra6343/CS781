@@ -7,7 +7,7 @@
   "evaluation_metric": "Micro F1@7",
   "status": "Selected",
   "approach": "BM25 + shared-citation bonus + rank bonus from two fine-tuned neural retrievers",
-  "producing_notebook": "notebooks/phase_07_prior_case_retrieval/CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb",
+  "producing_notebook": "scripts/phase_07/infer.py --method fusion",
   "hyperparameters": {
     "bm25": "k1=1.8, b=0.75; first and last 2,000 words plus word pairs; top 150 candidates",
     "citation_bonus": "+400 per case citation shared with the candidate's first 25 sentences",

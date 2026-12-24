@@ -9,7 +9,7 @@
 ## 1. System Philosophy & Objectives
 
 Legal text presents unique structural and linguistic challenges:
-1. **Extreme Document Length:** Supreme Court and High Court judgments frequently exceed 10,000 to 50,000 words, far surpassing standard transformer context windows (512 tokens).
+1. **Extreme Document Length:** Supreme Court and High Court judgments usually run to thousands of words, and some exceed 10,000, far surpassing standard transformer context windows (512 tokens).
 2. **Specialized Terminology:** Complex statutory citations, Latin maxims (*mens rea*, *suo motu*, *certiorari*), and jurisdictional shorthand.
 3. **Severe Class Imbalance:** Statutory provisions and rhetorical arguments follow extreme power-law distributions.
 4. **Discourse Hierarchy:** Legal judgments follow rigid discourse structures (Factual Background -> Procedural History -> Contentions -> Statutory Provisions -> Ratio Decidendi -> Operative Order).
@@ -74,8 +74,8 @@ The **In-House Legal Intelligence System** addresses these challenges via a modu
 ## 2. Core Architectural Design Patterns
 
 ### Pattern A: Grouped-Query Attention (GQA) & Sliding Window Local/Global Attention
-- **Problem:** Full dense self-attention scales quadratically in time and memory, making long sequence pretraining prohibitively expensive.
-- **Solution:** Grouped-Query Attention partitions 12 query heads across 4 key/value heads, reducing KV cache footprint by 66%. Attention layers alternate between local sliding windows (256 tokens) for local syntactic coherence and global attention at layers [0, 4, 8, 11] to route cross-document legal principles.
+- **Question:** Can most layers work with a short context?
+- **Solution:** Grouped-Query Attention partitions 12 query heads across 4 key/value heads, reducing KV cache footprint by 66%. 8 of the 12 layers see only the last 256 tokens, through a mask; layers 0, 4, 8 and 11 see the whole context. Held-out perplexity is 21.23, against 21.59 with full attention in every layer. The mask does not reduce computation.
 
 ### Pattern B: Parameter-Efficient Fine-Tuning (PEFT) and frozen features
 - **Problem:** The task data are small (40 training judgments per domain in Phase 3), and the course asks for several adaptation methods (LoRA, LoRMA, distillation) on the Phase 1 models.
@@ -88,7 +88,7 @@ The **In-House Legal Intelligence System** addresses these challenges via a modu
 
 ### Pattern D: Two-stage generation with an evidence block
 - **Problem:** A judgment (median 3,172 words) is far longer than V2's 512-token or V1's 1,024-token window.
-- **Solution:** V2 with LoRA adapters drafts a summary from the judgment's opening and closing sentences, and fixed rules file it under nine headings. The Phase 1 V1 model then writes the headnote from the packed judgment and that evidence, greedily with a repetition penalty. Consensus (MBR) picks among candidates were tried earlier (0.8356 on the portal) and are not in the archived pipeline.
+- **Solution:** V2 with LoRA adapters drafts a summary from the judgment's opening and closing sentences, and fixed rules file it under nine headings (three of them hold the same sentence for every judgment). The Phase 1 V1 model then writes the headnote from the packed judgment and that evidence, greedily with a repetition penalty. Consensus (MBR) picks among candidates were tried earlier (0.8356 on the portal) and are not in the archived pipeline.
 
 ### Pattern E: BM25 Retrieval with Citation and Neural Rank Bonuses
 - **Problem:** Pure lexical retrieval (BM25) fails when judges cite synonymous concepts; pure dense bi-encoders fail when specific statutory section citations must be matched exactly.

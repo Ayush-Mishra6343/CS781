@@ -58,7 +58,7 @@ All values reported in the main report and appendix were rigorously audited agai
    - Local validation strict span Macro-F1: $0.5140$ (relaxed span F1 $0.7226$ at calibrated $0.42$ threshold).
    - Official Codabench test submission score: $0.3223$ (exact official evaluation).
 3. **Phase 3 (Legal Rhetorical Roles):**
-   - Multi-class classification across 13 rhetorical roles in corporate-law and IT-law judgments: 0.4337 is the highest recorded test macro-F1 (model not identified); the archived submission is a vote of three V1 taggers (most likely 0.4292).
+   - Multi-class classification across 13 rhetorical roles in competition-law and income-tax judgments: 0.4337 is the highest recorded test macro-F1 (model not identified); the archived submission is a vote of three V1 taggers (most likely 0.4292).
    - Unrelated CS781 Assignment 4 IMDb sentiment exploration preserved in historical records but cleanly separated from legal capstone metrics.
 4. **Phase 4 (Court Judgment Prediction & Dataset Counts):**
    - Resolved dataset judgment counts: strictly **994 balanced development judgments** (497 Class 0, 497 Class 1 as verified in `development_metrics.json`) and **1,517 blind test judgments**, eliminating the historical 1,988 duplicate count across main report and appendix.
@@ -103,8 +103,10 @@ All values reported in the main report and appendix were rigorously audited agai
 
 ## 6. Corrections After Submission (December 2026)
 
-This changelog describes the report as submitted and is kept apart from small corrections. Re-checking against the saved checkpoints and data showed these values above are wrong:
+This changelog describes the report as submitted and is kept apart from small corrections. Re-checking against the saved checkpoints and data showed that some values above are wrong, among them:
 
-- **Phase 1:** loss 3.0722 and perplexity 21.589 belong to the full-attention (V1) model. The hybrid model's are 3.0554 and 21.23 (`scripts/phase_01/evaluate.py`). The metric is BERTScore F1 (course document, section 7.8), not "Token Prediction Accuracy", and the archived `prediction.zip` for submission 959798 is byte-identical to the prefix-LM (V3) predictions.
+- **Phase 1:** loss 3.0722 and perplexity 21.589 belong to the full-attention (V1) model. The hybrid model's are 3.0554 and 21.23 (`scripts/phase_01/evaluate.py`). The metric is BERTScore F1 (course document, section 7.8), not "Token Prediction Accuracy", and the archived `prediction.zip` for submission 959798 is byte-identical to the prefix-LM (V3) predictions. Every RMSNorm in the repository uses epsilon 1e-6; none uses 1e-5.
+- **Phase 2:** no notebook or file contains the local scores 0.5140 and 0.7226; the submitted model's validation scores were not saved.
+- **Phase 5:** 0.3700 is the ensemble's recorded test score, not a dev score. 0.3097 is the recorded test score of the V3 AdaLoRA model (1012531); the V1 model scores 0.2212 on dev.
 
 Corrected values are in the repository [README](../README.md).

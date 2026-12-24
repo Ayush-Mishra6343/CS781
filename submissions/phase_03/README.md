@@ -2,7 +2,7 @@
 
 Each sentence of a judgment gets one of 13 roles (Fact, Issue, ArgumentPetitioner, ArgumentRespondent, Statute,
 Dissent, PrecedentReliedUpon, PrecedentNotReliedUpon, PrecedentOverruled, RulingByLowerCourt, RatioOfTheDecision,
-RulingByPresentCourt, None). The judgments come from two domains, corporate law (CL) and IT law, with 40 training,
+RulingByPresentCourt, None). The judgments come from two domains, competition law (CL) and income tax (IT), with 40 training,
 5 dev and 5 test judgments each. The score is macro-F1 over the 13 roles on the hidden test judgments.
 
 - **Highest recorded score:** 0.4337 (submission 992721); the model is not identified and its file is not archived

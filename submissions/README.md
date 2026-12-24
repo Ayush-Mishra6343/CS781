@@ -16,7 +16,7 @@ This directory records all **47 Codabench submissions** across the seven phases.
 | **Phase 1** | [Phase 1: Legal Language Model Pre-Training](phase_01/) | 4 runs | 0.8212 | **0.8308** | **+0.0096 (+1.17%)** | BERTScore F1 |
 | **Phase 2** | [Phase 2: Legal Named Entity Recognition (L-NER)](phase_02/) | 9 runs | 0.1386 | **0.3223** | **+0.1837 (+132.54%)** | Strict Macro F1 (exact character span and label) |
 | **Phase 3** | [Phase 3: Rhetorical Role (RR) Classification & PEFT Suite](phase_03/) | 9 runs | 0.3941 | **0.4337** | **+0.0396 (+10.05%)** | Macro F1 over 13 rhetorical roles |
-| **Phase 4** | [Phase 4: Court Judgment Prediction and Explanation (CJPE)](phase_04/) | 6 runs | 0.5520 | **0.6886** | **+0.1366 (+24.75%)** | Macro F1 (Binary Outcome Prediction & Explanation Grounding) |
+| **Phase 4** | [Phase 4: Court Judgment Prediction and Explanation (CJPE)](phase_04/) | 6 runs | 0.5520 | **0.6886** | **+0.1366 (+24.75%)** | Macro F1 over the two outcomes (allowed, dismissed) |
 | **Phase 5** | [Phase 5: Legal Statute Identification (LSI)](phase_05/) | 6 runs | 0.2244 | **0.3700** | **+0.1456 (+64.88%)** | Macro F1 across 100 Indian Statutory Penal Sections (IPC) |
 | **Phase 6** | [Phase 6: Legal Judgment Summarization](phase_06/) | 8 runs | 0.7590 | **0.8363** | **+0.0773 (+10.18%)** | BERTScore F1 |
 | **Phase 7** | [Phase 7: Prior Case Retrieval (PCR)](phase_07/) | 5 runs | 0.1175 | **0.3739** | **+0.2564 (+218.21%)** | Micro F1@7 across 237 Official Test Queries (Evaluating Top-7 Retrieved Documents) |
@@ -51,4 +51,4 @@ submissions/phase_0X/
 Every submission artifact in this repository is cross-referenced against the master audit registers:
 - Master Experiment Register: `submissions/submission_registry.csv`
 - Checkpoint Manifest: `checkpoints/CHECKPOINT_MANIFEST.csv`
-- Scores and dates are as recorded at submission time. Only the selected run in each phase has an archived prediction file, so the other runs' descriptions could not be checked against code or outputs.
+- Scores and dates are as recorded at submission time. Each phase has one archived prediction file; in Phase 3, and probably in Phase 6, it is not the selected run's. Many of the other runs' descriptions could not be checked against code or outputs.

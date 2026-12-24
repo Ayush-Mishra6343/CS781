@@ -9,36 +9,12 @@
 
 ---
 
-## Kaggle Execution & Environment Setup
+## Running it
 
-This notebook is fully self-contained and ready to execute on Kaggle or any Jupyter/CUDA environment.
-
-1. **Hardware Accelerator:** `GPU T4 x2 or P100 (16GB VRAM recommended)`
-2. **Estimated Runtime:** `~45 minutes (pretraining demonstration slice) / 8 hours full corpus`
-3. **Dataset Attachment:**
-   - On Kaggle: Click `+ Add Input` -> Search for `Indian Legal Corpus (Supreme Court & High Court judgments)` or upload the data archive from `data/`.
-   - Locally: Place raw JSON datasets in `./data` or set environment variable `CS781_DATA_DIR`.
-4. **Dependency Installation:** The first code cell automatically configures environment dependencies.
-5. **Execution Order:** Run cells sequentially from Section 1 through Section 12.
-
----
-
-## Standardized 12-Section Pipeline Architecture
-
-| Section | Purpose | Key Operations |
-|:---:|:---|:---|
-| **1** | Environment & Hardware Diagnostics | CUDA detection, GPU memory allocation, dependency verification |
-| **2** | Reproducibility & Seed Configuration | Deterministic seed lock (`torch.manual_seed(42)`, cuDNN deterministic) |
-| **3** | Dataset Loading & Verification | Automated file discovery, schema validation, split verification |
-| **4** | Tokenization & Preprocessing | Domain BPE / HuggingFace subword alignment, tensor encoding |
-| **5** | Model Architecture & Parameter Count | Instantiate the model, count trainable vs frozen parameters |
-| **6** | Optimization Dynamics | AdamW optimizer, linear/cosine schedule, gradient clipping |
-| **7** | Training & Validation Checkpoints | Loss trajectory logging, best validation checkpoint preservation |
-| **8** | Formal Validation & Metric Evaluation | Compute exact official competition metric on validation split |
-| **9** | Error Analysis & Diagnostics | Per-class breakdown, confusion matrices, failure analysis |
-| **10** | Codabench Submission Pipeline | Generate test predictions formatted to exact competition schema |
-| **11** | Submission Package Verification | Create submission ZIP archive, verify integrity and SHA-256 hash |
-| **12** | Provenance & Execution Summary | Log runtime statistics, environment hashes, and audit record |
+- **Where:** a Kaggle GPU. The notebook looks for the tokenizer file `bpe_en_25k.json` under `/kaggle/input`, so attach it as a dataset (it is in [`checkpoints/`](../../checkpoints/)), and it reads the corpus from the course's gated Hugging Face dataset.
+- **How long:** about 7.4 hours on one T4 for the 100M training tokens.
+- **As saved:** it was not run end to end for the hybrid model. The cell that creates that model stopped with an error (`tokenizer` is not defined), and 7 of the 45 code cells were never run ([notebook audit](../../docs/reproducibility/04_NOTEBOOK_EXECUTION_AUDIT.md)).
+- **To use the trained models:** `scripts/phase_01/` loads them, measures perplexity and writes text ([scripts/README.md](../../scripts/README.md)).
 
 ---
 

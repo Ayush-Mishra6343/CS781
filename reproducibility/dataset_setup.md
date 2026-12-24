@@ -5,7 +5,7 @@ This document describes how to obtain and configure dataset splits for each phas
 ---
 
 ## Accessing Datasets
-The course data is on Hugging Face as [`Exploration-Lab/CS-781-Capstone`](https://huggingface.co/datasets/Exploration-Lab/CS-781-Capstone). Access is gated: open the dataset page, accept the terms, then run `huggingface-cli login`. Each phase has its own folder (`Phase_1_Pretraining/` to `Phase_7_PCR/`):
+The course data is on Hugging Face as [`Exploration-Lab/CS-781-Capstone`](https://huggingface.co/datasets/Exploration-Lab/CS-781-Capstone). Access is gated: open the dataset page, accept the terms, then run `hf auth login`. Each phase has its own folder (`Phase_1_Pretraining/` to `Phase_7_PCR/`):
 
 ```python
 from huggingface_hub import hf_hub_download

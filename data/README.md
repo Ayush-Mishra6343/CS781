@@ -10,8 +10,8 @@ The project relies on public judgments from the Supreme Court of India and High 
 
 1. **Phase 1 (Pretraining):** ~105M tokens of raw Indian court judgments tokenized with custom 25k BPE.
 2. **Phase 2 (L-NER):** 70 labelled judgments in two folds (4,120 and 4,273 entities) and 35 test judgments, with exact character spans for 12 labels: appellant, respondent, both sides' counsel, judge, witness, authority, court, statute, precedent, date and case number. See "Phase 2 files" below.
-3. **Phase 3:** Corporate-law (CL) and IT-law judgments split into sentences, one of 13 rhetorical roles per sentence: 40 training, 5 dev and 5 test judgments per domain (`CL_train.json` ... `IT_test.json`, `label_vocab.json`). The scripts read them from `data/phase_03/`, flat or in `Train/` and `Test/`.
-4. **Phase 4 (CJPE):** Court judgment prediction benchmark comprising 994 balanced development judgments (497 class 0, 497 class 1) and 1,517 blind test judgments, processed via sliding-window tokens (from an initial candidate pool of 2,471 train and 618 validation cases).
+3. **Phase 3:** Competition-law (CL) and income-tax (IT) judgments split into sentences, one of 13 rhetorical roles per sentence: 40 training, 5 dev and 5 test judgments per domain (`CL_train.json` ... `IT_test.json`, `label_vocab.json`). The scripts read them from `data/phase_03/`, flat or in `Train/` and `Test/`.
+4. **Phase 4 (CJPE):** Court judgment prediction: 32,305 training judgments (37,387 rows), 994 dev judgments (497 per class) and 1,517 test judgments.
 5. **Phase 5 (LSI):** 42,750 training, 10,181 dev and 13,019 test judgments, each labelled with the statutes it applies out of 100.
 6. **Phase 6 (Summarization):** Long-document judgment texts paired with headnotes and editorial summaries.
 7. **Phase 7 (PCR):** 237 test legal queries paired with precedent candidate document pools.

@@ -1,8 +1,4 @@
-# Notebook Execution Provenance for Run 959798
+# Code for run 959798
 
-- **Target Notebook:** `notebooks/phase_01_pretraining/CS781_Phase1_HybridLegalLM_Pretraining.ipynb`
-- **Execution Timestamp:** 2026-10-04 13:24
-- **Target Output Metric:** 0.8308 (BERTScore F1)
-
-### Execution Details
-This run was trained and validated in `notebooks/phase_01_pretraining/CS781_Phase1_HybridLegalLM_Pretraining.ipynb`. Section 10 of the primary phase notebook reproduces the exact submission generation logic.
+- **Notebook:** Not confirmed. The original record names `notebooks/phase_01_legal_language_model/CS781_Phase1_HybridLegalLM_Pretraining.ipynb`, but the archived prediction file is byte-identical to the prefix-LM (V3) predictions.
+- **Recorded date and score:** 2026-10-04 13:24, 0.8308 BERTScore F1 (as recorded; awaiting the Codabench screenshot)
