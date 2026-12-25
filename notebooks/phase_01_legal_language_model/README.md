@@ -5,7 +5,7 @@
 - **Official Benchmark Score:** `0.8308` (BERTScore F1; awaiting Codabench screenshot). Held-out perplexity of the hybrid model: 21.23.
 - **Saved outputs:** the cells' saved outputs come from the full-attention (V1) run (perplexity 21.59), not the hybrid run.
 - **Primary Notebook:** [`00_BEST_OFFICIAL_IMPLEMENTATION.ipynb`](00_BEST_OFFICIAL_IMPLEMENTATION.ipynb) (Identical to [`CS781_Phase1_HybridLegalLM_Pretraining.ipynb`](CS781_Phase1_HybridLegalLM_Pretraining.ipynb))
-- **Historical Experiments:** [`historical_experiments/`](historical_experiments/) (7 notebooks preserved)
+- **Historical Experiments:** [`historical_experiments/`](historical_experiments/) (4 notebooks preserved)
 
 ---
 
@@ -20,9 +20,6 @@
 
 ## Historical Experiments Preserved in this Phase
 
-- [`CS781_Assignment3_Final_Run.ipynb`](historical_experiments/CS781_Assignment3_Final_Run.ipynb)
-- [`CS781_Assignment_3_FinalTrainReady.ipynb`](historical_experiments/CS781_Assignment_3_FinalTrainReady.ipynb)
-- [`CS781_Phase1_A1_BPE_Tokenizer.ipynb`](historical_experiments/CS781_Phase1_A1_BPE_Tokenizer.ipynb)
 - [`CS781_Phase1_Pretraining_V1_Decoder.ipynb`](historical_experiments/CS781_Phase1_Pretraining_V1_Decoder.ipynb)
 - [`v1.ipynb`](historical_experiments/v1.ipynb)
 - [`v2.ipynb`](historical_experiments/v2.ipynb)

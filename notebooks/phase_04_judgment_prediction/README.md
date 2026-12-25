@@ -24,7 +24,6 @@ Commands are in [`scripts/README.md`](../../scripts/README.md).
 
 ## Historical experiments
 
-- [`CS781_Assignment_4_Questions_updated.ipynb`](historical_experiments/CS781_Assignment_4_Questions_updated.ipynb)
 - [`CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb`](historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb)
 - [`Phase4_CJPE_V1_LoRA_Stage1.ipynb`](historical_experiments/Phase4_CJPE_V1_LoRA_Stage1.ipynb)
 - [`Phase4_CJPE_V1_SoftPrompt_Adapter_Executed.ipynb`](historical_experiments/Phase4_CJPE_V1_SoftPrompt_Adapter_Executed.ipynb)
