@@ -49,4 +49,4 @@ This inventory documents all 2,451 discovered project files across the primary r
 | **P6** | `CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb` | `D:\CS781_GitHub_Submission_Notebooks\Phase_6_Summarization\CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb` | Earlier pipeline (16-layer V1 student, MBR pick); the archived submission comes from `scripts/phase_06/infer.py` | Critical |
 | **P7** | `CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb` | `D:\CS781_GitHub_Submission_Notebooks\Phase_7_PCR\CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb` | BM25 + shared-citation bonus + neural retriever rank bonus | Critical |
 
-*Full itemized listings for all 2451 files are recorded in `01_PROJECT_INVENTORY.csv`.*
+*The itemized list of all 2,451 files is not published, because it names files on the author's own computer.*
