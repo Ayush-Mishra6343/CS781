@@ -1,9 +1,5 @@
 {
-  "backbone": "roberta-base",
-  "lr": 3e-05,
-  "batch_size": 16,
-  "epochs": 6,
-  "threshold": 0.42,
-  "boundary_calibrated": true,
-  "label_count": 14
+  "model": "Phase 1 V1 model, fully fine-tuned, with a head that tags every character: each character gets its token's hidden state, its own embedding and its position in the token, then two 1-D convolutions and a classifier over 25 BIO tags. Six epochs with class-weighted focal loss, then one score bias per label tuned on 7 validation judgments",
+  "code": "notebooks/phase_02_legal_ner/CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb",
+  "settings": "configs/phase_02/config.json"
 }

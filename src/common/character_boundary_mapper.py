@@ -1,6 +1,8 @@
 """
 Phase 2: Character-level boundary aligner for Indian Legal NER.
 Maps subword B-I-O predictions back to raw document character offsets.
+
+Not used by the phase scripts; Phase 2 maps tokens to characters in src/phase_02/windows.py.
 """
 def align_subwords_to_character_spans(text, token_labels, offset_mapping):
     entities = []

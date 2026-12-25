@@ -13,13 +13,13 @@ from src.phase_01.model import ModelConfig, HybridLegalLM
 from src.common.metrics import compute_macro_f1, compute_pcr_f1_at_k
 from src.common.legal_losses import AsymmetricFocalLoss
 from src.common.codabench_packager import package_submission
-from src.phase_07.model import FastVectorizedBM25
+from src.phase_07.model import FastVectorizedBM25, tokenize_text
 
 class TestCommonModules(unittest.TestCase):
     def test_model_config_export(self):
         """Verify ModelConfig dataclass is exported and has correct defaults."""
         cfg = ModelConfig()
-        self.assertEqual(cfg.vocab_size, 16000)
+        self.assertEqual(cfg.vocab_size, 25000)
         self.assertEqual(cfg.n_embd, 768)
         self.assertEqual(cfg.n_layer, 12)
         self.assertEqual(cfg.n_head, 12)
@@ -61,6 +61,17 @@ class TestCommonModules(unittest.TestCase):
                 read_data = json.loads(zf.read("prediction.json").decode("utf-8"))
                 self.assertEqual(read_data, data)
 
+    def test_codabench_packager_creates_the_folder_and_leaves_no_other_file(self):
+        """The folder of the zip may not exist yet, and the file name need not end in .zip."""
+        data = [{"id": "a", "pred": [1]}]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            for name in ("submission.zip", "submission"):
+                zip_path = os.path.join(tmpdir, name + "_folder", name)
+                package_submission(data, zip_path)
+                self.assertEqual(os.listdir(os.path.dirname(zip_path)), [name])
+                with zipfile.ZipFile(zip_path) as zf:
+                    self.assertEqual(json.loads(zf.read("prediction.json")), data)
+
     def test_fast_bm25_search(self):
         """Verify FastVectorizedBM25 indexes candidate corpus and returns ranked results."""
         corpus = {
@@ -69,8 +80,8 @@ class TestCommonModules(unittest.TestCase):
             "cand_3": "culpable homicide not amounting to murder section 304"
         }
         engine = FastVectorizedBM25(k1=1.5, b=0.75)
-        engine.fit(corpus)
-        hits = engine.search("murder section 302", top_k=2)
+        engine.fit({cid: tokenize_text(text) for cid, text in corpus.items()})
+        hits = engine.search(tokenize_text("murder section 302"), top_k=2)
         self.assertEqual(len(hits), 2)
         top_cand_id, top_score = hits[0]
         self.assertEqual(top_cand_id, "cand_1")

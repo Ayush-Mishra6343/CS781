@@ -1,43 +1,20 @@
 # Phase 1: In-House Legal Language Model Pre-Training
 
-**Task Description:** Pre-training autoregressive Legal LLM from scratch with custom BPE 16k vocabulary, GQA, and local/global sliding window attention.
+**Task Description:** Pre-training autoregressive Legal LLM from scratch with a custom 25k-token byte-level BPE vocabulary, GQA, and local/global sliding window attention.
 
-- **Official Benchmark Score:** `Token Prediction Accuracy: 0.8308 (Perplexity: 21.589)`
+- **Official Benchmark Score:** `0.8308` (BERTScore F1; awaiting Codabench screenshot). Held-out perplexity of the hybrid model: 21.23.
+- **Saved outputs:** the cells' saved outputs come from the full-attention (V1) run (perplexity 21.59), not the hybrid run.
 - **Primary Notebook:** [`00_BEST_OFFICIAL_IMPLEMENTATION.ipynb`](00_BEST_OFFICIAL_IMPLEMENTATION.ipynb) (Identical to [`CS781_Phase1_HybridLegalLM_Pretraining.ipynb`](CS781_Phase1_HybridLegalLM_Pretraining.ipynb))
 - **Historical Experiments:** [`historical_experiments/`](historical_experiments/) (7 notebooks preserved)
 
 ---
 
-## Kaggle Execution & Environment Setup
+## Running it
 
-This notebook is fully self-contained and ready to execute on Kaggle or any Jupyter/CUDA environment.
-
-1. **Hardware Accelerator:** `GPU T4 x2 or P100 (16GB VRAM recommended)`
-2. **Estimated Runtime:** `~45 minutes (pretraining demonstration slice) / 8 hours full corpus`
-3. **Dataset Attachment:**
-   - On Kaggle: Click `+ Add Input` -> Search for `Indian Legal Corpus (Supreme Court & High Court judgments)` or upload the data archive from `data/`.
-   - Locally: Place raw JSON datasets in `./data` or set environment variable `CS781_DATA_DIR`.
-4. **Dependency Installation:** The first code cell automatically configures environment dependencies.
-5. **Execution Order:** Run cells sequentially from Section 1 through Section 12.
-
----
-
-## Standardized 12-Section Pipeline Architecture
-
-| Section | Purpose | Key Operations |
-|:---:|:---|:---|
-| **1** | Environment & Hardware Diagnostics | CUDA detection, GPU memory allocation, dependency verification |
-| **2** | Reproducibility & Seed Configuration | Deterministic seed lock (`torch.manual_seed(42)`, cuDNN deterministic) |
-| **3** | Dataset Loading & Verification | Automated file discovery, schema validation, split verification |
-| **4** | Tokenization & Preprocessing | Domain BPE / HuggingFace subword alignment, tensor encoding |
-| **5** | Model Architecture & Parameter Count | Instantiate winning model, count trainable vs frozen parameters |
-| **6** | Optimization Dynamics | AdamW optimizer, linear/cosine schedule, gradient clipping |
-| **7** | Training & Validation Checkpoints | Loss trajectory logging, best validation checkpoint preservation |
-| **8** | Formal Validation & Metric Evaluation | Compute exact official competition metric on validation split |
-| **9** | Error Analysis & Diagnostics | Per-class breakdown, confusion matrices, failure analysis |
-| **10** | Codabench Submission Pipeline | Generate test predictions formatted to exact competition schema |
-| **11** | Submission Package Verification | Create submission ZIP archive, verify integrity and SHA-256 hash |
-| **12** | Provenance & Execution Summary | Log runtime statistics, environment hashes, and audit record |
+- **Where:** a Kaggle GPU. The notebook looks for the tokenizer file `bpe_en_25k.json` under `/kaggle/input`, so attach it as a dataset (it is in [`checkpoints/`](../../checkpoints/)), and it reads the corpus from the course's gated Hugging Face dataset.
+- **How long:** about 7.4 hours on one T4 for the 100M training tokens.
+- **As saved:** it was not run end to end for the hybrid model. The cell that creates that model stopped with an error (`tokenizer` is not defined), and 7 of the 45 code cells were never run ([notebook audit](../../docs/reproducibility/04_NOTEBOOK_EXECUTION_AUDIT.md)).
+- **To use the trained models:** `scripts/phase_01/` loads them, measures perplexity and writes text ([scripts/README.md](../../scripts/README.md)).
 
 ---
 

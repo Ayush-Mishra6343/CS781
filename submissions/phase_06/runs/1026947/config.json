@@ -1,10 +1,8 @@
 {
-  "merge_method": "TIES",
-  "models_merged": [
-    "Deep16-KD",
-    "LoRA-Wide",
-    "LoRMA-V4"
-  ],
-  "density": 0.2,
-  "mbr_candidates": 16
+  "submission_id": "1026947",
+  "phase": 6,
+  "model": "Widened V1 distilled from V2, with an MBR pick (author's notes)",
+  "file": "submission_V2_Encoder_KD_MBR.zip",
+  "identification": "from the author's notes",
+  "hyperparameters": "not recorded in the repository"
 }

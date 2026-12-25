@@ -1,6 +1,4 @@
 {
-  "backbone": "roberta-base",
-  "lr": 3e-05,
-  "batch_size": 16,
-  "epochs": 2
+  "model": "Not identified",
+  "note": "The values listed here before (a RoBERTa or InLegalBERT backbone, learning rate, batch size, threshold) did not come from any notebook and were removed."
 }

@@ -1,8 +1,4 @@
-# Notebook Execution Provenance for Run 954523
+# Code for run 954523
 
-- **Target Notebook:** `notebooks/phase_01_pretraining/historical_experiments/CS781_Phase1_Pretraining_V1_Decoder.ipynb`
-- **Execution Timestamp:** 2026-10-02 21:10
-- **Target Output Metric:** 0.8305 (Token Prediction Accuracy)
-
-### Execution Details
-This run was trained and validated in `notebooks/phase_01_pretraining/historical_experiments/CS781_Phase1_Pretraining_V1_Decoder.ipynb`. Section 10 of the primary phase notebook reproduces the exact submission generation logic.
+- **Notebook:** Not confirmed. The original record names `notebooks/phase_01_legal_language_model/historical_experiments/CS781_Phase1_Pretraining_V1_Decoder.ipynb`, but nothing in the repository links it to this score.
+- **Recorded date and score:** 2026-10-02 21:10, 0.8305 BERTScore F1 (as recorded; awaiting the Codabench screenshot)

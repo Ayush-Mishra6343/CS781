@@ -1,5 +1,8 @@
 {
-  "backbone": "law-ai/InLegalBERT",
-  "beam_size": 4,
-  "lr": 3e-05
+  "submission_id": "1018033",
+  "phase": 6,
+  "model": "V4 model with LoRMA adapters (likely)",
+  "file": "submission_E1_V4_LoRMA.zip",
+  "identification": "likely",
+  "hyperparameters": "not recorded in the repository"
 }

@@ -8,18 +8,13 @@ import zipfile
 import hashlib
 
 def package_submission(prediction_data, output_zip_path, filename_inside_zip="prediction.json"):
+    """Write prediction_data as JSON and zip it as prediction.json, the layout Codabench expects."""
     # Validate format
     assert isinstance(prediction_data, (dict, list)), "Prediction data must be a JSON serializable dict or list"
 
-    temp_json_path = output_zip_path.replace(".zip", "_temp.json")
-    with open(temp_json_path, "w", encoding="utf-8") as f:
-        json.dump(prediction_data, f, indent=2)
-
+    os.makedirs(os.path.dirname(os.path.abspath(output_zip_path)), exist_ok=True)
     with zipfile.ZipFile(output_zip_path, "w", compression=zipfile.ZIP_DEFLATED) as z:
-        z.write(temp_json_path, arcname=filename_inside_zip)
-
-    if os.path.exists(temp_json_path):
-        os.remove(temp_json_path)
+        z.writestr(filename_inside_zip, json.dumps(prediction_data, indent=2))
 
     # Compute hash
     h = hashlib.sha256()

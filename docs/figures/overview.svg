@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="528" viewBox="0 0 1000 528" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">CS781 system overview</title>
+<desc id="d">An Indian court judgment goes into four language models trained from scratch in Phase 1 (V1 to V4), which the seven task systems build on.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#b9bfc6"/></marker></defs>
+<text x="24" y="34" font-size="19" font-weight="600" fill="#191919" text-anchor="start">Seven legal reading tasks on one family of in-house language models</text>
+<text x="24" y="58" font-size="13" fill="#666666" text-anchor="start">No outside pretrained models: the task systems build only on the Phase 1 models, which were trained from scratch on Indian judgments.</text>
+<rect x="24" y="176" width="172" height="236" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<path d="M62,198 H138 L158,218 V316 H62 Z" fill="#ffffff" stroke="#d8dee4" stroke-width="1.2"/>
+<path d="M138,198 V218 H158" fill="none" stroke="#d8dee4" stroke-width="1.2"/>
+<rect x="76" y="214" width="46" height="5" rx="2.5" fill="#1757ac"/>
+<rect x="76" y="232" width="58.48" height="4" rx="2" fill="#d8dee4"/>
+<rect x="76" y="243" width="48.96" height="4" rx="2" fill="#d8dee4"/>
+<rect x="76" y="254" width="54.400000000000006" height="4" rx="2" fill="#d8dee4"/>
+<rect x="76" y="265" width="43.52" height="4" rx="2" fill="#d8dee4"/>
+<rect x="76" y="276" width="53.04" height="4" rx="2" fill="#d8dee4"/>
+<rect x="76" y="287" width="47.599999999999994" height="4" rx="2" fill="#d8dee4"/>
+<rect x="76" y="298" width="35.36" height="4" rx="2" fill="#d8dee4"/>
+<text x="110.0" y="346" font-size="15" font-weight="600" fill="#191919" text-anchor="middle">Indian court</text>
+<text x="110.0" y="365" font-size="15" font-weight="600" fill="#191919" text-anchor="middle">judgment</text>
+<text x="110.0" y="386" font-size="12" fill="#666666" text-anchor="middle">Supreme Court and</text>
+<text x="110.0" y="401" font-size="12" fill="#666666" text-anchor="middle">High Court cases</text>
+<path d="M202,294.0 L232,294.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="240" y="86" width="262" height="420" rx="10" fill="#f6f8fa" stroke="#1757ac" stroke-width="1.5"/>
+<text x="258" y="114" font-size="11" font-weight="600" fill="#1757ac" text-anchor="start" letter-spacing="0.6">PHASE 1 · PRE-TRAINING</text>
+<text x="258" y="138" font-size="15" font-weight="600" fill="#191919" text-anchor="start">Four language models,</text>
+<text x="258" y="157" font-size="15" font-weight="600" fill="#191919" text-anchor="start">trained from scratch</text>
+<rect x="254" y="176" width="234" height="54" rx="8" fill="#ffffff" stroke="#d8dee4" stroke-width="1"/>
+<text x="268" y="198" font-size="14" font-weight="600" fill="#1757ac" text-anchor="start">V1</text>
+<text x="298" y="198" font-size="13.5" font-weight="600" fill="#191919" text-anchor="start">Decoder, full attention</text>
+<text x="298" y="217" font-size="12" fill="#666666" text-anchor="start">94.8M parameters · Phases 2–7</text>
+<rect x="254" y="240" width="234" height="54" rx="8" fill="#ffffff" stroke="#d8dee4" stroke-width="1"/>
+<text x="268" y="262" font-size="14" font-weight="600" fill="#1757ac" text-anchor="start">V2</text>
+<text x="298" y="262" font-size="13.5" font-weight="600" fill="#191919" text-anchor="start">Encoder–decoder</text>
+<text x="298" y="281" font-size="12" fill="#666666" text-anchor="start">Phases 4 and 6</text>
+<rect x="254" y="304" width="234" height="54" rx="8" fill="#ffffff" stroke="#d8dee4" stroke-width="1"/>
+<text x="268" y="326" font-size="14" font-weight="600" fill="#1757ac" text-anchor="start">V3</text>
+<text x="298" y="326" font-size="13.5" font-weight="600" fill="#191919" text-anchor="start">Prefix language model</text>
+<text x="298" y="345" font-size="12" fill="#666666" text-anchor="start">Made the archived Phase 1 file</text>
+<rect x="254" y="368" width="234" height="54" rx="8" fill="#ffffff" stroke="#d8dee4" stroke-width="1"/>
+<text x="268" y="390" font-size="14" font-weight="600" fill="#1757ac" text-anchor="start">V4</text>
+<text x="298" y="390" font-size="13.5" font-weight="600" fill="#191919" text-anchor="start">Decoder, hybrid attention</text>
+<text x="298" y="409" font-size="12" fill="#666666" text-anchor="start">Perplexity 21.23 · Phases 4, 7</text>
+<text x="258" y="464" font-size="12" fill="#666666" text-anchor="start">Shared 25,000-token BPE vocabulary</text>
+<text x="258" y="482" font-size="12" fill="#666666" text-anchor="start">100M tokens of Indian judgments</text>
+<path d="M502,296.0 C528,296.0 524,113.0 550,113.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="550" y="86" width="426" height="54" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<circle cx="575" cy="113.0" r="13" fill="#1b64be"/>
+<text x="575" y="117.6" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">1</text>
+<text x="600" y="108.0" font-size="14.5" font-weight="600" fill="#191919" text-anchor="start">Language modelling</text>
+<rect x="908.105" y="93.0" width="55.895" height="22" rx="11" fill="#e3effd"/>
+<text x="936.0525" y="108.2" font-size="12" font-weight="600" fill="#1757ac" text-anchor="middle">V1–V4</text>
+<text x="600" y="128.0" font-size="12.5" fill="#666666" text-anchor="start">Continue the text of a judgment</text>
+<path d="M502,296.0 C528,296.0 524,174.0 550,174.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="550" y="147" width="426" height="54" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<circle cx="575" cy="174.0" r="13" fill="#1b64be"/>
+<text x="575" y="178.6" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">2</text>
+<text x="600" y="169.0" font-size="14.5" font-weight="600" fill="#191919" text-anchor="start">Named entities</text>
+<rect x="860.14" y="154.0" width="103.86" height="22" rx="11" fill="#e3effd"/>
+<text x="912.07" y="169.2" font-size="12" font-weight="600" fill="#1757ac" text-anchor="middle">V1, fine-tuned</text>
+<text x="600" y="189.0" font-size="12.5" fill="#666666" text-anchor="start">Judges, parties, statutes and more, as exact character spans</text>
+<path d="M502,296.0 C528,296.0 524,235.0 550,235.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="550" y="208" width="426" height="54" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<circle cx="575" cy="235.0" r="13" fill="#1b64be"/>
+<text x="575" y="239.6" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">3</text>
+<text x="600" y="230.0" font-size="14.5" font-weight="600" fill="#191919" text-anchor="start">Rhetorical roles</text>
+<rect x="866.504140625" y="215.0" width="97.49585937500001" height="22" rx="11" fill="#e3effd"/>
+<text x="915.2520703125" y="230.2" font-size="12" font-weight="600" fill="#1757ac" text-anchor="middle">V1 · vote of 3</text>
+<text x="600" y="250.0" font-size="12.5" fill="#666666" text-anchor="start">A role for every sentence: facts, arguments, ruling and more</text>
+<path d="M502,296.0 C528,296.0 524,296.0 550,296.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="550" y="269" width="426" height="54" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<circle cx="575" cy="296.0" r="13" fill="#1b64be"/>
+<text x="575" y="300.6" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">4</text>
+<text x="600" y="291.0" font-size="14.5" font-weight="600" fill="#191919" text-anchor="start">Judgment prediction</text>
+<rect x="813.7670703125" y="276.0" width="150.23292968750002" height="22" rx="11" fill="#e3effd"/>
+<text x="888.88353515625" y="291.2" font-size="12" font-weight="600" fill="#1757ac" text-anchor="middle">V1, V2, V4 · blend of 4</text>
+<text x="600" y="311.0" font-size="12.5" fill="#666666" text-anchor="start">Was the appeal allowed or dismissed?</text>
+<path d="M502,296.0 C528,296.0 524,357.0 550,357.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="550" y="330" width="426" height="54" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<circle cx="575" cy="357.0" r="13" fill="#1b64be"/>
+<text x="575" y="361.6" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">5</text>
+<text x="600" y="352.0" font-size="14.5" font-weight="600" fill="#191919" text-anchor="start">Statute identification</text>
+<rect x="862.3904296875" y="337.0" width="101.6095703125" height="22" rx="11" fill="#e3effd"/>
+<text x="913.19521484375" y="352.2" font-size="12" font-weight="600" fill="#1757ac" text-anchor="middle">V1 + adapters</text>
+<text x="600" y="372.0" font-size="12.5" fill="#666666" text-anchor="start">Which of 100 statutes the judgment applies</text>
+<path d="M502,296.0 C528,296.0 524,418.0 550,418.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="550" y="391" width="426" height="54" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<circle cx="575" cy="418.0" r="13" fill="#1b64be"/>
+<text x="575" y="422.6" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">6</text>
+<text x="600" y="413.0" font-size="14.5" font-weight="600" fill="#191919" text-anchor="start">Summarization</text>
+<rect x="829.395859375" y="398.0" width="134.604140625" height="22" rx="11" fill="#e3effd"/>
+<text x="896.6979296874999" y="413.2" font-size="12" font-weight="600" fill="#1757ac" text-anchor="middle">V2 drafts, V1 writes</text>
+<text x="600" y="433.0" font-size="12.5" fill="#666666" text-anchor="start">Write the judgment's headnote</text>
+<path d="M502,296.0 C528,296.0 524,479.0 550,479.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="550" y="452" width="426" height="54" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<circle cx="575" cy="479.0" r="13" fill="#1b64be"/>
+<text x="575" y="483.6" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">7</text>
+<text x="600" y="474.0" font-size="14.5" font-weight="600" fill="#191919" text-anchor="start">Prior case retrieval</text>
+<rect x="790.4449999999999" y="459.0" width="173.555" height="22" rx="11" fill="#e3effd"/>
+<text x="877.2225" y="474.2" font-size="12" font-weight="600" fill="#1757ac" text-anchor="middle">BM25 + citations + neural</text>
+<text x="600" y="494.0" font-size="12.5" fill="#666666" text-anchor="start">The 7 most relevant earlier cases</text>
+<circle cx="502" cy="296.0" r="4" fill="#1757ac"/>
+</svg>

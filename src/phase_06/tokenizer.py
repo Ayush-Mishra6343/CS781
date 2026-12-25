@@ -30,6 +30,9 @@ class ByteLevelBPE25k:
         self.bos_token_id = stoi.get("<s>", 1)
         self.eos_token_id = stoi.get("</s>", 2)
         self.word_boundary_id = stoi.get("<wb>", 260)
+        # Each distinct word is merged once and its ids reused: legal text repeats words a lot,
+        # and BPE gives a word the same ids every time, so the output is unchanged.
+        self._word_cache: Dict[str, Tuple[int, ...]] = {}
 
     def _encode_word(self, word: str) -> List[int]:
         sequence = [4 + byte for byte in word.encode("utf-8")]
@@ -58,14 +61,21 @@ class ByteLevelBPE25k:
         return sequence
 
     def encode(self, text: str, add_bos: bool = False, add_eos: bool = False) -> List[int]:
+        """Text -> token ids: split on whitespace, BPE-merge each word's bytes (ending in the word-boundary token), optionally add <s> and </s>."""
         words = str(text).split()
         token_ids: List[int] = []
 
         if add_bos:
             token_ids.append(self.bos_token_id)
 
+        cache = self._word_cache
         for word in words:
-            token_ids.extend(self._encode_word(word))
+            ids = cache.get(word)
+            if ids is None:
+                if len(cache) >= 500_000:  # bound the memory on very large corpora
+                    cache.clear()
+                ids = cache[word] = tuple(self._encode_word(word))
+            token_ids.extend(ids)
 
         if add_eos:
             token_ids.append(self.eos_token_id)
@@ -95,6 +105,7 @@ class ByteLevelBPE25k:
         return b""
 
     def decode(self, token_ids: List[int]) -> str:
+        """Token ids -> text; the word-boundary token becomes a space and special tokens are dropped."""
         output = bytearray()
         for token_id in token_ids:
             if 0 <= int(token_id) < self.vocab_size:
@@ -106,6 +117,8 @@ def load_phase1_tokenizer(bpe_path: Optional[str] = None) -> ByteLevelBPE25k:
     """Loads and instantiates the verified Phase 1 tokenizer from JSON vocabulary file."""
     candidates = []
     if bpe_path:
+        if not os.path.exists(bpe_path):  # a mistyped path must not fall back to the default vocabulary
+            raise FileNotFoundError(f"Tokenizer vocabulary file not found: {bpe_path}")
         candidates.append(bpe_path)
 
     # Standard candidate search locations

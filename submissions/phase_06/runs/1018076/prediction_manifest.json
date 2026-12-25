@@ -1,8 +1,9 @@
 {
   "submission_id": "1018076",
   "phase": 6,
-  "artifact_file": "prediction.json",
-  "artifact_path": "submissions/phase_06/runs/1018076/artifacts/prediction.json",
+  "artifact_file": null,
+  "artifact_path": null,
   "portal_score": 0.8316,
-  "metric": "Composite BERTScore / ROUGE-L F1"
+  "metric": "BERTScore F1",
+  "note": "The prediction file of this upload is not in the repository; the author's copy is on their own drive."
 }

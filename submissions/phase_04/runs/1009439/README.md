@@ -5,7 +5,7 @@
 - **Submission Date:** 2026-10-26 18:53
 - **Portal Score:** **0.6886**
 - **Evaluation Metric:** Macro F1
-- **Status:** Selected (Winning)
+- **Status:** Selected
 
 ## 1. Technical Approach & Architecture
 Hierarchical Local-Global SwiGLU-LoRMA Document Classifier (Rank Super-Ensemble)
@@ -13,14 +13,15 @@ Hierarchical Local-Global SwiGLU-LoRMA Document Classifier (Rank Super-Ensemble)
 ## 2. Hyperparameters
 ```json
 {
-  "chunk_size": 256,
-  "num_chunks": 16,
+  "window_tokens": 512,
+  "window_stride": 384,
+  "max_windows": 8,
   "hidden_dim": 768,
-  "global_layers": 4,
-  "adapter": "LoRMA-Plus",
-  "activation": "SwiGLU",
-  "lr": 0.00015,
-  "ensemble_method": "rank_super_ensemble"
+  "document_transformer_layers": 2,
+  "adapter": "SwiGLU-LoRMA, rank 16, alpha 32, on the q/k/v/output projections of the frozen Phase 1 model",
+  "lr": 0.00025,
+  "epochs": 6,
+  "ensemble_method": "rank blend: 0.85 HLG + 0.11 V2-improved + 0.03 V1-adapter + 0.01 V4-LoRA, threshold 0.56"
 }
 ```
 
@@ -29,10 +30,10 @@ Hierarchical Local-Global SwiGLU-LoRMA Document Classifier (Rank Super-Ensemble)
 - **Evaluation Harness:** Codabench Standard Execution Environment
 
 ## 4. Why Retained / Why Superseded
-Official winning model for Phase 4. Solved long legal judgment classification (often >10,000 words) using hierarchical chunk-and-aggregate with SwiGLU gating and LoRMA parameter efficiency.
+Highest recorded Phase 4 score (0.6886, awaiting screenshot). `scripts/phase_04/infer.py blend` rebuilds the submitted predictions exactly (1,517 of 1,517 cases, byte-identical file). Dev macro-F1: 0.7008 for the blend, 0.6956 for the HLG model alone.
 
 ## 5. Failure Analysis / Critical Findings
-Flat truncation at 512 tokens threw away court reasoning, resulting in ~14% lower Macro-F1.
+The blend weights and threshold were chosen on dev, so 0.7008 is optimistic. The original checkpoint left out the adapter weights, so the test probabilities came from the epoch-6 adapters with the epoch-5 head, and the standalone model can't be rebuilt from the saved files.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_04_judgment_prediction/CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb`](notebooks/phase_04_judgment_prediction/CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb)
+Trained by a standalone script that is not in the repository. [`scripts/phase_04/train.py`](../../../../scripts/phase_04/train.py) is a port of it; `scripts/phase_04/infer.py blend` rebuilds the predictions.

@@ -31,4 +31,4 @@ Standard information retrieval baseline. Establishes the floor for lexical match
 Legal vocabulary mismatch problem: judges formulate identical legal doctrines using completely different words across jurisdictions.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb`](notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb)
+Named in the original record, not confirmed: [`notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb`](../../../../notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb)

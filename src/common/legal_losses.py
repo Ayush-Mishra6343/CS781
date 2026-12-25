@@ -2,6 +2,8 @@
 Specialized Loss Functions for Legal NLP:
 - AsymmetricFocalLoss: Handles extreme class imbalance in Rhetorical Roles
 - DistillationLoss: Student-Teacher Knowledge Distillation (KL + MSE)
+
+Not used by the phase scripts; only tests/test_common_modules.py runs it.
 """
 import torch
 import torch.nn as nn

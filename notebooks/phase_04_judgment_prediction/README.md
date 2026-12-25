@@ -1,47 +1,28 @@
-# Phase 4: Court Judgment Prediction and Explanation (CJPE)
+# Phase 4: Court Judgment Prediction (CJPE)
 
-**Task Description:** Hierarchical Local-Global SwiGLU-LoRMA Document Classifier over 16 chunks with rank super-ensemble.
+**Task:** predict whether an appeal was allowed (1) or dismissed (0) from the full judgment text. Scored by macro-F1.
 
-- **Official Benchmark Score:** `Macro-F1: 0.6886 (Official Winning Score)`
-- **Primary Notebook:** [`00_BEST_OFFICIAL_IMPLEMENTATION.ipynb`](00_BEST_OFFICIAL_IMPLEMENTATION.ipynb) (Identical to [`CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb`](CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb))
-- **Historical Experiments:** [`historical_experiments/`](historical_experiments/) (15 notebooks preserved)
+- **Submitted run:** `1009439`, macro-F1 0.6886 on the test set (awaiting a Codabench screenshot).
+- **Submitted model:** Hierarchical Local-Global SwiGLU-LoRMA (HLG), rank-blended with three earlier models. It was trained by a standalone script, not a notebook. That script is ported to [`scripts/phase_04/train.py`](../../scripts/phase_04/train.py), with the model in [`src/phase_04/hlg_model.py`](../../src/phase_04/hlg_model.py); `scripts/phase_04/infer.py blend` rebuilds the submitted predictions exactly.
+- **This folder's notebook:** [`00_BEST_OFFICIAL_IMPLEMENTATION.ipynb`](00_BEST_OFFICIAL_IMPLEMENTATION.ipynb), identical to [`CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb`](CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb), trains the V4 hybrid model with rank-8 LoRA, the smallest member of the blend (weight 0.01, dev macro-F1 0.597). It is set up for Kaggle and was saved without outputs.
 
----
+## How the submitted model works
 
-## Kaggle Execution & Environment Setup
+1. Each judgment is cut into up to 8 windows of 512 tokens, spread evenly from the opening to the final order.
+2. The frozen Phase 1 full-attention model reads each window. Rank-16 SwiGLU-LoRMA adapters on its attention projections are trained.
+3. Each window's token vectors are pooled into one vector (mean plus attention pooling).
+4. A 2-layer Transformer reads a learned verdict token followed by the window vectors; a linear layer on the verdict token gives the two class scores.
+5. The model's probabilities are turned into ranks and blended with three earlier models (weights 0.85, 0.11, 0.03 and 0.01, threshold 0.56).
 
-This notebook is fully self-contained and ready to execute on Kaggle or any Jupyter/CUDA environment.
+| | Dev macro-F1 |
+|---|---|
+| HLG model alone (epoch 5 of 6) | 0.6956 |
+| Rank blend (weights and threshold chosen on dev) | 0.7008 |
+| Submitted blend on the test set | 0.6886 |
 
-1. **Hardware Accelerator:** `GPU T4 (16GB VRAM) or P100`
-2. **Estimated Runtime:** `~35 minutes (chunk extraction + hierarchical attention)`
-3. **Dataset Attachment:**
-   - On Kaggle: Click `+ Add Input` -> Search for `CJPE Indian High Court Judgment Outcomes` or upload the data archive from `data/`.
-   - Locally: Place raw JSON datasets in `./data` or set environment variable `CS781_DATA_DIR`.
-4. **Dependency Installation:** The first code cell automatically configures environment dependencies.
-5. **Execution Order:** Run cells sequentially from Section 1 through Section 12.
+Commands are in [`scripts/README.md`](../../scripts/README.md).
 
----
-
-## Standardized 12-Section Pipeline Architecture
-
-| Section | Purpose | Key Operations |
-|:---:|:---|:---|
-| **1** | Environment & Hardware Diagnostics | CUDA detection, GPU memory allocation, dependency verification |
-| **2** | Reproducibility & Seed Configuration | Deterministic seed lock (`torch.manual_seed(42)`, cuDNN deterministic) |
-| **3** | Dataset Loading & Verification | Automated file discovery, schema validation, split verification |
-| **4** | Tokenization & Preprocessing | Domain BPE / HuggingFace subword alignment, tensor encoding |
-| **5** | Model Architecture & Parameter Count | Instantiate winning model, count trainable vs frozen parameters |
-| **6** | Optimization Dynamics | AdamW optimizer, linear/cosine schedule, gradient clipping |
-| **7** | Training & Validation Checkpoints | Loss trajectory logging, best validation checkpoint preservation |
-| **8** | Formal Validation & Metric Evaluation | Compute exact official competition metric on validation split |
-| **9** | Error Analysis & Diagnostics | Per-class breakdown, confusion matrices, failure analysis |
-| **10** | Codabench Submission Pipeline | Generate test predictions formatted to exact competition schema |
-| **11** | Submission Package Verification | Create submission ZIP archive, verify integrity and SHA-256 hash |
-| **12** | Provenance & Execution Summary | Log runtime statistics, environment hashes, and audit record |
-
----
-
-## Historical Experiments Preserved in this Phase
+## Historical experiments
 
 - [`CS781_Assignment_4_Questions_updated.ipynb`](historical_experiments/CS781_Assignment_4_Questions_updated.ipynb)
 - [`CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb`](historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb)
@@ -57,4 +38,4 @@ This notebook is fully self-contained and ready to execute on Kaggle or any Jupy
 - [`Phase4_CJPE_V5_FromScratch_KD.ipynb`](historical_experiments/Phase4_CJPE_V5_FromScratch_KD.ipynb)
 - [`V1_EXECUTED.ipynb`](historical_experiments/V1_EXECUTED.ipynb)
 - [`V1_PRE_RUN.ipynb`](historical_experiments/V1_PRE_RUN.ipynb)
-- [`swiglu_local_global_experiment_phase_$.ipynb`](historical_experiments/swiglu_local_global_experiment_phase_$.ipynb)
+- [`swiglu_local_global_experiment_phase_4.ipynb`](historical_experiments/swiglu_local_global_experiment_phase_4.ipynb): a three-cell summary of the submitted model

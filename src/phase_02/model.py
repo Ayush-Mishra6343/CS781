@@ -2,6 +2,11 @@
 Phase 2: Legal Named Entity Recognition (L-NER)
 Architecture: InLegalBERT Encoder + BiLSTM + Linear Projection / CRF
 with Character Boundary Alignment Calibration.
+
+Note: a sketch, not the submitted model, and not used by the Phase 2 scripts.
+The course allows no pretrained model other than the Phase 1 models, so
+InLegalBERT is not an option. The model the scripts train and run is
+CharacterBoundaryNER in boundary_model.py.
 """
 import torch
 import torch.nn as nn

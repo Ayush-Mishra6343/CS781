@@ -3,3 +3,6 @@
 *.bin filter=lfs diff=lfs merge=lfs -text
 *.pdf filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
+
+# Keep byte-identical on every OS so its SHA-256 matches CHECKPOINT_MANIFEST.csv
+checkpoints/bpe_en_25k.json -text

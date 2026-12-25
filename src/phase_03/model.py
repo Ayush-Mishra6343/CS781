@@ -1,6 +1,10 @@
 """
-Phase 3: Parameter-Efficient Fine-Tuning (PEFT) for Rhetorical Role Labeling
-Ensemble of LoRA, LoRMA, and BitFit Adapters with Asymmetric Focal Loss.
+Phase 3: a LoRA layer sketch, not used by any submitted model.
+
+The submitted Phase 3 taggers are in context_model.py (a BiLSTM over frozen
+Phase 1 V1 sentence vectors), and scripts/phase_03/ trains and runs them.
+Earlier text here described an ensemble of LoRA, LoRMA and BitFit adapters
+with an asymmetric focal loss; no Phase 3 notebook builds one.
 """
 import torch
 import torch.nn as nn

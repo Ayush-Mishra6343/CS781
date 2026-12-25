@@ -5,17 +5,18 @@
   "timestamp": "2026-10-26 18:53",
   "portal_score": 0.6886,
   "evaluation_metric": "Macro F1",
-  "status": "Selected (Winning)",
+  "status": "Selected",
   "approach": "Hierarchical Local-Global SwiGLU-LoRMA Document Classifier (Rank Super-Ensemble)",
-  "producing_notebook": "notebooks/phase_04_judgment_prediction/CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb",
+  "producing_notebook": "scripts/phase_04/train.py",
   "hyperparameters": {
-    "chunk_size": 256,
-    "num_chunks": 16,
+    "window_tokens": 512,
+    "window_stride": 384,
+    "max_windows": 8,
     "hidden_dim": 768,
-    "global_layers": 4,
-    "adapter": "LoRMA-Plus",
-    "activation": "SwiGLU",
-    "lr": 0.00015,
-    "ensemble_method": "rank_super_ensemble"
+    "document_transformer_layers": 2,
+    "adapter": "SwiGLU-LoRMA, rank 16, alpha 32, on the q/k/v/output projections of the frozen Phase 1 model",
+    "lr": 0.00025,
+    "epochs": 6,
+    "ensemble_method": "rank blend: 0.85 HLG + 0.11 V2-improved + 0.03 V1-adapter + 0.01 V4-LoRA, threshold 0.56"
   }
 }

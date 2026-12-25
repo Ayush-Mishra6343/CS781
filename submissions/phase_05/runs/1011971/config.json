@@ -1,8 +1,5 @@
 {
-  "max_features": 50000,
-  "ngram_range": [
-    1,
-    3
-  ],
-  "sublinear_tf": true
+  "model": "V4 hybrid: the Phase 1 hybrid model (V4) with one cross-attention query per statute",
+  "code": "notebooks/phase_05_statute_identification/historical_experiments/V4_KAGGLE_HYBRID_LSI.ipynb",
+  "note": "Hyperparameters: see the notebook. The values listed here before did not come from any notebook and were removed."
 }

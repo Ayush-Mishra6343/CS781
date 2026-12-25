@@ -1,6 +1,4 @@
 {
-  "backbone": "allenai/longformer-base-4096",
-  "max_len": 2048,
-  "lr": 3e-05,
-  "batch_size": 4
+  "model": "Not identified",
+  "note": "The values listed here before (a Legal-RoBERTa, InLegalBERT or Longformer backbone, loss and learning rate) did not come from any notebook and were removed."
 }

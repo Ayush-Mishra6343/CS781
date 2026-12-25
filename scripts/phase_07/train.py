@@ -1,8 +1,9 @@
 """Phase 07: Fast Vectorized BM25 Candidate Corpus Indexer.
 
-Builds and serializes the BM25 inverted index and document statistics over the candidate
-judgment corpus for Phase 7 retrieval. (Dense cross-encoder reranking was trained separately
-in the Kaggle GPU environment).
+Builds the BM25 inverted index and prints its statistics over the candidate
+judgment corpus for Phase 7 retrieval, with the settings of the submitted system
+(k1=1.8, b=0.75, first and last 2,000 words plus word pairs). The two neural
+retrievers used for fusion were trained separately; see scripts/phase_07/infer.py.
 """
 
 import argparse
@@ -15,6 +16,7 @@ from src.phase_07.model import FastVectorizedBM25, tokenize_text
 
 
 def main():
+    """Index the candidate pool with BM25 and print index statistics; BM25 has nothing to train."""
     parser = argparse.ArgumentParser(description="Phase 07: Candidate Corpus Indexing with Fast Vectorized BM25")
     parser.add_argument("--data_dir", type=str, default=os.environ.get("CS781_DATA_DIR", "./data"))
     parser.add_argument("--k1", type=float, default=1.8)
@@ -38,16 +40,16 @@ def main():
 
         tokenized_corpus = {}
         for cid, doc in candidates.items():
-            text = doc.get("text", "") if isinstance(doc, dict) else str(doc)
-            tokenized_corpus[cid] = tokenize_text(text)
+            text = doc.get("text", "") if isinstance(doc, dict) else doc
+            text = " ".join(text) if isinstance(text, list) else str(text)
+            tokenized_corpus[cid] = tokenize_text(text, max_tokens=4000)
 
         engine = FastVectorizedBM25(k1=args.k1, b=args.b)
         engine.fit(tokenized_corpus)
         print(f"Indexed {len(tokenized_corpus)} candidate documents successfully.")
     else:
-        print(f"\n[NOTE] Candidate corpus ('test_candidates.json') not found in '{args.data_dir}'.")
-        print("Please place test_candidates.json in the data directory to index candidate judgments.")
-        print("BM25 indexer architecture verification complete.")
+        sys.exit(f"[ERROR] test_candidates.json not found in {args.data_dir}. Download the Phase 7 data "
+                 "(see reproducibility/dataset_setup.md) and pass its folder as --data_dir.")
 
 
 if __name__ == "__main__":

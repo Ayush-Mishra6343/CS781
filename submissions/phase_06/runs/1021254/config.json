@@ -1,5 +1,8 @@
 {
-  "ensemble_size": 4,
-  "mbr_candidates": 16,
-  "mbr_metric": "bertscore"
+  "submission_id": "1021254",
+  "phase": 6,
+  "model": "Widened or 16-layer V1 with an MBR pick (one of two files)",
+  "file": "submission_V1Wide_R64_MBR.zip or submission_V1_Deep16_KD_MBR2.zip",
+  "identification": "one of two files",
+  "hyperparameters": "not recorded in the repository"
 }

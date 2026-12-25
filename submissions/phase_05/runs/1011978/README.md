@@ -1,34 +1,21 @@
-# Submission 1011978 (Phase 5: Legal Statute Identification (LSI))
+# Submission 1011978 (Phase 5: Legal Statute Identification)
 
-- **Submission ID:** `1011978`
-- **Phase:** 5
-- **Submission Date:** 2026-10-27 16:30
-- **Portal Score:** **0.2244**
-- **Evaluation Metric:** Macro F1
+- **Submission ID:** `1011978` (as recorded; awaiting the Codabench screenshot)
+- **Recorded date:** 2026-10-27 16:30
+- **Portal score:** **0.2244** (macro-F1 on the hidden test set)
 - **Status:** Superseded
 
-## 1. Technical Approach & Architecture
-BM25 Lexical Statute Retrieval Baseline
+## Model
+V1 HLG-SwiGLU-LoRMA baseline: the frozen Phase 1 V1 model with SwiGLU-LoRMA adapters, up to 4 windows of 512 tokens, a cross-window Transformer and one query per statute.
 
-## 2. Hyperparameters
-```json
-{
-  "retriever": "Okapi BM25",
-  "k1": 1.5,
-  "b": 0.75,
-  "statute_definitions_indexed": 100
-}
-```
+## Code
+[`CS781_Phase5_LSI_V1_SwiGLU_LoRMA.ipynb`](../../../../notebooks/phase_05_statute_identification/historical_experiments/CS781_Phase5_LSI_V1_SwiGLU_LoRMA.ipynb) (saved without outputs)
 
-## 3. Results & Evaluation
-- **Official Score:** `0.2244`
-- **Evaluation Harness:** Codabench Standard Execution Environment
+## Notes
+- First Phase 5 model. scripts/phase_05/train.py reruns this training recipe; the original run reached dev macro-F1 0.2212.
+- Predicted about 9 statutes per dev case at the chosen threshold, against 3.92 true ones, so precision was low (dev micro-F1 0.3766).
 
-## 4. Why Retained / Why Superseded
-Lexical baseline matching statutory text against case descriptions. Fast and transparent, but failed when judgments discussed factual circumstances without naming the formal section number.
+## Rerunning it
+`scripts/phase_05/train.py` reruns this model's training with the original settings (see `configs/phase_05/config.json`). This is most likely the same run: the original run's dev probabilities score 0.2212 with `scripts/phase_05/evaluate.py`.
 
-## 5. Failure Analysis / Critical Findings
-Complete lexical mismatch when statutes were cited colloquially (e.g., 'cheating' instead of 'Section 420 IPC').
-
-## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_05_statute_identification/historical_experiments/V4_KAGGLE_HYBRID_LSI.ipynb`](notebooks/phase_05_statute_identification/historical_experiments/V4_KAGGLE_HYBRID_LSI.ipynb)
+Model descriptions follow the author's notes from 28 October 2026. Earlier records described the Phase 5 runs as BM25, TF-IDF, DeBERTa-v3 and Legal-BERT models, and the winner as a step-zero SwiGLU-LoRMA model with a BM25/TF-IDF reranker and an InLegalBERT member. No Phase 5 notebook or script contains any of those models, and the course requires every model to start from one of the four Phase 1 models.

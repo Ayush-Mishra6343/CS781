@@ -1,8 +1,9 @@
 {
   "submission_id": "1029981",
   "phase": 6,
-  "artifact_file": "config.json",
-  "artifact_path": "submissions/phase_06/runs/1029981/artifacts/config.json",
+  "artifact_file": "prediction.json",
+  "artifact_path": "submissions/phase_06/runs/1029981/artifacts/prediction.json",
   "portal_score": 0.8363,
-  "metric": "Composite BERTScore / ROUGE-L F1"
+  "metric": "BERTScore F1",
+  "note": "the archived file; see README.md for whether it is this upload"
 }

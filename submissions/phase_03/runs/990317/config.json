@@ -1,6 +1,12 @@
 {
-  "backbone": "allenai/longformer-base-4096",
-  "max_len": 2048,
-  "gamma": 2.0,
-  "lr": 3e-05
+  "model": "Majority vote of the three V1 taggers above (context, continued, cross-validated), sentence by sentence; when all three disagree, the context tagger's role is kept",
+  "code": "notebooks/phase_03_rhetorical_role_classification/historical_experiments/Phase3_RR_V1_Three_Model_Ensemble_v8.ipynb",
+  "settings": {
+    "members": [
+      "context tagger (987393)",
+      "continued tagger (988322)",
+      "cross-validated tagger (987580)"
+    ],
+    "rule": "most votes wins; when all three differ, the context tagger's role"
+  }
 }

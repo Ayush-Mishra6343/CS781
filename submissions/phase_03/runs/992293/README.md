@@ -1,35 +1,18 @@
-# Submission 992293 (Phase 3: Rhetorical Role (RR) Classification & PEFT Suite)
+# Submission 992293 (Phase 3: Rhetorical Role Prediction)
 
-- **Submission ID:** `992293`
-- **Phase:** 3
-- **Submission Date:** 2026-10-15 22:30
-- **Portal Score:** **0.3336**
-- **Evaluation Metric:** Macro F1
+- **Submission ID:** `992293` (as recorded; awaiting the Codabench screenshot)
+- **Recorded date:** 2026-10-15 22:30
+- **Portal score:** **0.3336** (macro-F1 over the 13 roles on the hidden test set)
 - **Status:** Superseded
 
-## 1. Technical Approach & Architecture
-LoRA with Asymmetric Loss for extreme class imbalance
+## Model
+Not identified. Earlier records called this LoRA with an asymmetric loss; no Phase 3 notebook uses an asymmetric loss.
 
-## 2. Hyperparameters
-```json
-{
-  "backbone": "legal-roberta-base",
-  "lora_r": 8,
-  "gamma_neg": 4.0,
-  "gamma_pos": 1.0,
-  "lr": 0.0002
-}
-```
+## Code
+Not identified: nothing in the repository links a notebook to this score.
 
-## 3. Results & Evaluation
-- **Official Score:** `0.3336`
-- **Evaluation Harness:** Codabench Standard Execution Environment
+## Notes
+- Submitted after the vote (by submission ID), so most likely from one of the later notebooks: LoRA, LoRMA+ and BitFit adapters on V1 (`Phase3_RR_V1_PEFT_LoRA_LoRMA_BitFit.ipynb`); the same plus distillation on V2 (`Phase3_RR_V2_PEFT_LoRA_LoRMA_BitFit_KD.ipynb`; dev macro-F1 0.3661 LoRA, 0.3696 LoRMA+, 0.2790 BitFit, 0.3255 LoRMA+ with distillation, from its run folder on the author's drive); LoRA, rsLoRA, LoRMA+ and a distilled student on V3 (`Phase3_RR_V3_LoRA_LoRMA_KD_Kaggle.ipynb`); or a tagger on the hybrid model (`phase_3_v4.ipynb`).
+- Not recorded.
 
-## 4. Why Retained / Why Superseded
-Asymmetric loss aggressively penalized negative predictions, resulting in high recall but depressed precision on dominant classes.
-
-## 5. Failure Analysis / Critical Findings
-Gamma hyperparameter tuning overly penalized negative examples, distorting probability calibration.
-
-## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_03_rhetorical_roles/historical_experiments/Phase3_RR_V1_Balanced_Context_v3_Codabench.ipynb`](notebooks/phase_03_rhetorical_roles/historical_experiments/Phase3_RR_V1_Balanced_Context_v3_Codabench.ipynb)
+Earlier records described the Phase 3 runs as Legal-RoBERTa, InLegalBERT and Longformer models, LoRA/LoRMA/BitFit ensembles with asymmetric or BCE losses, and a 7-role task. No Phase 3 notebook uses any of those models, losses or ensembles; every one starts from the author's own Phase 1 models (V1, V2, V3 or the hybrid), as the course requires, and the task has 13 roles.

@@ -1,13 +1,13 @@
 # Phase 2: Legal Named Entity Recognition (L-NER)
 
-- **Primary Architecture:** RoBERTa-Legal-NER with Calibrated Strict Character Boundary Alignment
-- **Evaluation Metric:** Strict Micro-F1
-- **Official Winning Score:** **0.3223**
-- **Baseline Score:** 0.1386 (Delta: **+0.1837**)
+- **Task:** mark legal entities in a judgment with exact character spans and one of 12 labels
+- **Metric:** strict macro-F1 (start, end and label must all match)
+- **Best recorded score:** **0.3223** (as recorded; awaiting the Codabench screenshot)
+- **Model:** the Phase 1 V1 model, fully fine-tuned, with a small head that tags every character; one score bias per label tuned on validation
 
-## Detailed Documentation & Code Pointers
+## Where things are
 
-- Primary Runnable Kaggle Notebook: [`notebooks/phase_02_*/00_BEST_OFFICIAL_IMPLEMENTATION.ipynb`](../../notebooks/)
-- Submissions Archive & All Historical Runs: [`submissions/phase_02/`](../../submissions/phase_02/)
-- Modular Source Code: [`src/phase_02/`](../../src/phase_02/)
-- CLI Scripts: [`scripts/phase_02/`](../../scripts/phase_02/)
+- Train, predict and score: [`scripts/phase_02/`](../../scripts/phase_02/)
+- Model and data code: [`src/phase_02/`](../../src/phase_02/) (`boundary_model.py`, `windows.py`, `decoding.py`, `metrics.py`, `data.py`)
+- All submissions: [`submissions/phase_02/`](../../submissions/phase_02/)
+- Notebooks: [`notebooks/phase_02_legal_ner/`](../../notebooks/phase_02_legal_ner/)

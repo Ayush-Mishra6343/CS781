@@ -1,6 +1,5 @@
 {
-  "backbone": "legal-bert",
-  "pos_weight": "dynamic",
-  "lr": 3e-05,
-  "epochs": 5
+  "model": "Not identified. Earlier records called this a Legal-BERT classifier, which no notebook or saved output supports",
+  "code": "Not identified. Two notebooks were written after the 0.3097 result and could be candidates, but nothing links either to this submission: V3_ADALORA_APEX_R32.ipynb and V1_LORMA_KD_FROM_V3.ipynb (in historical_experiments/).",
+  "note": "Hyperparameters: see the notebook. The values listed here before did not come from any notebook and were removed."
 }

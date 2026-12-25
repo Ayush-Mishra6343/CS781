@@ -1,8 +1,4 @@
-# Notebook Execution Provenance for Run 976925
+# Code for run 976925
 
-- **Target Notebook:** `notebooks/phase_02_ner/historical_experiments/Legal_NER_Phase2_V1_0p323_Rescue.ipynb`
-- **Execution Timestamp:** 2026-10-11 02:15
-- **Target Output Metric:** 0.2367 (Strict Micro F1)
-
-### Execution Details
-This run was trained and validated in `notebooks/phase_02_ner/historical_experiments/Legal_NER_Phase2_V1_0p323_Rescue.ipynb`. Section 10 of the primary phase notebook reproduces the exact submission generation logic.
+- **Notebook:** Not identified: nothing in the repository links a notebook to this score.
+- **Recorded date and score:** 2026-10-11 02:15, 0.2367 strict macro-F1 (as recorded; awaiting the Codabench screenshot)

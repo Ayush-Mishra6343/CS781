@@ -1,4 +1,7 @@
-"""Phase 6: Minimum Bayes Risk (MBR) Consensus Decoding for Legal Summarization.
+r"""Phase 6: Minimum Bayes Risk (MBR) Consensus Decoding for Legal Summarization.
+
+Not used by the submitted Phase 6 pipeline, which decodes greedily (see
+src/phase_06/generation.py); kept for reference.
 
 Computes pair-wise BERTScore/token-F1 similarity matrix across candidate generations
 and selects the candidate maximizing expected utility under the model posterior:

@@ -18,10 +18,10 @@
 
 ## Compute Budget per Phase
 
-- **Phase 1 (Pretraining):** ~3.5 hours on NVIDIA P100 for 100M tokens ($B=16, T=384$, FP16 mixed precision).
-- **Phase 2 (L-NER):** ~45 minutes on NVIDIA T4 for 6 epochs of token classification.
-- **Phase 3 (PEFT):** ~30 minutes for LoRA/LoRMA adapter training on IMDb benchmark.
-- **Phase 4 (CJPE):** ~40 minutes on NVIDIA T4 for 6 epochs of hierarchical document modeling.
-- **Phase 5 (LSI):** ~50 minutes for multi-label statute classification across 100 penal sections.
-- **Phase 6 (Summarization):** ~1.2 hours for student generation and MBR consensus matrix calculation.
-- **Phase 7 (PCR):** ~25 minutes for lexical BM25 candidate scoring and neural cross-encoder reranking.
+- **Phase 1 (Pretraining):** about 7.4 hours on one NVIDIA T4 GPU for 100M tokens (3,731 tokens per second in the saved log; effective batch 32, 1,024-token context).
+- **Phase 2 (L-NER):** about 45 minutes on one NVIDIA T4 for 6 epochs (as recorded, not measured again).
+- **Phase 3:** about 2 minutes on a laptop GPU (RTX 4060, 8 GB) with `scripts/phase_03/`, most of it computing the frozen V1 sentence vectors once (they are cached); after that each tagger trains in under a minute.
+- **Phase 4 (CJPE):** about 10 hours on a laptop RTX 4060 with `scripts/phase_04/train.py` (6 epochs of about 1.7 hours).
+- **Phase 5 (LSI):** about 4 hours on a laptop RTX 4060 with `scripts/phase_05/train.py` (4 epochs of about 1 hour).
+- **Phase 6 (Summarization):** about 11 minutes on a laptop RTX 4060 to write the 100 test headnotes (4 for the evidence, 7 for the headnotes).
+- **Phase 7 (PCR):** BM25 and the citation bonus take about a minute on CPU; about 25 minutes with the two neural retrievers (as recorded, not measured again).

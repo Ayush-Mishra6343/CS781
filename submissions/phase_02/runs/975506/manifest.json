@@ -4,14 +4,11 @@
   "phase_name": "Phase 2: Legal Named Entity Recognition (L-NER)",
   "timestamp": "2026-10-10 19:30",
   "portal_score": 0.1386,
-  "evaluation_metric": "Strict Micro F1",
+  "evaluation_metric": "Strict Macro F1",
   "status": "Superseded",
-  "approach": "BERT-base-uncased baseline with default WordPiece tokenization",
-  "producing_notebook": "notebooks/phase_02_legal_ner/historical_experiments/Legal_NER_Phase2_V1_0p323_Rescue.ipynb",
+  "approach": "Encoder of the Phase 1 V2 encoder-decoder model with rank-8 LoRMA adapters and the character-level tagging head",
+  "producing_notebook": "notebooks/phase_02_legal_ner/historical_experiments/Legal_NER_Phase2_V2_LORMA_CharacterBoundary.ipynb",
   "hyperparameters": {
-    "backbone": "bert-base-uncased",
-    "lr": 5e-05,
-    "batch_size": 32,
-    "epochs": 3
+    "see": "submissions/phase_02/runs/975506/config.json"
   }
 }

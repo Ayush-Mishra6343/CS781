@@ -4,13 +4,10 @@
   "phase_name": "Phase 6: Legal Judgment Summarization",
   "timestamp": "2026-11-02 19:10",
   "portal_score": 0.8356,
-  "evaluation_metric": "Composite BERTScore / ROUGE-L F1",
+  "evaluation_metric": "BERTScore F1",
   "status": "Superseded",
-  "approach": "Omni-Ensemble MBR (V1-Deep16, LoRA, LoRMA, Bottleneck Adapters)",
-  "producing_notebook": "notebooks/phase_06_judgment_summarization/historical_experiments/PHASE6_CHAMPIONSHIP_ANALYSIS.ipynb",
-  "hyperparameters": {
-    "ensemble_size": 4,
-    "mbr_candidates": 16,
-    "mbr_metric": "bertscore"
-  }
+  "approach": "One of the two files the author's notes score 0.8356: submission_V1Wide_R64_MBR.zip (V1 widened, rank-64 LoRA on all linear layers, consensus (MBR) pick among 6 candidates; dated 29 October; local validation 0.8366) or submission_V1_Deep16_KD_MBR2.zip (V1 grown to 16 layers, distilled from V2, MBR pick; dated 3 November 00:52; local validation 0.8367). The recorded date fits the first. Earlier records called this a four-model ensemble.",
+  "producing_notebook": null,
+  "hyperparameters": null,
+  "identification": "one of two files"
 }

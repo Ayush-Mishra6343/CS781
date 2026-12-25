@@ -1,34 +1,18 @@
-# Submission 1013809 (Phase 5: Legal Statute Identification (LSI))
+# Submission 1013809 (Phase 5: Legal Statute Identification)
 
-- **Submission ID:** `1013809`
-- **Phase:** 5
-- **Submission Date:** 2026-10-28 09:40
-- **Portal Score:** **0.2293**
-- **Evaluation Metric:** Macro F1
+- **Submission ID:** `1013809` (as recorded; awaiting the Codabench screenshot)
+- **Recorded date:** 2026-10-28 09:40
+- **Portal score:** **0.2293** (macro-F1 on the hidden test set)
 - **Status:** Superseded
 
-## 1. Technical Approach & Architecture
-DeBERTa-v3 multi-label baseline with max-sequence truncation
+## Model
+V2 partial fine-tuning: the encoder of the Phase 1 V2 encoder-decoder model.
 
-## 2. Hyperparameters
-```json
-{
-  "backbone": "deberta-v3-base",
-  "max_len": 512,
-  "lr": 2e-05,
-  "batch_size": 16
-}
-```
+## Code
+[`V2_KAGGLE_PARTIAL_FT.ipynb`](../../../../notebooks/phase_05_statute_identification/historical_experiments/V2_KAGGLE_PARTIAL_FT.ipynb) (saved without outputs)
 
-## 3. Results & Evaluation
-- **Official Score:** `0.2293`
-- **Evaluation Harness:** Codabench Standard Execution Environment
+## Notes
+- Superseded by the V3 AdaLoRA model (1012531).
+- The adaptation kept only the 4 encoder layers and dropped the 5 decoder layers.
 
-## 4. Why Retained / Why Superseded
-DeBERTa relative position embeddings helped within the first 512 tokens, but whole-document context was missing.
-
-## 5. Failure Analysis / Critical Findings
-Lack of hierarchical aggregation limited legal statute retrieval across long judgments.
-
-## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_05_statute_identification/historical_experiments/V4_KAGGLE_HYBRID_LSI.ipynb`](notebooks/phase_05_statute_identification/historical_experiments/V4_KAGGLE_HYBRID_LSI.ipynb)
+Model descriptions follow the author's notes from 28 October 2026. Earlier records described the Phase 5 runs as BM25, TF-IDF, DeBERTa-v3 and Legal-BERT models, and the winner as a step-zero SwiGLU-LoRMA model with a BM25/TF-IDF reranker and an InLegalBERT member. No Phase 5 notebook or script contains any of those models, and the course requires every model to start from one of the four Phase 1 models.

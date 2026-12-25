@@ -4,22 +4,48 @@
   "filename": "submission.zip",
   "date": "2026-10-10 20:18",
   "score": 0.3223,
-  "metric": "Macro F1 (Official Codabench Test)",
+  "metric": "Strict Macro F1 (official Codabench test score, awaiting the screenshot)",
   "selected": true,
-  "dev_score": 0.514,
-  "architecture": {
-    "encoder": "law-ai/InLegalBERT",
-    "sequence_layer": "Bidirectional LSTM",
-    "lstm_hidden": 256,
-    "num_classes": 14,
-    "boundary_calibration": "Exact Character Alignment"
-  },
-  "training": {
-    "optimizer": "AdamW",
-    "encoder_lr": 3e-05,
-    "head_lr": 0.001,
-    "epochs": 6,
-    "batch_size": 16,
-    "loss": "CrossEntropyLoss with Class Weights"
+  "submission_note": "The archived prediction.json is the submitted file: compressed as the notebook does it, it has exactly the recorded size of submission.zip (28,771 bytes). An earlier version of this file described an InLegalBERT + BiLSTM model with 14 classes and a dev score of 0.514; no notebook supports those, and the course requires every model to start from one of the four Phase 1 models.",
+  "model": {
+    "name": "V1 character-boundary tagger",
+    "scripts": [
+      "scripts/phase_02/train.py",
+      "scripts/phase_02/infer.py",
+      "scripts/phase_02/evaluate.py"
+    ],
+    "code": "notebooks/phase_02_legal_ner/CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb (the character-level cells at the end)",
+    "labels": [
+      "APP",
+      "RESP",
+      "A.COUNSEL",
+      "R.COUNSEL",
+      "JUDGE",
+      "WIT",
+      "AUTH",
+      "COURT",
+      "STAT",
+      "PREC",
+      "DATE",
+      "CASENO"
+    ],
+    "architecture": {
+      "backbone": "Phase 1 V1 model (12 layers, 768 dimensions, full attention, 94,762,752 parameters), all weights trained",
+      "head": "per character: its token's hidden state projected to 128 dimensions, a 32-dimensional character embedding and a 16-dimensional embedding of its position in the token (capped at 31), mixed by a linear layer, then two 1-D convolutions (kernel 3) and a classifier over 25 BIO tags",
+      "head_parameters": "223,385, plus 32 for each character in the training vocabulary"
+    },
+    "training": {
+      "data": "63 of the 70 labelled judgments; the other 7 are held out for validation (seed 42)",
+      "windows": "1,024 tokens, each starting 512 tokens after the previous one; window scores blended per character",
+      "optimizer": "AdamW, learning rate 1e-5 for V1 and 3e-4 for the head, weight decay 0.01",
+      "schedule": "5% warm-up, then cosine decay to 10%",
+      "loss": "focal loss (gamma 1.5) with class weights: square root of inverse frequency, normalized and capped at 4, O at least 0.15",
+      "batch_size": 4,
+      "epochs": 6,
+      "gradient_clipping": 1.0,
+      "selection": "the epoch with the best validation strict macro-F1",
+      "calibration": "one score bias per label, chosen on the validation judgments from -1, -0.5, 0, 0.5, 1, 1.5, 2 and 3"
+    },
+    "not_kept": "The submitted model's weights and validation scores."
   }
 }

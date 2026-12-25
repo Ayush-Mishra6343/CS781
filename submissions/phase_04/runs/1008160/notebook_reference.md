@@ -1,8 +1,4 @@
-# Notebook Execution Provenance for Run 1008160
+# Code for run 1008160
 
-- **Target Notebook:** `notebooks/phase_04_judgment_prediction/historical_experiments/swiglu_local_global_experiment_phase_4.ipynb`
-- **Execution Timestamp:** 2026-10-26 12:30
-- **Target Output Metric:** 0.5693 (Macro F1)
-
-### Execution Details
-This run was trained and validated in `notebooks/phase_04_judgment_prediction/historical_experiments/swiglu_local_global_experiment_phase_4.ipynb`. Section 10 of the primary phase notebook reproduces the exact submission generation logic.
+- **Notebook:** Not confirmed. The original record names `notebooks/phase_04_judgment_prediction/historical_experiments/swiglu_local_global_experiment_phase_4.ipynb`, but nothing in the repository links it to this score.
+- **Recorded date and score:** 2026-10-26 12:30, 0.5693 Macro F1 (as recorded; awaiting the Codabench screenshot)

@@ -1,8 +1,6 @@
-# Notebook Execution Provenance for Run 987393
+# Code for run 987393
 
-- **Target Notebook:** `notebooks/phase_03_rhetorical_roles/historical_experiments/Phase3_RR_V1_Balanced_Context_v3_Codabench.ipynb`
-- **Execution Timestamp:** 2026-10-14 09:15
-- **Target Output Metric:** 0.4311 (Macro F1)
+- **Notebook:** `notebooks/phase_03_rhetorical_role_classification/historical_experiments/Phase3_RR_V1_Balanced_Context_v3_Codabench.ipynb` (saved without outputs)
+- **Recorded date and score:** 2026-10-14 09:15, 0.4311 macro-F1 (as recorded; awaiting the Codabench screenshot)
 
-### Execution Details
-This run was trained and validated in `notebooks/phase_03_rhetorical_roles/historical_experiments/Phase3_RR_V1_Balanced_Context_v3_Codabench.ipynb`. Section 10 of the primary phase notebook reproduces the exact submission generation logic.
+The notebook is matched to this score by the records of the two later V1 notebooks (see README.md).

@@ -1,34 +1,22 @@
-# Submission 1018152 (Phase 6: Legal Judgment Summarization)
+# Submission 1018152 (Phase 6: Judgment Summarization)
 
 - **Submission ID:** `1018152`
-- **Phase:** 6
-- **Submission Date:** 2026-11-01 22:05
-- **Portal Score:** **0.7590**
-- **Evaluation Metric:** Composite BERTScore / ROUGE-L F1
+- **Recorded date:** 2026-11-01 22:05 (as recorded; awaiting the Codabench screenshot)
+- **Recorded score:** **0.7590** (BERTScore F1 on the 100 test judgments)
 - **Status:** Superseded
 
-## 1. Technical Approach & Architecture
-DeBERTa-v3 sequence-to-sequence summarizer baseline
+## What it was
 
-## 2. Hyperparameters
-```json
-{
-  "backbone": "microsoft/deberta-v3-base",
-  "max_input_len": 1024,
-  "max_summary_len": 256,
-  "lr": 3e-05
-}
-```
+Likely `submission_E4_V3_KD.zip`: a 6-layer student (62.5 million parameters) distilled from the Phase 1 V3 model. Local validation BERTScore F1 0.7985. Its 100 summaries compress to 1.4 KB, so they repeat heavily.
 
-## 3. Results & Evaluation
-- **Official Score:** `0.7590`
-- **Evaluation Harness:** Codabench Standard Execution Environment
+## Evidence
 
-## 4. Why Retained / Why Superseded
-Encoder-decoder formulation using DeBERTa embeddings. Reasonable summary fluency but missed mid-document legal holdings.
+Five files are dated 29 October, before these five uploads: `submission_E1_V4_LoRMA.zip`, `submission_E2_V1_LoRA.zip`, `submission_E3_V2_Adapters.zip`, `submission_E4_V3_KD.zip` and `submission_V1_Wide.zip`, which is byte-identical to the E2 file. Ranked by the author's local validation BERTScore F1 (E2 0.8323, E1 0.8261, E3 0.8062, E4 0.7985), they fall in the same order as the five recorded scores (0.8316 twice, 0.8243, 0.8067, 0.7590), and the two identical files fit the two equal 0.8316 scores. The match is likely, not confirmed.
 
-## 5. Failure Analysis / Critical Findings
-Input length limit of 1024 tokens caused severe document truncation.
+## Files
 
-## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_06_summarization/historical_experiments/CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb`](notebooks/phase_06_summarization/historical_experiments/CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb)
+- The prediction file of this upload is not in the repository; the author's copy is on their own drive.
+
+## Correction
+
+Earlier records described Phase 6 as a 16-layer student distilled from Legal-RoBERTa-Large with MBR (consensus) decoding, scored by a composite of ROUGE-L and BERTScore, and the earlier uploads as InLegalBERT, RoBERTa-base, Legal-RoBERTa, Longformer (LED) and DeBERTa-v3 summarizers. The author's original Phase 6 code uses no outside language model except roberta-large inside BERTScore: every experiment starts from the author's own Phase 1 models (V1 to V4). The metric is BERTScore F1.

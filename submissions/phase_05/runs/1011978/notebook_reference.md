@@ -1,8 +1,6 @@
-# Notebook Execution Provenance for Run 1011978
+# Code for run 1011978
 
-- **Target Notebook:** `notebooks/phase_05_statute_identification/historical_experiments/V4_KAGGLE_HYBRID_LSI.ipynb`
-- **Execution Timestamp:** 2026-10-27 16:30
-- **Target Output Metric:** 0.2244 (Macro F1)
+- **Notebook:** `notebooks/phase_05_statute_identification/historical_experiments/CS781_Phase5_LSI_V1_SwiGLU_LoRMA.ipynb` (saved without outputs)
+- **Recorded date and score:** 2026-10-27 16:30, 0.2244 macro-F1 (as recorded; awaiting the Codabench screenshot)
 
-### Execution Details
-This run was trained and validated in `notebooks/phase_05_statute_identification/historical_experiments/V4_KAGGLE_HYBRID_LSI.ipynb`. Section 10 of the primary phase notebook reproduces the exact submission generation logic.
+The notebook is matched to this score by the author's notes from 28 October 2026.

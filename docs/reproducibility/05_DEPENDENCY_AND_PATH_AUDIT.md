@@ -6,19 +6,9 @@
 
 ---
 
-## 1. External Path Analysis & Portability Remediation
+## 1. File Paths
 
-Historical research notebooks originally referenced local filesystem paths on developer workstations or default Kaggle scratch directories. To ensure seamless reproducibility across local Linux/Windows and Kaggle environments, all paths in the public GitHub-ready notebooks have been reviewed and standardized using a uniform fallback architecture:
-
-```python
-# Portable Path Configuration Pattern
-import os
-
-BASE_DATA_DIR = os.environ.get("CS781_DATA_DIR", "/kaggle/input/cs781-legal-dataset")
-BASE_CHECKPOINT_DIR = os.environ.get("CS781_CHECKPOINT_DIR", "/kaggle/input/cs781-checkpoints")
-BASE_OUTPUT_DIR = os.environ.get("CS781_OUTPUT_DIR", "/kaggle/working/output")
-os.makedirs(BASE_OUTPUT_DIR, exist_ok=True)
-```
+The notebooks have no common path setting: they look for their inputs under `/kaggle/input`, and some also try folders on the computer they were written on. The scripts take every path as a command-line option ([scripts/README.md](../../scripts/README.md)).
 
 ---
 
@@ -26,13 +16,13 @@ os.makedirs(BASE_OUTPUT_DIR, exist_ok=True)
 
 | Phase | External Dataset Required | External Tokenizer / Config | Required Checkpoints | Output Path Standardized |
 |:---:|:---|:---|:---|:---|
-| **P1** | Indian Legal Judgments Pretraining Corpus (~105M tokens raw text) | Byte-Level BPE 25k Vocabulary (`bpe_25k.json`) | None (Trained from scratch) | `/kaggle/working/cs781_phase1_hybrid/` |
-| **P2** | L-NER Annotated Legal Corpus (Character spans) | RoBERTa Tokenizer + Custom Span Map | RoBERTa-Legal Pretrained Base | `/kaggle/working/cs781_phase2_lner/` |
-| **P3** | Multi-Task Legal/IMDb Benchmark Partition | Hugging Face Hub / Restored A-3 Tokenizer | Restored A-3 Q5 Checkpoint | `/kaggle/working/cs781_phase3_peft/` |
-| **P4** | CJPE Judgment Texts & Binary Labels (2,471 train / 618 val) | HuggingFace Hub Tokenizer | SwiGLU-LoRMA Base Checkpoint | `/kaggle/working/cs781_phase4_cjpe/` |
-| **P5** | Legal Statute Identification Corpus (5,120 cases, 100 classes) | Pretrained Tokenizer | Identity-Initialized LoRMA Weights | `/kaggle/working/cs781_phase5_lsi/` |
-| **P6** | Indian Supreme Court Judgment Summarization Corpus | Pretrained Encoder-Decoder Tokenizer | Teacher Summary Model / Distil-16 Student | `/kaggle/working/cs781_phase6_summarization/` |
-| **P7** | Prior Case Retrieval Corpus (Case queries + Document candidates) | BM25 Inverted Index + Dense Embeddings | Cross-Encoder PCR Checkpoint | `/kaggle/working/cs781_phase7_pcr/` |
+| **P1** | Indian Legal Judgments Pretraining Corpus (~105M tokens raw text) | Byte-Level BPE 25k Vocabulary (`bpe_en_25k.json`) | None (Trained from scratch) | `/kaggle/working/cs781_phase1_hybrid/` |
+| **P2** | Phase 2 L-NER files from the course's Hugging Face dataset (`Phase_2_LNER/`) | Phase 1 BPE tokenizer (`bpe_en_25k.json`) with character offsets | Phase 1 V1 model (`v1_model.pt`) | `/kaggle/working/cs781_phase2_lner/` |
+| **P3** | CL and IT rhetorical-role judgments (the course's `Phase_3_RR` files) | Phase 1 BPE vocabulary (`bpe_en_25k.json`) | Phase 1 V1 model (`v1_model.pt`) | `/kaggle/working/phase3_rr_v1_*/` (notebooks); `checkpoints/phase_03/` (scripts) |
+| **P4** | Judgment texts and outcomes (32,305 training, 994 dev and 1,517 test judgments) | Phase 1 BPE vocabulary (`bpe_en_25k.json`) | Phase 1 models | `/kaggle/working/cs781_phase4_cjpe/` |
+| **P5** | Statute identification cases (42,750 training, 10,181 dev and 13,019 test; 100 statutes) | Phase 1 BPE vocabulary (`bpe_en_25k.json`) | Phase 1 V1 model (`v1_model.pt`) | `/kaggle/working/cs781_phase5_lsi/` |
+| **P6** | Judgments with headnotes (the course's Phase 6 files) | Phase 1 BPE vocabulary (`bpe_en_25k.json`) | Phase 1 V1 and V2 models, and the V2 adapters | `/kaggle/working/cs781_phase6_summarization/` |
+| **P7** | Prior Case Retrieval Corpus (Case queries + Document candidates) | BM25 Inverted Index + Dense Embeddings | E1/E4 dual-encoder retriever checkpoints | `/kaggle/working/cs781_phase7_pcr/` |
 
 ---
 

@@ -36,10 +36,9 @@ No submitted academic report sources or frozen report PDFs (`report/FINAL_REPORT
 - **Phase 4 Training Script (`scripts/phase_04/train.py`):**
   - Resolved `build_classifier()` signature mismatch by directly instantiating `HybridLegalLM` backbone and attaching LoRA and linear classification head via `apply_lora_and_head()`.
 - **Phase 5 Training Script (`scripts/phase_05/train.py`):**
-  - Corrected module import path from relative import to `src.phase_05.model` and wired `HLG_LSI_Classifier` with CLI runner.
-- **Phase 6 Inference Script (`scripts/phase_06/infer.py`):**
-  - Removed dummy placeholder string generation (`Summary for case {qid}`).
-  - Wired genuine autoregressive token generation using model's forward projection if model weights and tokenized test sets are mounted, or loads verified official prediction submission package.
+  - `scripts/phase_05/` trains, predicts and scores the V1 HLG-SwiGLU-LoRMA model from `src/phase_05/models.py` (the small `HLG_LSI_Classifier` sketch in `src/phase_05/model.py` is not used).
+- **Phase 6 Scripts (`scripts/phase_06/`):**
+  - `train.py` trains V2's evidence adapters, `infer.py` writes the headnotes with the two-stage pipeline (and rebuilds the archived file byte for byte), and `evaluate.py` scores BERTScore F1 and ROUGE.
 - **Phase 7 Retrieval Pipeline (`scripts/phase_07/infer.py`, notebooks):**
   - Removed arbitrary candidate padding loop that artificially appended filler IDs.
   - Implemented strict retrieval validation: exactly 237 test queries, strictly 7 unique candidate judgments per query, zero self-retrieval.
@@ -64,11 +63,11 @@ Due to the computational scale of pretraining and fine-tuning 94M to 167M parame
 | Phase | Task | Script Status | Description |
 |:---|:---|:---|:---|
 | **Phase 1** | Legal LM Pretraining | Functional Script | Loads BPE tokenizer, builds 94M `HybridLegalLM`, runs next-token pretraining when memmap tokens exist; verifies architecture parameter counts. |
-| **Phase 2** | Rhetorical Role Labeling | Architecture Scaffold | Defines token classification head and fine-tuning loop for 7 rhetorical role tags; full training was performed on Kaggle GPU. |
-| **Phase 3** | Parameter-Efficient Fine-Tuning | PEFT Scaffold | Configures LoRA and LoRMA rank decomposition layers on `HybridLegalLM`; full fine-tuning was performed on Kaggle GPU. |
+| **Phase 2** | Legal Named Entity Recognition | Functional Script | Trains, predicts and scores the submitted character-level tagger on the Phase 1 V1 model, 12 entity labels (`scripts/phase_02/`). |
+| **Phase 3** | Rhetorical Role Prediction | Runnable pipeline | `scripts/phase_03/` computes frozen V1 sentence vectors, trains the BiLSTM tagger (three recipes) and votes; from the saved checkpoints it rebuilds 2,192 of the 2,197 archived test roles. |
 | **Phase 4** | Court Judgment Prediction | PEFT Scaffold | Instantiates hierarchical attention backbone with binary classification head for petitioner/respondent verdict prediction. |
-| **Phase 5** | Statute Identification | Functional Script | Implements multi-label statute identification using `HLG_LSI_Classifier` over 100 Indian statutory provisions. |
-| **Phase 6** | Judgment Summarization | Architecture Scaffold | Defines student encoder-decoder model and autoregressive generation loop; full knowledge distillation was executed on Kaggle GPU. |
+| **Phase 5** | Statute Identification | Functional Script | Trains, predicts and scores the V1 HLG-SwiGLU-LoRMA model over 100 statutes (`scripts/phase_05/`). |
+| **Phase 6** | Judgment Summarization | Runnable pipeline | `scripts/phase_06/` trains V2's evidence adapters, writes headnotes with V2 and the Phase 1 V1 model, and scores them; checked on a laptop RTX 4060. |
 | **Phase 7** | Prior Case Retrieval | Functional Script | Fully executable BM25 lexical retrieval and candidate ranking engine over legal case texts. |
 
 All 21 scripts (`train.py`, `infer.py`, `evaluate.py` across Phases 1 to 7) execute cleanly without errors or crashes.
@@ -107,14 +106,14 @@ The repository was verified using automated test suites and linters:
 
 ## 6. Summary of Official Results
 
-All verified competition results are permanently preserved in `results/official_submissions.csv`:
+All recorded competition results are kept in `results/official_submissions.csv`:
 
 | Phase | Phase Name | Best Submission ID | Primary Metric | Official Score |
 |:---|:---|:---:|:---|:---:|
-| **Phase 1** | Legal Language Model | 959798 | Next-Token Prediction Accuracy | 0.8308 |
-| **Phase 2** | Rhetorical Role Labeling | 974876 | Strict Micro-F1 | 0.3223 |
-| **Phase 3** | PEFT Fine-Tuning | 992721 | Macro-F1 | 0.4337 |
+| **Phase 1** | Legal Language Model | 959798 | BERTScore F1 | 0.8308 |
+| **Phase 2** | Legal Named Entity Recognition | 974876 | Strict Macro-F1 | 0.3223 |
+| **Phase 3** | Rhetorical Role Classification | 992721 | Macro-F1 | 0.4337 |
 | **Phase 4** | Judgment Prediction & Explanation | 1009439 | Macro-F1 | 0.6886 |
 | **Phase 5** | Statute Identification | 1016342 | Macro-F1 | 0.3700 |
-| **Phase 6** | Judgment Summarization | 1029981 | Composite BERTScore / ROUGE-L F1 | 0.8363 |
+| **Phase 6** | Judgment Summarization | 1029981 | BERTScore F1 | 0.8363 |
 | **Phase 7** | Prior Case Retrieval | 1039640 | Micro-F1@7 | 0.3739 |

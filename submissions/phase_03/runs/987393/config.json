@@ -1,6 +1,16 @@
 {
-  "backbone": "legal-roberta-base",
-  "lr": 2e-05,
-  "loss": "BCE",
-  "optimal_threshold": 0.38
+  "model": "Context tagger: the frozen Phase 1 V1 model turns each sentence into one vector (its final state at the sentence's last token), and a two-layer bidirectional LSTM reads a judgment's vectors in order and picks one of the 13 roles for each sentence. Trained on the training split and kept at its best dev epoch (11 of 12)",
+  "code": "notebooks/phase_03_rhetorical_role_classification/historical_experiments/Phase3_RR_V1_Balanced_Context_v3_Codabench.ipynb",
+  "scripts": "scripts/phase_03/train.py --recipe context",
+  "settings": {
+    "sentence_vectors": "frozen V1, each sentence alone, at most 512 tokens, bfloat16",
+    "tagger": "LSTM 768 -> 256 each way, 2 layers, dropout 0.25, then a linear layer to 13 roles",
+    "batches": "one CL and one IT judgment per update",
+    "learning_rate": 0.001,
+    "weight_decay": 0.001,
+    "loss": "cross-entropy with role weights (mean share / share) ** 0.5, capped at 3",
+    "epochs": "up to 12, stopping after 3 without a better dev score",
+    "best_epoch": 11,
+    "source": "the run's saved checkpoint, kept on the author's drive"
+  }
 }

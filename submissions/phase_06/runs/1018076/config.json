@@ -1,5 +1,8 @@
 {
-  "backbone": "roberta-base",
-  "beam_size": 4,
-  "length_penalty": 0.8
+  "submission_id": "1018076",
+  "phase": 6,
+  "model": "V1 with LoRA adapters (likely)",
+  "file": "submission_E2_V1_LoRA.zip or submission_V1_Wide.zip",
+  "identification": "likely",
+  "hyperparameters": "not recorded in the repository"
 }

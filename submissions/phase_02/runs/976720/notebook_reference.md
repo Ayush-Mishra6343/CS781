@@ -1,8 +1,6 @@
-# Notebook Execution Provenance for Run 976720
+# Code for run 976720
 
-- **Target Notebook:** `notebooks/phase_02_ner/historical_experiments/Legal_NER_Phase2_V1_0p323_Rescue.ipynb`
-- **Execution Timestamp:** 2026-10-10 23:50
-- **Target Output Metric:** 0.3092 (Strict Micro F1)
+- **Notebook:** `notebooks/phase_02_legal_ner/historical_experiments/Legal_NER_Phase2_V1_5Fold_OOF_Ensemble.ipynb` (saved without outputs)
+- **Recorded date and score:** 2026-10-10 23:50, 0.3092 strict macro-F1 (as recorded; awaiting the Codabench screenshot)
 
-### Execution Details
-This run was trained and validated in `notebooks/phase_02_ner/historical_experiments/Legal_NER_Phase2_V1_0p323_Rescue.ipynb`. Section 10 of the primary phase notebook reproduces the exact submission generation logic.
+The notebook is matched to this score by the author's notes from 11 October 2026.

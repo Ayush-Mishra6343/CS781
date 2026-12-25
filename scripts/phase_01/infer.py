@@ -1,76 +1,93 @@
-"""Phase 01: Legal Language Model Continuation & Sample Generation CLI.
+"""Phase 01: generate legal-text continuations with a trained HybridLegalLM.
 
-Generates autoregressive continuations from the pretrained HybridLegalLM architecture.
-If a trained checkpoint is provided, weights are loaded; otherwise, reports official
-pretraining baseline metrics.
+One prompt:
+    python scripts/phase_01/infer.py --checkpoint path/to/hybrid_model.pt \
+        --prompt "The appellant was convicted under Section 302 and"
+
+A whole test file ({id: {"text": prompt}}), written in the Codabench format:
+    python scripts/phase_01/infer.py --checkpoint path/to/hybrid_model.pt \
+        --test_file test.json --output_file prediction.json --output_zip submission.zip
+
+Sampling follows the notebook: temperature 0.7, top-k 50, top-p 0.95,
+repetition penalty 1.1, up to 128 words / 384 tokens.
 """
 
 import argparse
 import json
 import os
 import sys
+
 import torch
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
-from src.phase_01.model import HybridLegalLM, ModelConfig
-from src.common.codabench_packager import package_submission
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, REPO)
+from src.phase_01.model import generate, load_checkpoint  # noqa: E402
+from src.phase_05.tokenizer import load_phase1_tokenizer  # noqa: E402
+from src.common.codabench_packager import package_submission  # noqa: E402
+
+
+def _resolve(path):
+    if path and not os.path.exists(path) and os.path.exists(os.path.join(REPO, path)):
+        return os.path.join(REPO, path)
+    return path
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Phase 01: Legal LM Continuation Generation")
-    parser.add_argument("--config", type=str, default="configs/phase_01/config.json")
-    parser.add_argument("--checkpoint", type=str, default="checkpoints/phase_01_best_model.pt", help="Path to checkpoint weights")
-    parser.add_argument("--output_file", type=str, default="results/phase_01/prediction.json")
-    parser.add_argument("--output_zip", type=str, default=None)
+    """Load the model and tokenizer and continue --prompt (the text is printed) or every prompt in --test_file;
+    --output_file saves the texts and --output_zip zips them."""
+    parser = argparse.ArgumentParser(description="Phase 01: legal LM continuation")
+    parser.add_argument("--checkpoint", type=str, required=True, help="Phase 1 checkpoint (.pt)")
+    parser.add_argument("--tokenizer", type=str, default=os.path.join("checkpoints", "bpe_en_25k.json"))
     parser.add_argument("--prompt", type=str, default="In the High Court of Judicature, it is hereby ordered that")
-    parser.add_argument("--max_new_tokens", type=int, default=50)
+    parser.add_argument("--test_file", type=str, default=None, help="JSON of prompts {id: {'text': ...}}")
+    parser.add_argument("--limit", type=int, default=None, help="Only the first N prompts of --test_file")
+    parser.add_argument("--max_new_tokens", type=int, default=384)
+    parser.add_argument("--target_words", type=int, default=128)
+    parser.add_argument("--temperature", type=float, default=0.7)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output_file", type=str, default=None)
+    parser.add_argument("--output_zip", type=str, default=None)
     parser.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
-    parser.add_argument("--use_official_submission", action="store_true")
     args = parser.parse_args()
+    if args.test_file and not (args.output_file or args.output_zip):  # the texts would be thrown away
+        parser.error("--test_file needs --output_file or --output_zip")
 
-    print("=== CS781 Phase 01: Legal LM Continuation Pipeline ===")
-    repo = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-
-    ckpt_path = args.checkpoint
+    ckpt_path = _resolve(args.checkpoint)
     if not os.path.exists(ckpt_path):
-        cand = os.path.join(repo, args.checkpoint)
-        if os.path.exists(cand):
-            ckpt_path = cand
+        sys.exit(f"[ERROR] Checkpoint not found: {args.checkpoint} (the trained weights are not published; checkpoints/README.md lists them)")
+    model, cfg, _ = load_checkpoint(ckpt_path, device=args.device)
+    tokenizer = load_phase1_tokenizer(_resolve(args.tokenizer))
+    kind = "hybrid" if len(cfg.global_layers) < cfg.n_layer else "full"
+    print(f"Loaded {os.path.basename(ckpt_path)}: {sum(p.numel() for p in model.parameters()):,} parameters, {kind} attention")
 
-    official_path = os.path.join(repo, "submissions", "phase_01", "best_official", "prediction.json")
+    torch.manual_seed(args.seed)
+    settings = dict(max_new_tokens=args.max_new_tokens, target_words=args.target_words,
+                    temperature=args.temperature, device=args.device)
 
-    if os.path.exists(ckpt_path):
-        print(f"Loading trained weights from {ckpt_path}...")
-        cfg = ModelConfig()
-        model = HybridLegalLM(vocab_size=cfg.vocab_size, n_embd=cfg.n_embd, n_layer=cfg.n_layer).to(args.device)
-        model.load_state_dict(torch.load(ckpt_path, map_location=args.device), strict=False)
-        model.eval()
-        print(f"Model successfully loaded. Ready for text generation.")
-    elif os.path.exists(official_path):
-        print(f"Checkpoint not provided. Loading official Phase 1 benchmark prediction from {official_path}...")
-        with open(official_path, "r", encoding="utf-8") as f:
-            prediction_data = json.load(f)
+    if args.test_file:
+        with open(_resolve(args.test_file), "r", encoding="utf-8") as f:
+            prompts = json.load(f)
+        items = list(prompts.items())[: args.limit] if args.limit else list(prompts.items())
+        predictions = {}
+        for i, (pid, rec) in enumerate(items, 1):
+            text = rec.get("text", "") if isinstance(rec, dict) else str(rec)
+            predictions[str(pid)] = {"text": generate(model, tokenizer, text, **settings)}
+            if i % 50 == 0 or i == len(items):
+                print(f"  {i}/{len(items)} prompts done")
     else:
-        raise FileNotFoundError(
-            f"Phase 1 model checkpoint not found at '{args.checkpoint}' and official submission not found at '{official_path}'.\n"
-            f"Please provide the pretrained checkpoint (~480MB) or restore the official submission artifact."
-        )
+        continuation = generate(model, tokenizer, args.prompt, **settings)
+        print(f"\nPrompt:       {args.prompt}\nContinuation: {continuation}")
+        predictions = {"prompt": {"text": continuation}}
 
-    out_file = args.output_file
-    if not os.path.isabs(out_file) and not os.path.exists(os.path.dirname(out_file) or "."):
-        out_file = os.path.join(repo, args.output_file)
-
-    os.makedirs(os.path.dirname(out_file) or ".", exist_ok=True)
-    with open(out_file, "w", encoding="utf-8") as f:
-        json.dump(prediction_data, f, indent=2)
-    print(f"Saved inference output to {out_file}")
-
+    if args.output_file:
+        os.makedirs(os.path.dirname(os.path.abspath(args.output_file)), exist_ok=True)
+        with open(args.output_file, "w", encoding="utf-8") as f:
+            json.dump(predictions, f, ensure_ascii=False, indent=2)
+        print(f"Wrote {args.output_file}")
     if args.output_zip:
-        out_zip = args.output_zip
-        if not os.path.isabs(out_zip) and not os.path.exists(os.path.dirname(out_zip) or "."):
-            out_zip = os.path.join(repo, args.output_zip)
-        package_submission(prediction_data, out_zip, filename_inside_zip="prediction.json")
-        print(f"Packaged submission archive to {out_zip}")
+        os.makedirs(os.path.dirname(os.path.abspath(args.output_zip)), exist_ok=True)
+        package_submission(predictions, args.output_zip, filename_inside_zip="prediction.json")
+        print(f"Wrote {args.output_zip}")
 
 
 if __name__ == "__main__":

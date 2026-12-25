@@ -1,34 +1,17 @@
-# Submission 1014073 (Phase 5: Legal Statute Identification (LSI))
+# Submission 1014073 (Phase 5: Legal Statute Identification)
 
-- **Submission ID:** `1014073`
-- **Phase:** 5
-- **Submission Date:** 2026-10-28 14:15
-- **Portal Score:** **0.3211**
-- **Evaluation Metric:** Macro F1
+- **Submission ID:** `1014073` (as recorded; awaiting the Codabench screenshot)
+- **Recorded date:** 2026-10-28 14:15
+- **Portal score:** **0.3211** (macro-F1 on the hidden test set)
 - **Status:** Superseded
 
-## 1. Technical Approach & Architecture
-Legal-BERT multi-label classifier with dynamic positive loss weighting
+## Model
+Not identified. Earlier records called this a Legal-BERT classifier, which no notebook or saved output supports.
 
-## 2. Hyperparameters
-```json
-{
-  "backbone": "legal-bert",
-  "pos_weight": "dynamic",
-  "lr": 3e-05,
-  "epochs": 5
-}
-```
+## Code
+Not identified. Two notebooks were written after the 0.3097 result and could be candidates, but nothing links either to this submission: `V3_ADALORA_APEX_R32.ipynb` and `V1_LORMA_KD_FROM_V3.ipynb` (in `historical_experiments/`).
 
-## 3. Results & Evaluation
-- **Official Score:** `0.3211`
-- **Evaluation Harness:** Codabench Standard Execution Environment
+## Notes
+- Superseded by the ensemble (1016342).
 
-## 4. Why Retained / Why Superseded
-Strong legal BERT baseline (0.3211), but limited to 512 tokens which truncated references to earlier procedural sections.
-
-## 5. Failure Analysis / Critical Findings
-512 token truncation cut off citations located in concluding paragraphs of judicial orders.
-
-## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_05_statute_identification/historical_experiments/V4_KAGGLE_HYBRID_LSI.ipynb`](notebooks/phase_05_statute_identification/historical_experiments/V4_KAGGLE_HYBRID_LSI.ipynb)
+Model descriptions follow the author's notes from 28 October 2026. Earlier records described the Phase 5 runs as BM25, TF-IDF, DeBERTa-v3 and Legal-BERT models, and the winner as a step-zero SwiGLU-LoRMA model with a BM25/TF-IDF reranker and an InLegalBERT member. No Phase 5 notebook or script contains any of those models, and the course requires every model to start from one of the four Phase 1 models.

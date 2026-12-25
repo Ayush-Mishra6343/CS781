@@ -1,7 +1,5 @@
 {
-  "chunk_size": 256,
-  "adapter": "LoRMA",
-  "rank": 8,
-  "lr": 0.0002,
-  "step_zero": false
+  "model": "V3 AdaLoRA: the Phase 1 V3 model (bidirectional prefix language model) with AdaLoRA adapters and one shared 2-layer head over the 100 statutes",
+  "code": "notebooks/phase_05_statute_identification/historical_experiments/V3_KAGGLE_ADALORA.ipynb",
+  "note": "Hyperparameters: see the notebook. The values listed here before did not come from any notebook and were removed."
 }

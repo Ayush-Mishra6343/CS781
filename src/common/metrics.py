@@ -3,6 +3,8 @@ Comprehensive Legal NLP Evaluation Suite:
 - Macro & Micro F1 across arbitrary classes
 - Precision@K & Micro-F1@K for Prior Case Retrieval
 - Exact span overlap and boundary evaluation
+
+Not used by the phase scripts, which score with their own evaluate.py; only the tests run it.
 """
 import numpy as np
 

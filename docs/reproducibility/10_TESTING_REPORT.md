@@ -6,6 +6,8 @@
 
 ---
 
+The test counts below are from November 2026; the suite now has 107 tests (`python -m unittest discover tests/`).
+
 ## 1. Test Levels Executed
 
 ### Level 1: Static Code and Schema Verification
@@ -24,14 +26,14 @@
 
 ### Level 3: Execution Readiness Audit
 - Execution status evaluated against preserved logs and runtime constraints:
-  - Phase 1: Fully executed on Kaggle P100 (Loss 3.0722, PPL 21.589, 1000 continuations).
-  - Phase 2: Fully executed on Kaggle T4 (6 epochs, strict span F1 0.3223).
-  - Phase 3: Fully executed (all assertions passed, reload checks verified).
-  - Phase 4: Fully executed (6 epochs, Dev Macro-F1 0.6886).
-  - Phase 5: Fully executed (step-zero identity checked, Macro-F1 0.3700).
-  - Phase 6: Fully executed (100 MBR consensus summaries generated, score 0.8363).
-  - Phase 7: Fully executed (237 test queries ranked, score 0.3739).
-  - **Result:** **100% of primary notebooks classified as Verified Runnable**.
+  - Phase 1: Executed on a Kaggle T4. The saved outputs are from the full-attention (V1) run (loss 3.0722, PPL 21.59); the hybrid model's values are 3.0554 and 21.23.
+  - Phase 2: Executed on a Kaggle T4; the saved outputs are pre-flight smoke tests, not a full training log.
+  - Phase 3: Not executed (no saved outputs).
+  - Phase 4: Not executed (no saved outputs).
+  - Phase 5: Not executed (no saved outputs).
+  - Phase 6: Executed on a local RTX 4060 (100-item test submission packaged).
+  - Phase 7: Executed on a local RTX 4060 (test submission packaged); `scripts/phase_07/infer.py --method fusion` reproduces the submission exactly.
+  - **Result:** 4 of 7 primary notebooks have saved outputs; Phases 3, 4 and 5 do not.
 
 ---
 

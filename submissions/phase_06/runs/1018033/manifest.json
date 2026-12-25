@@ -4,13 +4,10 @@
   "phase_name": "Phase 6: Legal Judgment Summarization",
   "timestamp": "2026-11-01 09:20",
   "portal_score": 0.8243,
-  "evaluation_metric": "Composite BERTScore / ROUGE-L F1",
+  "evaluation_metric": "BERTScore F1",
   "status": "Superseded",
-  "approach": "InLegalBERT sequence-to-sequence summarizer baseline",
-  "producing_notebook": "notebooks/phase_06_judgment_summarization/CS781_Phase6_Summarization_Deep16_KD_MBR.ipynb",
-  "hyperparameters": {
-    "backbone": "law-ai/InLegalBERT",
-    "beam_size": 4,
-    "lr": 3e-05
-  }
+  "approach": "Likely submission_E1_V4_LoRMA.zip: the Phase 1 V4 model with LoRMA adapters (rank 16), greedy decoding, summaries of about 136 words. Local validation BERTScore F1 0.8261.",
+  "producing_notebook": null,
+  "hyperparameters": null,
+  "identification": "likely"
 }

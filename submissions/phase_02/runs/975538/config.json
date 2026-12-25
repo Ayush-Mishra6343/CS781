@@ -1,7 +1,4 @@
 {
-  "backbone": "roberta-base",
-  "crf": true,
-  "lr_backbone": 2e-05,
-  "lr_crf": 0.001,
-  "batch_size": 16
+  "model": "Not identified",
+  "note": "The values listed here before (a RoBERTa or InLegalBERT backbone, learning rate, batch size, threshold) did not come from any notebook and were removed."
 }

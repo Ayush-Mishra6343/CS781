@@ -1,59 +1,29 @@
-# Phase 5: Legal Statute Identification (LSI): Submissions Archive
+# Phase 5: Legal Statute Identification: Submissions Archive
 
-- **Official Winning Score:** **0.3700** (Submission ID: `1016342`)
-- **Baseline Score:** **0.2244** (Submission ID: `1011978`)
-- **Improvement Delta:** **+0.1456 (+64.88%)**
-- **Evaluation Metric:** Macro F1 across 100 Indian Statutory Penal Sections (IPC)
+**Task:** for each Supreme Court judgment (names, acts and section numbers masked), predict which of 100 statutes it applies. A case usually has several: 3.70 on average in training, 3.92 on dev. **Metric:** macro-F1 over the 100 statutes, so a rare statute counts as much as a common one.
 
-## 1. Task Description
+- **Best recorded score:** **0.3700**, submission `1016342`, an ensemble (as recorded; awaiting the Codabench screenshot)
+- **What the repository can rerun:** the V1 HLG-SwiGLU-LoRMA model in `scripts/phase_05/`; the original run reached dev macro-F1 0.2212
 
-Multi-label statute identification predicting which of 100 Indian Penal Code sections apply to a given factual legal case narrative.
+## Submissions
 
-## 2. Chronological Submissions Table
-
-| Submission ID | Date | Score | Status | Model / Technique | Key Insight / Learning |
+| Submission ID | Recorded date | Score | Status | Model | Note |
 |:---:|:---:|:---:|:---:|:---|:---|
-| [`1011971`](runs/1011971/) | 2026-10-27 14:10 | **0.2356** | Superseded | TF-IDF N-Gram Matching Baseline (Word 1-3 grams + Char 3-5 grams) | Sublinear TF-IDF baseline. Handled exact statutory formula n-grams reasonably well, outperforming raw BM25. |
-| [`1011978`](runs/1011978/) | 2026-10-27 16:30 | **0.2244** | Superseded | BM25 Lexical Statute Retrieval Baseline | Lexical baseline matching statutory text against case descriptions. Fast and transparent, but failed when judgments discussed factual circumstances without naming the formal section number. |
-| [`1012531`](runs/1012531/) | 2026-10-27 22:15 | **0.3097** | Superseded | Standalone SwiGLU-LoRMA Single-Model Baseline (V3 LSI) | Early single-model milestone (0.3097). Highlighted the power of SwiGLU-LoRMA, but lacked step-zero stabilization and threshold tuning of winning 1016342. |
-| [`1013809`](runs/1013809/) | 2026-10-28 09:40 | **0.2293** | Superseded | DeBERTa-v3 multi-label baseline with max-sequence truncation | DeBERTa relative position embeddings helped within the first 512 tokens, but whole-document context was missing. |
-| [`1014073`](runs/1014073/) | 2026-10-28 14:15 | **0.3211** | Superseded | Legal-BERT multi-label classifier with dynamic positive loss weighting | Strong legal BERT baseline (0.3211), but limited to 512 tokens which truncated references to earlier procedural sections. |
-| [`1016342`](runs/1016342/) | 2026-10-28 20:53 | **0.3700** | Selected (Winning) 🏆 (Winning) | Multi-Label Hierarchical SwiGLU-LoRMA with Step-Zero Identity Verification & Hybrid LSI | Official winning model for Phase 5. Successfully classified 100 Indian statutory penal codes from lengthy court records. Step-zero identity initialization prevented initial gradient explosion, reaching 0.3700 Macro F1. |
+| [`1011971`](runs/1011971/) | 2026-10-27 14:10 | 0.2356 | Superseded | V4 hybrid, one query per statute | 10.50 statutes predicted per test case |
+| [`1011978`](runs/1011978/) | 2026-10-27 16:30 | 0.2244 | Superseded | V1 HLG-SwiGLU-LoRMA baseline | Rerun by `scripts/phase_05/` |
+| [`1012531`](runs/1012531/) | 2026-10-27 22:15 | 0.3097 | Superseded | V3 AdaLoRA, one shared head | Best single model: 7.29 statutes per test case |
+| [`1013809`](runs/1013809/) | 2026-10-28 09:40 | 0.2293 | Superseded | V2 encoder, partly fine-tuned | Decoder layers dropped |
+| [`1014073`](runs/1014073/) | 2026-10-28 14:15 | 0.3211 | Superseded | Not identified | |
+| [`1016342`](runs/1016342/) | 2026-10-28 20:53 | **0.3700** | Selected | Ensemble | Members and code not kept; can't be rebuilt |
 
-## 3. Architectural Evolution
+IDs, dates and scores are as recorded and await the Codabench screenshots. The author's notes written at 00:40 on 28 October already list the 0.2293 score, so at least that recorded date is wrong. The same notes list a V1 "Star" model at 0.2414, whose submission ID isn't recorded.
 
-```
-Phase 5 Architectural Evolution:
-1. Okapi BM25 Lexical Retrieval (1011978: 0.2244)
-   - Pure keyword overlap failed when facts described offenses without citing section numbers
-         │
-         ▼
-2. TF-IDF N-Gram Matching (1011971: 0.2356)
-   - Handled exact formulaic phrases, but failed on paraphrased factual narratives
-         │
-         ▼
-3. DeBERTa-v3 Truncated Baseline (1013809: 0.2293)
-   - 512-token limit cut off crucial evidentiary discussions
-         │
-         ▼
-4. Standalone SwiGLU-LoRMA Baseline (1012531: 0.3097)
-   - First neural hierarchical model; demonstrated strong capability across frequent statutes
-         │
-         ▼
-5. Legal-BERT Multi-Label with Positive Weighting (1014073: 0.3211)
-   - Dynamic positive loss weighting boosted recall on moderately rare sections
-         │
-         ▼
-6. Multi-Label SwiGLU-LoRMA with Step-Zero Identity & Hybrid Reranker (1016342: 0.3700) [WINNING]
-   - Step-zero identity initialization stabilized early gradient backprop across 100 sections
-   - Calibrated per-section decision thresholds delivered official winning score of 0.3700
-```
+## What the scores show
 
-## 4. Hyperparameter Tuning Narrative
+- The V1 and V4 models give each statute its own query and predicted far too many statutes: about 9 to 10.5 per case against 3.70 true ones, so precision and macro-F1 stayed low.
+- The V3 model scores all statutes through one shared head, predicted fewer (7.29 per case) and was the best single model (0.3097).
+- The ensemble reached 0.3700, but which models it combined, and how, was not kept.
 
-Phase 5 tackled multi-label prediction across 100 distinct statutory sections under severe label sparsity. In earlier runs (1012531: 0.3097), random initialization of the 100-way classification projection caused severe initial gradient spikes that disrupted pre-trained weights. Introducing step-zero identity initialization, asymmetric multi-label loss, and empirical validation threshold tuning lifted performance to the official winning 0.3700 score.
+## Correction
 
-## 5. Failure Analysis & What Didn't Work
-
-Lexical baselines (BM25: 0.2244, TF-IDF: 0.2356) completely collapsed on descriptive factual queries where common synonyms were used (e.g. 'unlawful assembly' or 'rioting with deadly weapons' without explicitly mentioning 'Section 147' or 'Section 148 IPC'). Conversely, standard neural cross-entropy classifiers without threshold calibration collapsed on long-tail sections, predicting only the top 10 most common sections.
-
+Earlier records described the Phase 5 runs as BM25, TF-IDF, DeBERTa-v3 and Legal-BERT models, and the winner as a step-zero SwiGLU-LoRMA model with a BM25/TF-IDF reranker and an InLegalBERT member. No Phase 5 notebook or script contains any of those models, and the course requires every model to start from one of the four Phase 1 models. The model descriptions above follow the author's notes from 28 October 2026.

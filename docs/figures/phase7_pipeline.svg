@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="272" viewBox="0 0 1000 272" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">Phase 7 prior case retrieval pipeline</title>
+<desc id="d">BM25 keyword search scores 0.3613 Micro-F1@7 on the dev queries; adding 400 points per shared case citation raises it to 0.4036; a rank bonus from two neural retrievers raises it to 0.4125; the top 7 candidates are returned. The submitted system scored 0.3739 on the hidden test set.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 z" fill="#b9bfc6"/></marker></defs>
+<text x="24" y="34" font-size="19" font-weight="600" fill="#191919" text-anchor="start">Phase 7 · prior case retrieval: keyword search, then two re-ranking bonuses</text>
+<text x="24" y="58" font-size="13" fill="#666666" text-anchor="start">Each query judgment is scored against every candidate (1,023 on dev, 1,727 on test). Scores are Micro-F1@7 on the 118 dev queries.</text>
+<rect x="24" y="84" width="218" height="170" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<text x="40" y="110" font-size="11" font-weight="600" fill="#1757ac" text-anchor="start" letter-spacing="0.6">STEP 1</text>
+<text x="40" y="132" font-size="14.5" font-weight="600" fill="#191919" text-anchor="start">BM25 keyword search</text>
+<text x="40" y="154" font-size="12.5" fill="#666666" text-anchor="start">Words and word pairs from the</text>
+<text x="40" y="172" font-size="12.5" fill="#666666" text-anchor="start">first and last 2,000 words;</text>
+<text x="40" y="190" font-size="12.5" fill="#666666" text-anchor="start">keep the top 150 candidates.</text>
+<rect x="40.00000000000001" y="219" width="61.46" height="22" rx="11" fill="#e3effd"/>
+<text x="70.73" y="234.2" font-size="13" font-weight="600" fill="#1757ac" text-anchor="middle">0.3613</text>
+<path d="M242,169.0 L264,169.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="266" y="84" width="226" height="170" rx="10" fill="#f6f8fa" stroke="#f47230" stroke-width="1.5"/>
+<text x="282" y="110" font-size="11" font-weight="600" fill="#9a3a12" text-anchor="start" letter-spacing="0.6">STEP 2</text>
+<text x="282" y="132" font-size="14.5" font-weight="600" fill="#191919" text-anchor="start">+ Shared case citations</text>
+<text x="282" y="154" font-size="12.5" fill="#666666" text-anchor="start">+400 for each case citation</text>
+<text x="282" y="172" font-size="12.5" fill="#666666" text-anchor="start">the query shares with the</text>
+<text x="282" y="190" font-size="12.5" fill="#666666" text-anchor="start">candidate's first 25 sentences.</text>
+<rect x="282.0" y="219" width="61.46" height="22" rx="11" fill="#fde8dd"/>
+<text x="312.72999999999996" y="234.2" font-size="13" font-weight="600" fill="#9a3a12" text-anchor="middle">0.4036</text>
+<text x="353.46" y="234.5" font-size="12.5" font-weight="600" fill="#9a3a12" text-anchor="start">+0.0423 on dev</text>
+<path d="M492,169.0 L514,169.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="516" y="84" width="226" height="170" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+<text x="532" y="110" font-size="11" font-weight="600" fill="#1757ac" text-anchor="start" letter-spacing="0.6">STEP 3</text>
+<text x="532" y="132" font-size="14.5" font-weight="600" fill="#191919" text-anchor="start">+ Neural rank bonus</text>
+<text x="532" y="154" font-size="12.5" fill="#666666" text-anchor="start">A bonus when either of two</text>
+<text x="532" y="172" font-size="12.5" fill="#666666" text-anchor="start">neural retrievers ranks the</text>
+<text x="532" y="190" font-size="12.5" fill="#666666" text-anchor="start">candidate in its top 10,</text>
+<text x="532" y="208" font-size="12.5" fill="#666666" text-anchor="start">and more in its top 5.</text>
+<rect x="532.0" y="219" width="61.46" height="22" rx="11" fill="#e3effd"/>
+<text x="562.73" y="234.2" font-size="13" font-weight="600" fill="#1757ac" text-anchor="middle">0.4125</text>
+<text x="603.46" y="234.5" font-size="12.5" font-weight="600" fill="#666666" text-anchor="start">+0.0089 on dev</text>
+<path d="M742,169.0 L764,169.0" fill="none" stroke="#b9bfc6" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="766" y="84" width="210" height="170" rx="10" fill="#f6f8fa" stroke="#1757ac" stroke-width="1.5"/>
+<text x="782" y="110" font-size="11" font-weight="600" fill="#1757ac" text-anchor="start" letter-spacing="0.6">RESULT</text>
+<text x="782" y="132" font-size="14.5" font-weight="600" fill="#191919" text-anchor="start">Top 7 cases</text>
+<text x="782" y="154" font-size="12.5" fill="#666666" text-anchor="start">Returned for each query.</text>
+<text x="782" y="172" font-size="12.5" fill="#666666" text-anchor="start">Best possible with 7 picks</text>
+<text x="782" y="190" font-size="12.5" fill="#666666" text-anchor="start">on dev: 0.6181.</text>
+<rect x="782.0" y="219" width="61.46" height="22" rx="11" fill="#e3effd"/>
+<text x="812.73" y="234.2" font-size="13" font-weight="600" fill="#1757ac" text-anchor="middle">0.3739</text>
+<text x="853.46" y="234.5" font-size="12.5" font-weight="600" fill="#666666" text-anchor="start">on hidden test</text>
+</svg>

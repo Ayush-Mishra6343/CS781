@@ -1,7 +1,3 @@
 {
-  "backbone": "legal-roberta-base",
-  "chunks": 8,
-  "chunk_len": 512,
-  "aggregation": "mean_pool",
-  "lr": 3e-05
+  "note": "The values listed here before (a legal-roberta-base backbone, 8 chunks of 512 tokens, mean pooling, learning rate 3e-5) did not come from any notebook and were removed."
 }

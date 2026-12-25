@@ -1,8 +1,4 @@
-# Notebook Execution Provenance for Run 1039640
+# Code for run 1039640
 
-- **Target Notebook:** `notebooks/phase_07_prior_case_retrieval/CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb`
-- **Execution Timestamp:** 2026-11-07 13:52
-- **Target Output Metric:** 0.3739 (Micro F1@7)
-
-### Execution Details
-This run was trained and validated in `notebooks/phase_07_prior_case_retrieval/CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb`. Section 10 of the primary phase notebook reproduces the exact submission generation logic.
+- **Code:** `scripts/phase_07/infer.py --method fusion` rebuilds the archived predictions exactly (237 of 237). The notebook named in the original record (`notebooks/phase_07_prior_case_retrieval/CS781_Phase7_PCR_Ultimate_Hybrid_Reranker.ipynb`) is an earlier BM25 version.
+- **Recorded date and score:** 2026-11-07 13:52, 0.3739 Micro F1@7 (as recorded; awaiting the Codabench screenshot)

@@ -18,10 +18,10 @@
 | **LaTeX Source Package** | `03_MAIN_REPORT/`, `04_COMPLETE_TECHNICAL_APPENDIX/` | **VERIFIED & COMPLIANT** | Clean Tectonic compilation, authentic figures and tables, clean `.bib` |
 | **Editorial & QA Changelog** | `REPORT_QA_AND_CHANGELOG.md` | **COMPLETED** | Complete audit of all formatting, prose, and numerical fixes |
 | **Curated Code Repository** | `D:\in-house-legal-intelligence\` | **COMPLETED & SMOKE-TESTED** | Standardized structure (`notebooks/`, `src/`, `configs/`, `scripts/`, `tests/`) |
-| **Unit Test Suite** | `tests/test_*.py` | **SMOKE-TESTED (PASSED)** | 4/4 passing unit tests in 0.008s |
+| **Unit Test Suite** | `tests/test_*.py` | **PASSED** | 107/107 unit tests (`python -m unittest discover tests/`) |
 | **Audit Package** | `D:\repository_audit\` | **COMPLETED & VERIFIED** | All 12 audit registers & CSVs synchronized |
 | **Discrepancy Reconciliation** | `03_DISCREPANCY_REGISTER.md` | **VERIFIED WITH EVIDENCE** | All 11 historical discrepancies resolved with primary evidence |
-| **Official Codabench Submissions** | `results/official_submissions.csv` | **VERIFIED** | 47 verified submissions, all best phase scores confirmed |
+| **Official Codabench Submissions** | `results/official_submissions.csv` | **AWAITING SCREENSHOTS** | 47 recorded submissions; best scores not yet re-checked against Codabench |
 | **Submission Packaging** | `CS781-CP-Ayush-Mishra-250253-report_code.zip` | **READY FOR CREATION** | Adheres to official specification in Capstone Document Sections 19--20 |
 
 ---
@@ -53,8 +53,8 @@
 
 ### Deliverable 2: Curated Public GitHub Repository (`in-house-legal-intelligence/`)
 - **Folder Organization:**
-  - `notebooks/`: 7 self-contained research notebooks based on the best recovered implementations (`v4.ipynb`, etc.) preserving execution outputs and cell histories.
-  - `src/`: Modular code for tokenization, boundary alignment, PEFT adapters, SwiGLU pooling, dense-sparse ensembling, and BM25/LambdaMART retrieval.
+  - `notebooks/`: 7 research notebooks based on the best recovered implementations (`v4.ipynb`, etc.) preserving execution outputs and cell histories.
+  - `src/`: Modular code for tokenization, boundary alignment, PEFT adapters, SwiGLU pooling, dense-sparse ensembling, and BM25 and citation-based retrieval.
   - `configs/`: YAML/JSON configuration files for each phase.
   - `scripts/`: Modular `train.py` and `infer.py` entrypoints.
   - `results/`: `official_submissions.csv` (47 portal submissions), local validation metrics, and prediction archives.
@@ -70,7 +70,7 @@
 ### Deliverable 3: Comprehensive Audit Package (`repository_audit/`)
 All 12 audit registers and matrices are fully completed and grounded in disk artifacts:
 1. `01_PROJECT_INVENTORY.csv` & `.md`: Complete inventory of 2,451 scanned files across all storage locations.
-2. `02_PHASE_IMPLEMENTATION_REGISTER.md`: Mapping of winning implementations, baseline code, and training pipelines.
+2. `02_PHASE_IMPLEMENTATION_REGISTER.md`: Mapping of selected implementations, baseline code, and training pipelines.
 3. `03_DISCREPANCY_REGISTER.md`: Definitive audit and explanation of all 11 experimental discrepancies, including the exact Phase 4 sample arithmetic ($994$ balanced dev cases [497 class 0 + 497 class 1] and $1,517$ test cases).
 4. `04_NOTEBOOK_EXECUTION_AUDIT.md`: Verification of cell outputs, random seeds, and runtime requirements.
 5. `05_DEPENDENCY_AND_PATH_AUDIT.md`: Path portability analysis and environment specifications.
@@ -86,15 +86,15 @@ All 12 audit registers and matrices are fully completed and grounded in disk art
 
 ## 3. Official Codabench Benchmark Summary
 
-| Phase | Task Description | Winning Submission ID | Submission Timestamp | Best Official Score | Primary Benchmark Metric |
+| Phase | Task Description | Selected Submission ID | Submission Timestamp | Best Official Score | Primary Benchmark Metric |
 |:---:|:---|:---:|:---:|:---:|:---|
-| **Phase 1** | Legal LLM Pretraining | `959798` | 2026-10-04 13:24 | **0.8308** | Validation Perplexity / Cross-Entropy |
-| **Phase 2** | Legal Named Entity Recognition | `974876` | 2026-10-10 20:18 | **0.3223** | Strict Token-Level Span Macro-F1 |
+| **Phase 1** | Legal LLM Pretraining | `959798` | 2026-10-04 13:24 | **0.8308** | BERTScore F1 |
+| **Phase 2** | Legal Named Entity Recognition | `974876` | 2026-10-10 20:18 | **0.3223** | Strict Macro-F1 |
 | **Phase 3** | Rhetorical Role Classification | `992721` | 2026-10-16 15:39 | **0.4337** | Multi-Class Macro-F1 across 13 Roles |
 | **Phase 4** | Court Judgment Prediction | `1009439` | 2026-10-26 18:53 | **0.6886** | Binary Decision Macro-F1 |
 | **Phase 5** | Legal Statute Identification | `1016342` | 2026-10-28 20:53 | **0.3700** | Multi-Label Statute Macro-F1 |
-| **Phase 6** | Judgment Summarization | `1029981` | 2026-11-03 16:29 | **0.8363** | Codabench Composite (BERTScore + ROUGE) |
-| **Phase 7** | Prior Case Retrieval | `1039640` | 2026-11-07 13:52 | **0.3739** | Mean Reciprocal Rank (MRR@10) |
+| **Phase 6** | Judgment Summarization | `1029981` | 2026-11-03 16:29 | **0.8363** | BERTScore F1 |
+| **Phase 7** | Prior Case Retrieval | `1039640` | 2026-11-07 13:52 | **0.3739** | Micro-F1@7 |
 
 ---
 

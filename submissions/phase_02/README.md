@@ -1,62 +1,38 @@
-# Phase 2: Legal Named Entity Recognition (L-NER): Submissions Archive
+# Phase 2: Legal Named Entity Recognition: Submissions Archive
 
-- **Official Winning Score:** **0.3223** (Submission ID: `974876`)
-- **Baseline Score:** **0.1386** (Submission ID: `975506`)
-- **Improvement Delta:** **+0.1837 (+132.54%)**
-- **Evaluation Metric:** Strict Micro F1 (Exact Character Span & Type Match)
+**Task:** mark every legal entity in an Indian court judgment with its exact character span and one of 12 labels: appellant (APP), respondent (RESP), their counsel (A.COUNSEL, R.COUNSEL), judge, witness (WIT), authority (AUTH), court, statute (STAT), precedent (PREC), date and case number (CASENO). **Metric:** strict macro-F1. A predicted span counts only if its start, end and label all match a gold span, and F1 is averaged over the 12 labels, so rare labels count as much as common ones.
 
-## 1. Task Description
+- **Best recorded score:** **0.3223**, submission `974876` (as recorded; awaiting the Codabench screenshot)
+- **What the repository can rerun:** the same model, in `scripts/phase_02/` (the trained weights were not kept)
 
-Extraction and classification of 14 domain-specific legal entities (Petitioner, Respondent, Court, Judge, Statute, Provision, Case Number, etc.) from unstructured Indian court judgment texts.
+## Submissions
 
-## 2. Chronological Submissions Table
-
-| Submission ID | Date | Score | Status | Model / Technique | Key Insight / Learning |
+| Submission ID | Recorded date | Score | Status | Model | Note |
 |:---:|:---:|:---:|:---:|:---|:---|
-| [`974378`](runs/974378/) | 2026-10-10 14:02 | **0.1874** | Superseded | Pilot RoBERTa token classifier without character span reconstruction | First end-to-end pipeline sanity test. Verified data loaders and evaluation format. |
-| [`974839`](runs/974839/) | 2026-10-10 16:12 | **0.3142** | Superseded | RoBERTa-Legal with standard token-level argmax boundary mapping | Demonstrated that model representations were strong (dev F1 0.5140), but uncalibrated span conversion hurt portal score. |
-| [`974860`](runs/974860/) | 2026-10-10 18:45 | **0.3200** | Superseded | RoBERTa-Legal with character boundary alignment at higher threshold (0.45) | Very close to peak (0.3200), slightly higher precision but lower recall on composite entities. |
-| [`975506`](runs/975506/) | 2026-10-10 19:30 | **0.1386** | Superseded | BERT-base-uncased baseline with default WordPiece tokenization | Initial naive benchmark. Severely impacted by WordPiece out-of-vocabulary splits on Indian legal citations and Latin maxims. |
-| [`974876`](runs/974876/) | 2026-10-10 20:18 | **0.3223** | Selected (Winning) 🏆 (Winning) | RoBERTa-Legal Token Classifier + Calibrated Strict Character Boundary Alignment | Official winning model for Phase 2. Solved severe subtoken-to-character offset misalignment in legal statute spans (petitioner, respondent, judge). |
-| [`975538`](runs/975538/) | 2026-10-10 21:05 | **0.3131** | Superseded | RoBERTa-Legal with Linear-Chain Conditional Random Field (CRF) layer | CRF enforced valid BIO transition constraints (eliminating I- after O-), producing cleaner entity structures. |
-| [`975680`](runs/975680/) | 2026-10-10 22:10 | **0.2931** | Superseded | LoRMA parameter-efficient adapter on RoBERTa-Legal | First test of LoRMA in sequence labeling; trained in under 8 minutes, achieving 91% of full fine-tuning performance with 1.2% parameters. |
-| [`976720`](runs/976720/) | 2026-10-10 23:50 | **0.3092** | Superseded | Legal-RoBERTa 5-fold cross-validation ensemble with soft probability voting | Robust ensemble that reduced prediction variance, but raw boundary decoding was suboptimal compared to calibrated 974876. |
-| [`976925`](runs/976925/) | 2026-10-11 02:15 | **0.2367** | Superseded | InLegalBERT uncalibrated token classifier | Domain-adapted vocabulary had smaller BPE fertility on legal terms, but struggled with general English syntax in headnotes. |
+| [`974378`](runs/974378/) | 2026-10-10 14:02 | 0.1874 | Superseded | Not identified | |
+| [`974839`](runs/974839/) | 2026-10-10 16:12 | 0.3142 | Superseded | Not identified | |
+| [`974860`](runs/974860/) | 2026-10-10 18:45 | 0.3200 | Superseded | Not identified | |
+| [`975506`](runs/975506/) | 2026-10-10 19:30 | 0.1386 | Superseded | V2 encoder + LoRMA adapters, character head | |
+| [`974876`](runs/974876/) | 2026-10-10 20:18 | **0.3223** | Selected | V1, fully fine-tuned, character head | Rerun by `scripts/phase_02/` |
+| [`975538`](runs/975538/) | 2026-10-10 21:05 | 0.3131 | Superseded | Not identified | |
+| [`975680`](runs/975680/) | 2026-10-10 22:10 | 0.2931 | Superseded | V1 character model, recovery-control rerun | Validation 0.2755 after calibration |
+| [`976720`](runs/976720/) | 2026-10-10 23:50 | 0.3092 | Superseded | Five V1 token-level models, one per fold | Out-of-fold 0.2648 |
+| [`976925`](runs/976925/) | 2026-10-11 02:15 | 0.2367 | Superseded | Not identified | |
 
-## 3. Architectural Evolution
+IDs, dates and scores are as recorded and await the Codabench screenshots. The 0.3223 file is matched to its code by the checks below; the 0.3092, 0.2931 and 0.1386 runs by the author's notes of 11 October 2026. The other five are not identified.
 
-```
-Phase 2 Architectural Evolution:
-1. Vanilla BERT Token Classifier (975506: 0.1386)
-   - WordPiece tokenization heavily fragmented Indian legal citations
-         │
-         ▼
-2. InLegalBERT Domain Classifier (976925: 0.2367)
-   - Domain-specific vocabulary helped, but uncalibrated subword spans lost boundary precision
-         │
-         ▼
-3. RoBERTa-Legal + LoRMA PEFT (975680: 0.2931)
-   - Parameter-efficient fine-tuning (1.2% params) matched 91% of full fine-tuning
-         │
-         ▼
-4. Legal-RoBERTa 5-Fold Ensemble (976720: 0.3092)
-   - Soft probability voting reduced variance, but span edges remained blurry
-         │
-         ▼
-5. RoBERTa-Legal + CRF Layer (975538: 0.3131)
-   - Enforced valid BIO transitions (eliminated I- after O-), improving structural consistency
-         │
-         ▼
-6. RoBERTa-Legal + Calibrated Character Boundary Alignment (974876: 0.3223) [WINNING]
-   - Subword-to-character offset alignment with confidence threshold (0.42)
-   - Perfectly reconciled whitespace, punctuation, and multi-word legal statutory entities
-```
+## How the selected file is matched to its code
 
-## 4. Hyperparameter Tuning Narrative
+- `best_official/prediction.json` is the submitted file: compressed as the notebook does it, it has exactly the recorded size of the submitted `submission.zip` (28,771 bytes).
+- It came from the main notebook's character-level branch, not its token-level branch. The token-level branch's own run survives on the author's drive, and its file looks different: documents in sorted order, 7,178 spans of which 953 pairs overlap (each window is decoded on its own), and the same spans as the archived file in only 1 of 35 documents. The archived file keeps the test file's document order, as the character-level runs do, and has no overlapping spans, which blending all windows into one score per character guarantees.
+- A later notebook (`Legal_NER_Phase2_V1_BestBranch_ValidationSelected.ipynb`) says the 0.3223 file came from the token-level branch; the checks above show it did not.
 
-The critical breakthrough in Phase 2 was recognizing that token-level classification accuracy does not directly translate into strict span-level Micro-F1. Standard BPE tokenizers split legal entity spans (e.g., 'Section 302/34 I.P.C.') into multiple subwords. Reconstructing exact character offsets from subword predictions required developing a custom character mapper (`character_mapper.py`) that calibrated entity start/end boundaries and applied probability thresholding (optimal tau=0.42).
+## What the scores show
 
-## 5. Failure Analysis & What Didn't Work
+- Tagging characters instead of tokens worked best. An entity edge often falls inside a BPE token, so one tag per token can't mark it exactly. The token-level branch of the same notebook reached 0.1623 strict macro-F1 on the 7 validation judgments, and the best token-level submission, a five-fold ensemble, scored 0.3092.
+- 399 of the 3,853 submitted spans (10%) are a single character, which almost never matches a gold entity. The later rescue notebooks add a minimum span length.
+- The Phase 1 V2 encoder with LoRMA adapters scored lowest (0.1386).
 
-Initial models (975506, 974378) failed severely on Codabench because predicted token spans were mapped back to characters using naive index math, resulting in character boundary shifts (+/-1 character on leading spaces or brackets). Even a single character offset error causes a 100% precision and recall penalty under Codabench's strict evaluation harness. Implementing rigorous byte-to-char offset verification fixed this completely.
+## Correction
 
+Earlier records described the Phase 2 runs as RoBERTa-Legal, InLegalBERT and BERT-base models with a 14-class head, scored by strict micro-F1. No notebook in the repository uses any of those models, the course requires every model to start from one of the four Phase 1 models, and Phase 2 is scored by strict macro-F1 over 12 labels.

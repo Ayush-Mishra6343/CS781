@@ -6,13 +6,9 @@
   "portal_score": 0.552,
   "evaluation_metric": "Macro F1",
   "status": "Superseded",
-  "approach": "Chunked Legal-RoBERTa baseline with mean-pooling over 8 chunks",
-  "producing_notebook": "notebooks/phase_04_judgment_prediction/historical_experiments/CS781_Phase4_CJPE_V2_LoRMA_Plus_Stage2.ipynb",
+  "approach": "As recorded: a chunked baseline with mean pooling over the chunks. Earlier records named a Legal-RoBERTa backbone, which no notebook or saved output supports; the notebook this record points to fine-tunes the in-house V2 model on 512-token chunks (stride 384) with mean and attention pooling",
+  "producing_notebook": "not identified",
   "hyperparameters": {
-    "backbone": "legal-roberta-base",
-    "chunks": 8,
-    "chunk_len": 512,
-    "aggregation": "mean_pool",
-    "lr": 3e-05
+    "see": "submissions/phase_04/runs/1006364/config.json"
   }
 }

@@ -8,15 +8,12 @@
 - **Status:** Superseded
 
 ## 1. Technical Approach & Architecture
-Bi-Encoder Dense Retriever (Legal-RoBERTa embeddings, Cosine Similarity)
+As recorded: a bi-encoder dense retriever (mean-pooled embeddings, cosine similarity); backbone not recorded. Earlier records named Legal-RoBERTa, which no notebook or saved output supports; the Phase 7 audit notebook says every Phase 7 model was built on the in-house Phase 1 models, and the course allows no other pretrained model.
 
 ## 2. Hyperparameters
 ```json
 {
-  "backbone": "legal-roberta-base",
-  "pooling": "mean",
-  "similarity": "cosine",
-  "top_k": 7
+  "note": "The values listed here before (a legal-roberta-base backbone, mean pooling, cosine similarity, top 7) did not come from any notebook and were removed."
 }
 ```
 
@@ -31,4 +28,4 @@ Captured semantic topic similarity between case facts (0.1955), substantially ou
 Bi-encoders evaluate query and document representations independently without cross-attention token interaction, missing subtle statutory distinctions.
 
 ## 6. Notebook & Execution Provenance
-Generated from: [`notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb`](notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb)
+Named in the original record, not confirmed: [`notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb`](../../../../notebooks/phase_07_prior_case_retrieval/historical_experiments/CS781_Phase7_PCR_Appendix_Audit_and_Analysis.ipynb)
