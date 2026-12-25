@@ -41,7 +41,7 @@ This inventory documents all 2,451 discovered project files across the primary r
 
 | Phase | Candidate Notebook | File Path | Apparent Purpose | Runtime Necessity |
 |:---:|:---|:---|:---|:---:|
-| **P1** | `v4.ipynb` | `C:\Users\LENOVO\Downloads\v4.ipynb` | 94.76M parameter HybridLegalLM pretraining with GQA and local/global windowing | Critical |
+| **P1** | `v4.ipynb` | `C:\Users\USER\Downloads\v4.ipynb` | 94.76M parameter HybridLegalLM pretraining with GQA and local/global windowing | Critical |
 | **P2** | `CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb` | `D:\CS781_GitHub_Submission_Notebooks\Phase_2_Legal_NER\CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb` | Phase 1 V1 model fine-tuned to tag tokens and to tag characters; the character-level branch made the submission | Critical |
 | **P3** | `CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb` | `D:\CS781_GitHub_Submission_Notebooks\Phase_3_PEFT\CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb` | The course's Assignment 4 (GPT-2 on IMDb: PEFT, NF4, distillation) under a Phase 3 name; not the Phase 3 task | Critical |
 | **P4** | `swiglu_local_global_experiment_phase_4.ipynb` | `D:\CS781_Capstone_Variants\v4\experiments\Phase_4_CJPE\swiglu_local_global_experiment_phase_4.ipynb` | Hierarchical SwiGLU-LoRMA document transformer (Macro-F1 0.6886) | Critical |
