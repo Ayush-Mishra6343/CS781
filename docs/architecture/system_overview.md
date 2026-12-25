@@ -1,6 +1,6 @@
 # In-House Legal Intelligence System: Technical Architecture Overview
 
-**Author:** Ayush Mishra (Roll Number: 250253)  
+**Author:** Ayush Mishra  
 **Institution:** Indian Institute of Technology Kanpur  
 **Course:** CS781: Deep Learning for Natural Language Processing (Capstone Project)  
 

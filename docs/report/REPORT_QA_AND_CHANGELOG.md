@@ -1,7 +1,7 @@
 # CS781 Capstone Project: Report QA and Editorial Changelog
 
 **Project:** In-House Legal Intelligence System  
-**Student:** Ayush Mishra (Roll Number: 250253)  
+**Student:** Ayush Mishra  
 **Institution:** Department of Computer Science & Engineering, IIT Kanpur  
 **Target Document:** `FINAL_REPORT.pdf` / `combined_report_and_appendix.pdf` (58 Pages)  
 **Compilation Status:** Tectonic 0.17.0 (0 Errors, 0 Overfull `\hbox` Warnings)
@@ -59,7 +59,7 @@ All values reported in the main report and appendix were rigorously audited agai
    - Official Codabench test submission score: $0.3223$ (exact official evaluation).
 3. **Phase 3 (Legal Rhetorical Roles):**
    - Multi-class classification across 13 rhetorical roles in competition-law and income-tax judgments: 0.4337 is the highest recorded test macro-F1 (model not identified); the archived submission is a vote of three V1 taggers (most likely 0.4292).
-   - Unrelated CS781 Assignment 4 IMDb sentiment exploration preserved in historical records but cleanly separated from legal capstone metrics.
+   - Unrelated CS781 Assignment 4 IMDb sentiment exploration is not part of the legal capstone metrics; its notebooks are no longer in this repository.
 4. **Phase 4 (Court Judgment Prediction & Dataset Counts):**
    - Resolved dataset judgment counts: strictly **994 balanced development judgments** (497 Class 0, 497 Class 1 as verified in `development_metrics.json`) and **1,517 blind test judgments**, eliminating the historical 1,988 duplicate count across main report and appendix.
    - Local validation (dev): $0.5838$ (baseline), $0.6956$ (standalone SwiGLU-LoRMA model at its best epoch; $0.6779$ at epoch 6) and $0.7008$ (rank blend of four models, weights and threshold chosen on dev).

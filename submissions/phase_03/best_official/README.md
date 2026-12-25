@@ -1,6 +1,6 @@
 # Phase 3: the archived submission
 
-The files here are kept as they were found. What each one is:
+The files here are kept as they were found, except for a course notebook that was stored here under a Phase 3 name. It was not part of this submission and has been removed. What each file is:
 
 | File | What it is |
 |:---|:---|
@@ -9,7 +9,6 @@ The files here are kept as they were found. What each one is:
 | `phase3_rr_v1_three_model_ensemble_v8/` | The vote's run folder: the same `prediction.json` and zip, the predictions by domain, and an audit of how often the taggers agree. |
 | `v1_ensemble.zip` | Git LFS pointer to a zip of that run folder (8,174 bytes); not a submission. |
 | `Phase3_RR_V1_Balanced_Context_v3_Codabench.ipynb` | The notebook that trained the context tagger, one of the three. |
-| `CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb` | Not Phase 3: the course's Assignment 4 notebook (GPT-2 on IMDb sentiment) under a Phase 3 name. |
 | `model.py` | A LoRA layer sketch that imports `transformers`; no submitted model uses it. |
 | `config.json` | A record of the archived vote (the same as `configs/phase_03/config.json`). |
 

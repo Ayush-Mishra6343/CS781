@@ -1,7 +1,7 @@
 # Experimental Results & Official Submissions
 
 **Project:** In-House Legal Intelligence System (CS781 Capstone Project)  
-**Student:** Ayush Mishra (Roll Number: 250253)
+**Student:** Ayush Mishra
 
 ---
 

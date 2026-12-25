@@ -1,7 +1,7 @@
 # Detailed Repository Change Log
 
 **Project:** In-House Legal Intelligence System (CS781 Capstone Project)  
-**Student:** Ayush Mishra (Roll Number: 250253)  
+**Student:** Ayush Mishra  
 **Audit Standard:** Part 1 & Part 15 Specification (Comprehensive Change Traceability)
 
 The code-cell counts below are from November 2026; the [notebook audit](04_NOTEBOOK_EXECUTION_AUDIT.md) has the current ones.
@@ -25,7 +25,7 @@ Across all seven research notebooks:
 
 | Phase | Original File Path | New Repository File Path | Type of Modification | Executable Code Changed | Tested | Test Outcome |
 |:---:|:---|:---|:---|:---:|:---:|:---:|
-| **P1** | `C:\Users\LENOVO\Downloads\v4.ipynb` | `notebooks/phase_01_legal_language_model/CS781_Phase1_HybridLegalLM_Pretraining.ipynb` | Standardized markdown headings; added `os.environ` fallback for HF token; removed trivial restatement comments | Minimal portability fallback | Yes | **PASS (All 45 code cells compile cleanly)** |
+| **P1** | `C:\Users\USER\Downloads\v4.ipynb` | `notebooks/phase_01_legal_language_model/CS781_Phase1_HybridLegalLM_Pretraining.ipynb` | Standardized markdown headings; added `os.environ` fallback for HF token; removed trivial restatement comments | Minimal portability fallback | Yes | **PASS (All 45 code cells compile cleanly)** |
 | **P2** | `D:\CS781_GitHub_Submission_Notebooks\Phase_2_Legal_NER\CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb` | `notebooks/phase_02_legal_ner/CS781_Phase2_LNER_CharacterBoundary_Calibrated.ipynb` | Cleaned promotional headers; preserved exact entity calibration logic and confusion matrices | No | Yes | **PASS (All 81 code cells compile cleanly)** |
 | **P3** | `D:\CS781_GitHub_Submission_Notebooks\Phase_3_PEFT\CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb` | `notebooks/phase_03_rhetorical_role_classification/CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb` | Removed course grading rubrics; repaired unescaped multi-line print syntax error; preserved all unit test assertions | Minimal syntax string fix | Yes | **PASS (All 56 code cells compile cleanly)** |
 | **P4** | `D:\CS781_Capstone_Variants\v4\experiments\Phase_4_CJPE\swiglu_local_global_experiment_phase_4.ipynb` | `notebooks/phase_04_judgment_prediction/CS781_Phase4_CJPE_SwiGLU_LoRMA.ipynb` | Structured concise academic section titles; preserved 6-epoch training history and Dev Macro-F1 0.6886 output | No | Yes | **PASS (All 3 code cells compile cleanly)** |

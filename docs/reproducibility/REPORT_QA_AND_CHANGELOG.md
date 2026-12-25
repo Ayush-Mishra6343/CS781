@@ -1,7 +1,7 @@
 # CS781 Capstone Project: Report QA and Editorial Changelog
 
 **Project:** In-House Legal Intelligence System  
-**Student:** Ayush Mishra (Roll Number: 250253)  
+**Student:** Ayush Mishra  
 **Institution:** Department of Computer Science & Engineering, IIT Kanpur  
 **Target Document:** `FINAL_REPORT.pdf` / `combined_report_and_appendix.pdf` (58 Pages)  
 **Compilation Status:** Tectonic 0.17.0 (0 Errors, 0 Overfull `\hbox` Warnings)

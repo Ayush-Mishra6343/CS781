@@ -17,6 +17,5 @@
 | `V3_ADALORA_APEX_R32.ipynb` | Larger V3 AdaLoRA (rank 32), written after the 0.3097 result | not recorded |
 | `V1_LORMA_KD_FROM_V3.ipynb` | V1 student distilled from V3 | not recorded |
 | `V4_SUPER_APEX_LSI.ipynb` | The main notebook's model (writes `v4_super_apex_submission.zip`) | not recorded |
-| `CS781_Assignment_5_Questions.ipynb` | Course assignment 5, not the competition task | n/a |
 
 Scores are matched to notebooks by the author's notes from 28 October 2026.

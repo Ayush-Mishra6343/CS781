@@ -1,7 +1,7 @@
 # Methodology and Technical Limitations
 
 **Project:** In-House Legal Intelligence System (CS781 Capstone Project)  
-**Student:** Ayush Mishra (Roll Number: 250253)  
+**Student:** Ayush Mishra  
 **Institution:** Indian Institute of Technology Kanpur
 
 ---

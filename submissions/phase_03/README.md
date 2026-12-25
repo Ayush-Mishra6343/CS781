@@ -75,5 +75,5 @@ reached dev 0.3817 (context) and 0.4088 (continued), and its vote shares 1,851 o
 
 ## Correction
 
-Earlier records described the Phase 3 runs as Legal-RoBERTa, InLegalBERT and Longformer models, LoRA/LoRMA/BitFit ensembles with asymmetric or BCE losses, and a 7-role task. No Phase 3 notebook uses any of those models, losses or ensembles; every one starts from the author's own Phase 1 models (V1, V2, V3 or the hybrid), as the course requires, and the task has 13 roles. The notebook stored in `best_official/` as `CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb` is the course's
-Assignment 4 (GPT-2 on IMDb sentiment), not this task, and 0.8872, quoted before as a Phase 3 result, is not a Phase 3 score.
+Earlier records described the Phase 3 runs as Legal-RoBERTa, InLegalBERT and Longformer models, LoRA/LoRMA/BitFit ensembles with asymmetric or BCE losses, and a 7-role task. No Phase 3 notebook uses any of those models, losses or ensembles; every one starts from the author's own Phase 1 models (V1, V2, V3 or the hybrid), as the course requires, and the task has 13 roles. The notebook once stored in `best_official/` as `CS781_Phase3_PEFT_LoRA_LoRMA_BitFit.ipynb` was the course's
+Assignment 4 (GPT-2 on IMDb sentiment), not this task, and has been removed. 0.8872, quoted before as a Phase 3 result, is not a Phase 3 score.

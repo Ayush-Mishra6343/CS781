@@ -1,7 +1,7 @@
 # Notebook Execution Audit
 
 **Project:** In-House Legal Intelligence System (CS781 Capstone Project)  
-**Student:** Ayush Mishra (Roll Number: 250253)  
+**Student:** Ayush Mishra  
 **Audit Standard:** Part 7 Specification (Structural, Syntactic, Variable, and Execution Checks)
 
 ---

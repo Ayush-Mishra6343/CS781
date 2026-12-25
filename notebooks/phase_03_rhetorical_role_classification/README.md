@@ -20,8 +20,3 @@ the name, they did not make the archived submission, and no recorded score is ti
 | `phase_3_v4.ipynb` | hybrid | Frozen hybrid sentence vectors and a document BiLSTM, averaged with a reference model's probabilities | no recorded result |
 
 Dev scores are the mean of the CL and IT macro-F1 over all 13 roles.
-
-Not Phase 3: `CS781_Assignment3_work_so_far*.ipynb`, `CS781_Assignment_3_*.ipynb`, `assignment3_instruction_aligned.ipynb`
-and `notebook.ipynb` are the course's Assignment 3 (a decoder-only language model); `CS781_Assignment_4_Kaggle.ipynb` and
-`CS781_Assignment4_actual_run_results.ipynb` are Assignment 4 (GPT-2 on IMDb: decoding, prompting, PEFT, quantization and
-distillation).

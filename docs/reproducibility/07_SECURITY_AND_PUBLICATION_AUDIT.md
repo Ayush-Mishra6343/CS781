@@ -1,7 +1,7 @@
 # Security and Publication Audit
 
 **Project:** In-House Legal Intelligence System (CS781 Capstone Project)  
-**Student:** Ayush Mishra (Roll Number: 250253)  
+**Student:** Ayush Mishra  
 **Audit Standard:** Part 14 Specification (Secrets, Credentials, Licensing, and File Size Checks)
 
 ---
