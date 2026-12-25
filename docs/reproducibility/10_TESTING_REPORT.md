@@ -1,7 +1,7 @@
 # Multi-Level Testing and Verification Report
 
 **Project:** In-House Legal Intelligence System (CS781 Capstone Project)  
-**Student:** Ayush Mishra (Roll Number: 250253)  
+**Student:** Ayush Mishra  
 **Audit Standard:** Part 13 Specification (Static, Smoke, and Execution Testing)
 
 ---

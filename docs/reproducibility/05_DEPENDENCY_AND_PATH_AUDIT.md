@@ -1,7 +1,7 @@
 # Dependency and File Path Audit
 
 **Project:** In-House Legal Intelligence System (CS781 Capstone Project)  
-**Student:** Ayush Mishra (Roll Number: 250253)  
+**Student:** Ayush Mishra  
 **Audit Standard:** Part 7B & 7C Specification (Path Portability & External Resource Requirements)
 
 ---

@@ -1,7 +1,7 @@
 # Phase Implementation Register
 
 **Project:** In-House Legal Intelligence System (CS781 Capstone Project)  
-**Student:** Ayush Mishra (Roll Number: 250253)  
+**Student:** Ayush Mishra  
 **Audit Standard:** Part 4 Specification (Evidence-Backed Implementation Selection)
 
 ---

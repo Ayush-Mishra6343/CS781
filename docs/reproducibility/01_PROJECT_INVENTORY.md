@@ -1,7 +1,7 @@
 # Project File Inventory
 
 **Project:** In-House Legal Intelligence System (CS781 Capstone Project)  
-**Student:** Ayush Mishra (Roll Number: 250253)  
+**Student:** Ayush Mishra  
 **Audit Date:** 2026-11-09  
 **Total Indexed Artifacts:** 2451 files across drives C: and D:
 

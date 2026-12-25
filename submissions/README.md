@@ -1,6 +1,6 @@
 # Complete Submissions Archive: 47 Portal Submissions Across 7 Phases
 
-**Student:** Ayush Mishra (Roll Number: 250253)  
+**Student:** Ayush Mishra  
 **Institution:** Indian Institute of Technology Kanpur  
 **Project:** In-House Legal Intelligence System (CS781 Capstone Project)  
 **Submission Platform:** Codabench Competition Portal  
